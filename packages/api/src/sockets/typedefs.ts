@@ -69,6 +69,7 @@ export interface ServerToClientEvents {
   }) => void;
 
   "agent:started": (payload: { threadId: number; requestId: string, messageId: number }) => void;
+  "agent:toolStart": (payload: {threadId: number, requestId: string, toolCallId: string, toolLabel: string}) => void;
   "agent:delta": (payload: {
     threadId: number;
     requestId: string;

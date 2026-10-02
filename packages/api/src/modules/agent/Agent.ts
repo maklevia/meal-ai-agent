@@ -61,7 +61,7 @@ export class Agent {
       abortSignal,
       timeout: AGENT_TIMEOUT_MS,
       streamRetries: 3,
-      maxRetries: 3,
+    maxRetries: 3,
       onError: (event) => {
         hasProviderError = true;
         providerError = event.error;
@@ -78,6 +78,14 @@ export class Agent {
         const agentStepRecord = this.toAgentStepRecord(step);
         pendingStepWrites.push(hooks.onStepEnd(agentStepRecord));
       },
+      onToolExecutionStart: (event) => {
+        if (!hooks?.onToolStart) return;
+
+        const toolCallId = event.toolCall.toolCallId;
+        const toolName = event.toolCall.toolName;
+
+        hooks.onToolStart({toolCallId, toolName})
+      }
     });
 
     for await (const delta of result.textStream) {

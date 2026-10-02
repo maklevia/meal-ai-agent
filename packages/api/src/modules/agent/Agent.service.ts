@@ -43,5 +43,4 @@ export class AgentService extends Service {
   releaseAgent(requestId: string): void {
     this.registry.release(requestId);
   }
-
 }

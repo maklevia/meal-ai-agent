@@ -21,6 +21,7 @@ import {
 } from "src/modules/chat/realtime/ChatRealtimeNotifier";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
+import { defineToolLabel } from "src/modules/agent/tools/toolLabels";
 
 type StartAgentReplyOptions = {
   threadId: number;
@@ -93,6 +94,14 @@ export class StartAgentReplyUseCase extends ThreadUseCase<
           stepCount = step.stepNumber + 1;
           return this.agentStepRepository.saveAgentStep(step, agentRun.id);
         },
+        onToolStart: ({ toolCallId, toolName }) => {
+          return this.notifier.agentToolStart({
+            thread,
+            requestId,
+            toolCallId: toolCallId,
+            toolLabel: defineToolLabel(toolName),
+          });
+        },
       })) {
         switch (event.type) {
           case "delta":
@@ -143,7 +152,10 @@ export class StartAgentReplyUseCase extends ThreadUseCase<
       }
     } catch (error) {
       if (runFinalized) {
-        console.error(`Post-completion error for agent run ${requestId}:`, error);
+        console.error(
+          `Post-completion error for agent run ${requestId}:`,
+          error,
+        );
         return;
       }
 

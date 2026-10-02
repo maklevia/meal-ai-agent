@@ -5,6 +5,7 @@ import {
   type ToolModelMessage,
   FinishReason,
   LanguageModelUsage,
+  ToolExecutionStartEvent,
 } from "ai";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 import { RecipeService } from "src/modules/recipe/Recipe.service";
@@ -18,6 +19,12 @@ export type AgentInput = {
 
 export type AgentHooks = {
   onStepEnd: (step: AgentStepRecord) => Promise<void>;
+  onToolStart: (event: AgentToolEvent) => void
+}
+
+type AgentToolEvent = {
+  toolCallId: string;
+  toolName: string;
 }
 
 export type AgentStepRecord = {
