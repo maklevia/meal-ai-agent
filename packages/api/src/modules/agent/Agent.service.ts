@@ -44,7 +44,4 @@ export class AgentService extends Service {
     this.registry.release(requestId);
   }
 
-  cancelAgent(requestId: string): boolean {
-    return this.registry.cancel(requestId);
-  }
 }

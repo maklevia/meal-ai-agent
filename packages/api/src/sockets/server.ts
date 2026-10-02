@@ -9,6 +9,7 @@ import { registerSocketEvents } from "src/sockets/SocketBuilder";
 import { AppSocketServer } from "src/sockets/typedefs";
 import { setChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import { SocketIOChatNotifier } from "src/modules/chat/sockets/SocketIOChatNotifier";
+import { agentSocketEvents } from "src/modules/agent/Agent.sockets";
 
 export function createSocketServer(httpServer: HttpServer): AppSocketServer {
   const io: AppSocketServer = new Server(httpServer, {
@@ -22,7 +23,7 @@ export function createSocketServer(httpServer: HttpServer): AppSocketServer {
 
   io.use(new SocketAuthMiddleware().handle);
 
-  registerSocketEvents(io, [healthPingSocket, ...chatSocketEvents]);
+  registerSocketEvents(io, [healthPingSocket, ...chatSocketEvents, ...agentSocketEvents]);
 
   io.on("connection", (socket) => {
     const { user, expiresAt } = socket.data;

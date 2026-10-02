@@ -60,6 +60,8 @@ export class Agent {
       stopWhen: isStepCount(agentConfig.maxSteps),
       abortSignal,
       timeout: AGENT_TIMEOUT_MS,
+      streamRetries: 3,
+      maxRetries: 3,
       onError: (event) => {
         hasProviderError = true;
         providerError = event.error;
