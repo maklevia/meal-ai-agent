@@ -42,14 +42,25 @@ export function createGenerateShoppingListTool(
   });
 }
 
+function normalizeName(name: string): string {
+  return name.trim().toLowerCase();
+}
+
+function capitalizeFirst(name: string): string {
+  const trimmed = name.trim();
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
 function diffByName(
   products: Product[],
   ingredients: RecipeDetailsIngredients[],
 ) {
-  const productsMap = new Map(products.map((p) => [p.name, p.details]));
+  const productsMap = new Map(
+    products.map((p) => [normalizeName(p.name), p.details]),
+  );
 
   const missingProducts = ingredients.filter((ingredient) => {
-    const ownedProduct = productsMap.get(ingredient.name);
+    const ownedProduct = productsMap.get(normalizeName(ingredient.name));
     if (
       ownedProduct === undefined ||
       (ownedProduct.units === ingredient.details.units &&
@@ -61,5 +72,8 @@ function diffByName(
     return false;
   });
 
-  return missingProducts;
+  return missingProducts.map((ingredient) => ({
+    ...ingredient,
+    name: capitalizeFirst(ingredient.name),
+  }));
 }

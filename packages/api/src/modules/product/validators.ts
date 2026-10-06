@@ -13,5 +13,5 @@ export const addProductsBodySchema = z.object({
 });
 
 export const markProductParamsSchema = z.object({
-  productId: z.string().transform(Number),
+  productId: z.coerce.number().int().positive(),
 });

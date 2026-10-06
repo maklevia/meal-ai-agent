@@ -42,7 +42,7 @@ export function createApp() {
   app.use("/family", familyRouter);
   app.use("/products", productRouter);
   app.use("/chat", chatRouter);
-  app.use("/shoppingList", shoppingListRouter)
+  app.use("/shopping-list", shoppingListRouter)
 
   app.use(errorMiddleware);
 

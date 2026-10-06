@@ -7,7 +7,7 @@ import {
 
 export const setBoughtItemRoute = defineRoute({
   method: "patch",
-  path: "/:shoppingItemId",
+  path: "/:shoppingListItemId",
   auth: true,
   family: true,
   validators: { params: setBoughtParamsSchema, body: setBoughtBodySchema },

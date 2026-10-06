@@ -14,7 +14,7 @@ export class ShoppingListItem {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: "varchar", length: 64 })
+  @Column({ type: "varchar", length: 255 })
   name: string;
 
   @Column({ type: "jsonb" })
@@ -29,7 +29,7 @@ export class ShoppingListItem {
   @CreateDateColumn({ type: "timestamptz", default: () => "NOW()" })
   createdAt: Date;
 
-  @ManyToOne(() => Family, (family) => family.products, {
+  @ManyToOne(() => Family, (family) => family.shoppingList, {
     nullable: false,
     onDelete: "CASCADE",
   })

@@ -15,7 +15,7 @@ export const addShoppingItemsBodySchema = z.object({
 export type addShoppindItemsBody = z.infer<typeof addShoppingItemsBodySchema>;
 
 export const setBoughtParamsSchema = z.object({
-  shoppingListItemId: z.number().int().positive(),
+  shoppingListItemId: z.coerce.number().int().positive(),
 })
 
 export type setBoughtParams = z.infer<typeof setBoughtParamsSchema>;

@@ -42,7 +42,7 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
       .createQueryBuilder()
       .update(ShoppingListItem)
       .set({ isBought: isBought })
-      .where("id := itemId AND familyId := familyId", {
+      .where("id = :itemId AND family_id = :familyId", {
         itemId: shoppingListItemId,
         familyId,
       })
