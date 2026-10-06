@@ -9,6 +9,7 @@ import {
 } from "ai";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 import { RecipeService } from "src/modules/recipe/Recipe.service";
+import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
 import { UserPreferences } from "src/modules/user/entities/UserPreferences.entity";
 
 export type AgentInput = {
@@ -86,4 +87,5 @@ export type ToolContext = {
 export type ToolDependencies = {
   products: ProductRepository;
   recipes: RecipeService;
+  shoppingLists: ShoppingListRepository;
 };

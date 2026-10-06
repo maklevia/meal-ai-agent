@@ -5,9 +5,9 @@ export const addProductsBodySchema = z.object({
     z.object({
       name: z.string(),
       details: z.object({
-        volume: z.number().optional(),
-        quantity: z.number().optional(),
-      }).optional(),
+        amount: z.number(),
+        units: z.string(),
+      }),
     })
   ),
 });

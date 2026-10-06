@@ -31,8 +31,8 @@ export type RecipeDetailsResult = {
   vegan?: boolean;
   vegetarian?: boolean;
   nutrients?: RecipeDetailsNutrients[];
-  ingredients?: RecipeDetailsIngredients[];
-  instructions?: RecipeDetailsInstructions[];
+  ingredients: RecipeDetailsIngredients[];
+  instructions: RecipeDetailsInstructions[];
 };
 
 export type RecipeDetailsNutrients = {
@@ -41,19 +41,18 @@ export type RecipeDetailsNutrients = {
   amount: number;
 };
 
-export type NutrientName = "Calories" | "Fat" | "Protein" | "Fiber" | "Carbohydrates";
+export type NutrientName =
+  | "Calories"
+  | "Fat"
+  | "Protein"
+  | "Fiber"
+  | "Carbohydrates";
 
-type RecipeDetailsIngredients = {
+export type RecipeDetailsIngredients = {
   name: string;
-  measures: {
-    us: {
-      amount: number;
-      unit: string;
-    };
-    metric: {
-      amount: number;
-      unit: string;
-    };
+  details: {
+    amount: number;
+    units: string;
   };
 };
 

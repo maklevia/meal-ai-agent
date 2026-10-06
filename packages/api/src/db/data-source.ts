@@ -15,6 +15,7 @@ import { RegistrationInvitation } from "src/modules/auth/entities/RegistrationIn
 import { PasswordResetCode } from "src/modules/auth/entities/PasswordResetCode.entity";
 import { AgentRun } from "src/modules/agent/entities/AgentRun.entity";
 import { AgentStep } from "src/modules/agent/entities/AgentStep.entity";
+import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -42,7 +43,8 @@ export const AppDataSource = new DataSource({
     RegistrationInvitation,
     PasswordResetCode,
     AgentRun,
-    AgentStep
+    AgentStep,
+    ShoppingListItem,
   ],
   migrations: [
     path.join(
