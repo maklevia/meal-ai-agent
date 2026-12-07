@@ -12,6 +12,7 @@ import {
 import { User } from "src/modules/user/entities/User.entity";
 import { Product } from "src/modules/product/entities/Product.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
+import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
 
 @Entity("families")
 export class Family {
@@ -46,4 +47,9 @@ export class Family {
     cascade: true,
   })
   chatThreads: Relation<ChatThread[]>;
+
+  @OneToMany(() => ShoppingListItem, (shoppingList) => shoppingList.family, {
+    cascade: true,
+  })
+  shoppingList: Relation<ShoppingListItem[]>;
 }

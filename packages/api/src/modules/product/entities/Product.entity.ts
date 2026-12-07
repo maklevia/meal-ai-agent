@@ -19,7 +19,7 @@ export class Product {
   name: string;
 
   @Column({ type: "jsonb" })
-  details: { volume: number; quantity: number };
+  details: { amount: number; units: string };
 
   @CreateDateColumn({ type: "timestamptz", default: () => "NOW()" })
   createdAt: Date;

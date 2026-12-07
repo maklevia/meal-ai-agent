@@ -27,7 +27,9 @@ const envSchema = z.object({
 
   DB_SYNCHRONIZE: stringBoolean,
   DB_LOGGING: stringBoolean,
-
+  IDLE_TIMEOUT: z.coerce.number(),
+  STATEMENT_TIMEOUT: z.coerce.number(),
+  CONNECTION_TIMEOUT: z.coerce.number(),
 
   ACCESS_SECRET: z.string(),
   REFRESH_SECRET: z.string(),
@@ -35,6 +37,8 @@ const envSchema = z.object({
   RATE_LIMIT_ENABLED: stringBoolean,
   AUTH_RATE_LIMIT_MAX: z.coerce.number(),
   GLOBAL_RATE_LIMIT_MAX: z.coerce.number(),
+
+  SPOONACULAR_API_KEY: z.string(),
 
   LLM_API_KEY: z.string().min(1),
   AGENT_MODEL: z.string().min(1),

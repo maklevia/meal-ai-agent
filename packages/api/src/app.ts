@@ -8,6 +8,7 @@ import { chatRouter } from "src/modules/chat/Chat.routes";
 import { healthRouter } from "src/routes/Health.routes";
 import { familyRouter } from "src/modules/family/Family.routes";
 import { productRouter } from "src/modules/product/Product.routes";
+import { shoppingListRouter } from "src/modules/shoppingList/ShoppingList.routes";
 
 export function createApp() {
   const app = express();
@@ -41,6 +42,7 @@ export function createApp() {
   app.use("/family", familyRouter);
   app.use("/products", productRouter);
   app.use("/chat", chatRouter);
+  app.use("/shopping-list", shoppingListRouter)
 
   app.use(errorMiddleware);
 

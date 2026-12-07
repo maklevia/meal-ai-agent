@@ -90,13 +90,13 @@ export class AgentGenerationRegistry {
     this.scheduleSnapshotEviction(generation.threadId, snapshot);
   }
 
-  cancel(requestId: string): boolean {                                                                 
-     const generation = this.activeByRequest.get(requestId);                                            
-     if (!generation) return false;                                                                     
-     generation.abort.abort();                                                                          
-     this.finish(requestId, AgentRunStatus.Aborted);                                                    
-     return true;                                                                                       
-   } 
+  cancel(threadId: number): boolean {
+     const generation = this.activeByThread.get(threadId);                                            
+     if (!generation) return false;
+      generation.abort.abort();                                                                          
+     this.finish(generation.requestId, AgentRunStatus.Aborted);                                                    
+     return true;    
+  }
 
   private scheduleSnapshotEviction(
     threadId: number,

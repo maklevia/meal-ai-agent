@@ -5,13 +5,13 @@ export const addProductsBodySchema = z.object({
     z.object({
       name: z.string(),
       details: z.object({
-        volume: z.number().optional(),
-        quantity: z.number().optional(),
-      }).optional(),
+        amount: z.number(),
+        units: z.string(),
+      }),
     })
   ),
 });
 
 export const markProductParamsSchema = z.object({
-  productId: z.string().transform(Number),
+  productId: z.coerce.number().int().positive(),
 });

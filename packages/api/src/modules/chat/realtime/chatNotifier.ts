@@ -1,12 +1,13 @@
-import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import { ChatRealtimeNotifier, ThreadRef } from "src/modules/chat/realtime/ChatRealtimeNotifier";
 
 class NoopChatRealtimeNotifier implements ChatRealtimeNotifier {
   notifyNewMessage(): void {}
 
   agentStarted(): void {}
+  agentToolStart(): void {}
   agentDelta(): void {}
   agentCompleted(): void {}
+  agentInterrupted(): void {}
   agentFailed(): void {}
 }
 
