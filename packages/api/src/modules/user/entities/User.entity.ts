@@ -10,9 +10,8 @@ import {
   OneToMany,
   Relation,
 } from "typeorm";
-import { UserPreferences } from "src/modules/userPreferences/entities/UserPreferences.entity";
+import { UserPreferences } from "src/modules/user/entities/UserPreferences.entity";
 import { Family } from "src/modules/family/entities/Family.entity";
-import { MealHistory } from "src/modules/mealHistory/entities/MealHistory.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { RefreshToken } from "src/modules/auth/entities/RefreshToken.entity";
 import { UserRole } from "src/modules/user/typedefs";
@@ -52,11 +51,6 @@ export class User {
   })
   @JoinColumn()
   family: Relation<Family> | null;
-
-  @OneToMany(() => MealHistory, (mealHistory) => mealHistory.user, {
-    cascade: true,
-  })
-  mealHistory: Relation<MealHistory[]>;
 
   @OneToMany(() => ChatThread, (chatThread) => chatThread.user, {
     cascade: true,
