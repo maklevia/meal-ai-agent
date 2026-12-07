@@ -1,10 +1,11 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { bootstrapAdminBodySchema } from "src/modules/auth/validators";
 import { BootstrapAdminUseCase } from "src/modules/auth/useCases/BootstrapAdmin.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS, REFRESH_COOKIE_OPTIONS } from "src/modules/auth/constants";
 
 export const bootstrapRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/bootstrap",
   validators: { body: bootstrapAdminBodySchema },
   useCase: () => new BootstrapAdminUseCase(),

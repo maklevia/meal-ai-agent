@@ -1,10 +1,11 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { changePasswordBodySchema } from "src/modules/auth/validators";
 import { ChangePasswordUseCase } from "src/modules/auth/useCases/ChangePassword.useCase";
 import { COOKIE_NAMES } from "src/modules/auth/constants";
 
 export const changePasswordRoute = defineRoute({
-  method: "patch",
+  method: HttpMethod.Patch,
   path: "/password",
   auth: true,
   validators: { body: changePasswordBodySchema },
