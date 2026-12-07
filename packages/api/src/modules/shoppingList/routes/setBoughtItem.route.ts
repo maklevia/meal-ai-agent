@@ -1,4 +1,5 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { SetBoughtUseCase } from "src/modules/shoppingList/useCase/SetBought.useCase";
 import {
   setBoughtBodySchema,
@@ -6,7 +7,7 @@ import {
 } from "src/modules/shoppingList/validators";
 
 export const setBoughtItemRoute = defineRoute({
-  method: "patch",
+  method: HttpMethod.Patch,
   path: "/:shoppingListItemId",
   auth: true,
   family: true,

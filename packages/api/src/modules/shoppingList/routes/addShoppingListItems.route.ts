@@ -1,9 +1,10 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { AddShoppingListItemsUseCase } from "src/modules/shoppingList/useCase/AddShoppingListItems.useCase";
 import { addShoppingItemsBodySchema } from "src/modules/shoppingList/validators";
 
 export const addShoppingListItemsRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/",
   auth: true,
   family: true,
