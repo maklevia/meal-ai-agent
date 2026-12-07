@@ -19,8 +19,6 @@ export function buildSystemPrompt(ctx: SystemPromptContext): string {
     at the end of your response`,
     "- Be concise but friendly",
     "- When suggesting recipes, mention which products the user has",
-    // `- If user asks you to do something outside a meal planning actions (e.g. solve math problem), just answer with
-    // "I'm your meal-planning assistant, my responsibility is to help you find suitable recipes. Can I help you with that?"`
   ];
 
   if (ctx.preferences) {

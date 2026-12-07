@@ -40,6 +40,20 @@ export class SocketIOChatNotifier implements ChatRealtimeNotifier {
     });
   }
 
+  agentToolStart(input: {
+    thread: ThreadRef;
+    requestId: string;
+    toolCallId: string;
+    toolLabel: string;
+  }): void {
+    this.io.to(threadRoom(input.thread.id)).emit("agent:toolStart", {
+      threadId: input.thread.id,
+      requestId: input.requestId,
+      toolCallId: input.toolCallId,
+      toolLabel: input.toolLabel,
+    })
+  }
+
   agentDelta(input: {
     thread: ThreadRef;
     requestId: string;
@@ -64,6 +78,22 @@ export class SocketIOChatNotifier implements ChatRealtimeNotifier {
     };
     this.io.to(threadRoom(input.thread.id)).emit("agent:completed", payload);
     this.io.to(this.ownerRoom(input.thread)).emit("agent:completed", payload);
+  }
+
+  agentInterrupted(input: {
+    thread: ThreadRef;
+    requestId: string;
+    reason: string;
+    message: ChatMessage;
+  }): void {
+    const payload = {
+      threadId: input.thread.id,
+      requestId: input.requestId,
+      reason: input.reason,
+      message: input.message,
+    };
+    this.io.to(threadRoom(input.thread.id)).emit("agent:interrupted", payload);
+    this.io.to(this.ownerRoom(input.thread)).emit("agent:interrupted", payload);
   }
 
   agentFailed(input: {

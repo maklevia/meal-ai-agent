@@ -105,7 +105,7 @@ export class UserRepository extends BaseRepository<User> {
       .createQueryBuilder()
       .update(User)
       .set({ family: null })
-      .where("id = :userId AND familyId = :familyId", { userId, familyId })
+      .where("id = :userId AND family_id = :familyId", { userId, familyId })
       .execute();
 
     return (result.affected ?? 0) > 0;

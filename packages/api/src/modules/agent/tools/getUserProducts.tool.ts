@@ -13,8 +13,8 @@ export function createGetUserProductsTool(ctx: ToolContext, dependencies: ToolDe
             return {
                 products: products.map((product) => ({
                     name: product.name,
-                    quantity: product.details.quantity,
-                    volume: product.details.volume,
+                    amount: product.details.amount,
+                    units: product.details.units,
                 }))
             }
         }

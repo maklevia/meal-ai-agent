@@ -53,7 +53,7 @@ export class ProductRepository extends BaseRepository<Product> {
       .createQueryBuilder()
       .update(Product)
       .set({ finishedAt, updatedAt: new Date() })
-      .where("id = :productId AND familyId = :familyId", {
+      .where("id = :productId AND family_id = :familyId", {
         productId,
         familyId,
       })

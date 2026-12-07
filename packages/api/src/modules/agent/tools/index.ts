@@ -11,7 +11,7 @@ export function createAgentTools(
 ): ToolSet {
   return {
     getUserProducts: createGetUserProductsTool(ctx, dependencies),
-    generateShoppingList: createGenerateShoppingListTool(),
+    generateShoppingList: createGenerateShoppingListTool(ctx, dependencies),
     getRecipeDetails: createGetRecipeDetailsTool(),
     searchRecipe: createSearchRecipeTool(),
   };
