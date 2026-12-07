@@ -7,7 +7,6 @@ import { env } from "src/config/env";
 import { User } from "src/modules/user/entities/User.entity";
 import { UserPreferences } from "src/modules/user/entities/UserPreferences.entity";
 import { Family } from "src/modules/family/entities/Family.entity";
-import { MealHistory } from "src/modules/mealHistory/entities/MealHistory.entity";
 import { Product } from "src/modules/product/entities/Product.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
@@ -29,7 +28,6 @@ export const AppDataSource = new DataSource({
     User,
     UserPreferences,
     Family,
-    MealHistory,
     Product,
     ChatThread,
     ChatMessage,

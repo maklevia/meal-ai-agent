@@ -11,7 +11,6 @@ export function buildSystemPrompt(ctx: SystemPromptContext): string {
     "- Search for recipes matching available products, cuisine preferences, and queries",
     "- Get detailed recipe information (ingredients, instructions, macros)",
     "- Generate a shopping list when the user is missing ingredients",
-    "- Log meals the user has tried with their rating",
     "",
     "## Rules",
     "- Always respect dietary restrictions and calorie targets",

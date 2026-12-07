@@ -1,5 +1,4 @@
 import { ToolSet, ModelMessage } from "ai";
-import { MealHistoryRepository } from "src/modules/mealHistory/repositories/MealHistoryRepository";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 import { RecipeService } from "src/modules/recipe/Recipe.service";
 import { UserPreferences } from "src/modules/user/entities/UserPreferences.entity";
@@ -42,5 +41,4 @@ export type ToolContext = {
 export type ToolDependencies = {
   products: ProductRepository;
   recipes: RecipeService;
-  meals: MealHistoryRepository;
 };
