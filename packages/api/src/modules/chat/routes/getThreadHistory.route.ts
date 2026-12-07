@@ -1,4 +1,5 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { GetThreadHistoryUseCase } from "src/modules/chat/useCases/GetThreadHistory.useCase";
 import {
   threadHistoryQuerySchema,
@@ -6,7 +7,7 @@ import {
 } from "src/modules/chat/validators";
 
 export const getThreadHistoryRoute = defineRoute({
-  method: "get",
+  method: HttpMethod.Get,
   path: "/threads/:threadId/messages",
   auth: true,
   validators: { params: threadParamsSchema, query: threadHistoryQuerySchema },

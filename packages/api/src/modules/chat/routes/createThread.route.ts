@@ -1,9 +1,10 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { CreateThreadUseCase } from "src/modules/chat/useCases/CreateThread.useCase";
 import { createThreadBodySchema } from "src/modules/chat/validators";
 
 export const createThreadRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/threads",
   auth: true,
   validators: { body: createThreadBodySchema },
