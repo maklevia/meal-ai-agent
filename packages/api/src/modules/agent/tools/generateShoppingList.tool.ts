@@ -59,21 +59,20 @@ function diffByName(
     products.map((p) => [normalizeName(p.name), p.details]),
   );
 
-  const missingProducts = ingredients.filter((ingredient) => {
+  return ingredients.flatMap((ingredient) => {
     const ownedProduct = productsMap.get(normalizeName(ingredient.name));
-    if (
+    const isMissing =
       ownedProduct === undefined ||
       (ownedProduct.units === ingredient.details.units &&
-        ownedProduct.amount < ingredient.details.amount)
-    ) {
-      return true;
-    }
+        ownedProduct.amount < ingredient.details.amount);
 
-    return false;
+    if (!isMissing) return [];
+
+    return [
+      {
+        ...ingredient,
+        name: capitalizeFirst(ingredient.name),
+      },
+    ];
   });
-
-  return missingProducts.map((ingredient) => ({
-    ...ingredient,
-    name: capitalizeFirst(ingredient.name),
-  }));
 }
