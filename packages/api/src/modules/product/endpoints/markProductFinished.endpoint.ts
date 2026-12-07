@@ -1,9 +1,10 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { MarkProductsAsFinishedUseCase } from "src/modules/product/useCases/MarkProductAsFinished.useCase";
 import { markProductParamsSchema } from "src/modules/product/validators";
 
 export const markProductFinishedRoute = defineRoute({
-  method: "patch",
+  method: HttpMethod.Patch,
   path: "/:productId/finish",
   auth: true,
   family: true,

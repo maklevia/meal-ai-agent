@@ -1,4 +1,5 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { tokenCookiesSchema } from "src/modules/auth/validators";
 import { LogoutUseCase } from "src/modules/auth/useCases/LogoutUser.useCase";
 import {
@@ -8,7 +9,7 @@ import {
 } from "src/modules/auth/constants";
 
 export const logoutRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/logout",
   auth: true,
   validators: { cookies: tokenCookiesSchema },

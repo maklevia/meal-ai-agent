@@ -1,8 +1,9 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { GetFamilyInvitationLinkUseCase } from "src/modules/family/useCases/GetFamilyInvitationLink.useCase";
 
 export const getInvitationRoute = defineRoute({
-  method: "get",
+  method: HttpMethod.Get,
   path: "/invitation",
   auth: true,
   family: true,

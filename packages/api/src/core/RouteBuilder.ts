@@ -1,4 +1,5 @@
 import { Router, Request, Response, RequestHandler } from "express";
+import { HttpMethod } from "src/core/HttpMethod";
 import { AuthUseCase } from "src/core/AuthUseCase.base";
 import { FamilyUseCase } from "src/core/FamilyUseCase.base";
 import { UseCase } from "src/core/UseCase.base";
@@ -10,6 +11,7 @@ import z from "zod";
 
 type UseCaseFactory<TOptions, TResult> = () => UseCase<TOptions, TResult>;
 type ResponseMapper<TResult> = (result: TResult, res: Response) => void;
+type RouterMethod = `${HttpMethod}`;
 
 function defaultResponseMapper<TResult>(result: TResult, res: Response): void {
   if (result === undefined || result === null) {
@@ -44,7 +46,7 @@ type MapRequirement<TOptions, TParams, TBody, TQuery, TCookies> = [
   : { map: (req: RouteRequest<TParams, TBody, TQuery, TCookies>) => TOptions };
 
 export interface RouteConfig {
-  method: "get" | "post" | "put" | "patch" | "delete";
+  method: HttpMethod;
   path: string;
   auth?: boolean;
   family?: boolean;
@@ -145,6 +147,6 @@ export function registerRoutes(router: Router, routes: RouteConfig[]): void {
     };
 
     handlers.push(handler);
-    router[config.method](config.path, ...handlers);
+    router[config.method as RouterMethod](config.path, ...handlers);
   }
 }
