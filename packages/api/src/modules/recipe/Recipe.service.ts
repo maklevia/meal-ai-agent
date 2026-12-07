@@ -11,11 +11,11 @@ import {
 export class RecipeService extends Service {
   async search(params: SearchRecipeParams): Promise<SearchRecipeResult> {
     const searchParams = this.setParams(params);
-    const result = await axios.get<SearchRecipeResult>(
+    const result = await axios.get(
       `${SPOONACULAR_BASE_URL}/complexSearch?${searchParams}`,
     );
 
-    return result.data;
+    return result.data.results;
   }
 
   async getDetails(recipeId: number) {
@@ -56,6 +56,7 @@ export class RecipeService extends Service {
     set("type", params.type);
     set("minProtein", params.minProtein?.toString());
     set("maxFat", params.maxFat?.toString());
+    set("number", params.number?.toString());
 
     qs.set("apiKey", this.env.SPOONACULAR_API_KEY);
 

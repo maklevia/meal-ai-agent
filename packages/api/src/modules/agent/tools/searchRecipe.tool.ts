@@ -25,8 +25,8 @@ export function createSearchRecipeTool() {
         .string()
         .optional()
         .describe("Free-text search query, e.g. 'pasta', 'cookies'"),
-      diet: z
-        .array(z.enum(["gluten-free", "vegan", "vegetarian", "pescetarian"]))
+      diets: z
+        .array(z.enum(["gluten-free", "vegan", "vegetarian", "pescatarian"]))
         .optional()
         .describe("Special diet known from user preferences"),
       intolerances: z
