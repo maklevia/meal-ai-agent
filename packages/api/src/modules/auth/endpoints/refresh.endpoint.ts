@@ -1,10 +1,11 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { tokenCookiesSchema } from "src/modules/auth/validators";
 import { RefreshUseCase } from "src/modules/auth/useCases/RefreshToken.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS } from "src/modules/auth/constants";
 
 export const refreshRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/refresh",
   validators: { cookies: tokenCookiesSchema },
   useCase: () => new RefreshUseCase(),

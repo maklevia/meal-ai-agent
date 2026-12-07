@@ -1,10 +1,11 @@
 import { defineRoute } from "src/core/RouteBuilder";
+import { HttpMethod } from "src/core/HttpMethod";
 import { validatePasswordResetCodeParamsSchema, resetPasswordBodySchema } from "src/modules/auth/validators";
 import { ResetPasswordUsingLinkUseCase } from "src/modules/auth/useCases/ResetPasswordUsingLink.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS, REFRESH_COOKIE_OPTIONS } from "src/modules/auth/constants";
 
 export const resetPasswordRoute = defineRoute({
-  method: "post",
+  method: HttpMethod.Post,
   path: "/password-reset-code/:resetCode",
   validators: {
     params: validatePasswordResetCodeParamsSchema,
