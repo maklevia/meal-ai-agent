@@ -8,7 +8,7 @@ export function toChatMessageDto(message: ChatMessage): ChatMessageDto {
     role: message.role,
     content: message.content,
     clientMessageId: message.clientMessageId,
-    senderName: message.sender?.name ?? "",
+    senderName: message.sender?.name ?? null,
     createdAt: message.createdAt.toISOString(),
   };
 }

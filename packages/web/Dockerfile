@@ -4,8 +4,13 @@ WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/web/package.json packages/web/
+COPY packages/contracts/package.json packages/contracts/
 
-RUN npm ci --workspace=@meal/web
+RUN npm ci --workspace=@meal/web --workspace=@meal/contracts
+
+# Build contracts first: web imports @meal/contracts during the Vite build
+COPY packages/contracts/ packages/contracts/
+RUN npm run build --workspace=@meal/contracts
 
 COPY packages/web/ packages/web/
 

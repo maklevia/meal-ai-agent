@@ -13,7 +13,7 @@ import { AGENT_INTERRUPTED_MESSAGE } from "src/modules/agent/constants";
 import { AgentRunRepository } from "src/modules/agent/repositories/AgentRun.repository";
 import { AgentStepRepository } from "src/modules/agent/repositories/AgentStep.repository";
 import { AgentRunStatus } from "@meal/contracts";
-import { toChatMessageDto } from "src/modules/chat/mappers";
+import { toChatMessageDto } from "src/modules/chat/serializers";
 import { getChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import {
   ChatRealtimeNotifier,

@@ -1,6 +1,6 @@
 import { ProductDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
-import { toProductDto } from "src/modules/product/mappers";
+import { toProductDto } from "src/modules/product/serializers";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 
 type GetNotFinishedProductsResult = {

@@ -8,7 +8,7 @@ import { AuthService } from "src/modules/auth/Auth.service";
 import { RegistrationInvitationRepository } from "src/modules/auth/repositories/RegistrationInvitation.repository";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
 import { UserDto } from "@meal/contracts";
-import { toUserDto } from "src/modules/user/typedefs";
+import { toUserDto } from "src/modules/user/serializers";
 
 type RegisterOptions = {
   invitationCode: string;

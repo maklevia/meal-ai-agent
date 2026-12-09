@@ -3,6 +3,7 @@ export * from 'src/validation';
 export * from 'src/chat/constants';
 export * from 'src/chat/schemas';
 export * from 'src/chat/types';
+export * from 'src/chat/socket';
 export * from 'src/agent/constants';
 export * from 'src/agent/types';
 export * from 'src/user/constants';

@@ -1,7 +1,7 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { getAgentGenerationRegistry } from "src/modules/agent/AgentGenerationRegistry";
 import { AgentGenerationSnapshot, ChatThreadDto } from "@meal/contracts";
-import { toChatThreadDto } from "src/modules/chat/mappers";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 
 type GetThreadOptions = {
   threadId: number;
