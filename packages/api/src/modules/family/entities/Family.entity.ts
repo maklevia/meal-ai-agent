@@ -7,6 +7,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
   Relation,
+  RelationId,
   UpdateDateColumn,
 } from "typeorm";
 import { User } from "src/modules/user/entities/User.entity";
@@ -37,6 +38,9 @@ export class Family {
   @ManyToOne(() => User, { nullable: false, onDelete: "RESTRICT" })
   @JoinColumn()
   owner: Relation<User>;
+
+  @RelationId((family: Family) => family.owner)
+  ownerId: number;
 
   @OneToMany(() => Product, (product) => product.family, {
     cascade: true,

@@ -5,7 +5,8 @@ import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { ConflictError } from "src/errors/http/ConflictError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
-import { toUserDto, UserDto } from "src/modules/user/typedefs";
+import { UserDto } from "@meal/contracts";
+import { toUserDto } from "src/modules/user/typedefs";
 
 type BootstrapAdminOptions = {
   email: string;

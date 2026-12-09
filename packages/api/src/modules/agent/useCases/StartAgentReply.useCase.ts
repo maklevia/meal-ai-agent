@@ -13,6 +13,7 @@ import { AGENT_INTERRUPTED_MESSAGE } from "src/modules/agent/constants";
 import { AgentRunRepository } from "src/modules/agent/repositories/AgentRun.repository";
 import { AgentStepRepository } from "src/modules/agent/repositories/AgentStep.repository";
 import { AgentRunStatus } from "@meal/contracts";
+import { toChatMessageDto } from "src/modules/chat/mappers";
 import { getChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import {
   ChatRealtimeNotifier,
@@ -144,7 +145,7 @@ export class StartAgentReplyUseCase extends ThreadUseCase<
             this.notifier.agentCompleted({
               thread,
               requestId,
-              message: savedMessage,
+              message: toChatMessageDto(savedMessage),
             });
             break;
           }
@@ -233,7 +234,7 @@ export class StartAgentReplyUseCase extends ThreadUseCase<
         thread,
         requestId,
         reason,
-        message: savedMessage,
+        message: toChatMessageDto(savedMessage),
       });
     } catch (persistError) {
       console.error(

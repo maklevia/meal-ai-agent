@@ -1,9 +1,10 @@
+import { ProductDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
-import { Product } from "src/modules/product/entities/Product.entity";
+import { toProductDto } from "src/modules/product/mappers";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 
 type GetNotFinishedProductsResult = {
-  products: Product[];
+  products: ProductDto[];
 } | null;
 
 export class GetNotFinishedFamilyProducts extends FamilyUseCase<
@@ -22,6 +23,6 @@ export class GetNotFinishedFamilyProducts extends FamilyUseCase<
       return null;
     }
 
-    return { products };
+    return { products: products.map(toProductDto) };
   }
 }
