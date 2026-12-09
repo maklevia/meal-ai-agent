@@ -1,4 +1,4 @@
-import { SpecialDiet, UserRole } from "src/user/constants";
+import type { SpecialDiet, UserRole } from "src/user/constants";
 
 export interface UserDto {
   id: number;

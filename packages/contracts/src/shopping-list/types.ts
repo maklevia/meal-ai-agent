@@ -1,4 +1,4 @@
-import { QuantityDto } from "src/shared";
+import type { QuantityDto } from "src/shared";
 
 export interface ShoppingListItemDto {
   id: number;

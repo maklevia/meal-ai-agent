@@ -1,11 +1,11 @@
-import { ChatMessageRole, ChatThreadStatus } from "src/chat/constants";
+import type { ChatMessageRole, ChatThreadStatus } from "src/chat/constants";
 
 export interface ChatMessageDto {
   id: number;
   role: ChatMessageRole;
   content: string;
   clientMessageId: string | null;
-  senderName: string;
+  senderName: string | null;
   createdAt: string;
 }
 

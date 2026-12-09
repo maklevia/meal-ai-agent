@@ -1,6 +1,6 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { ChatMessageDto } from "@meal/contracts";
-import { toChatMessageDto } from "src/modules/chat/mappers";
+import { toChatMessageDto } from "src/modules/chat/serializers";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
 
 type GetThreadHistoryOptions = {

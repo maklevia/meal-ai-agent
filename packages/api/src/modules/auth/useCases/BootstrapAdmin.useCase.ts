@@ -6,7 +6,7 @@ import { ConflictError } from "src/errors/http/ConflictError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
 import { UserDto } from "@meal/contracts";
-import { toUserDto } from "src/modules/user/typedefs";
+import { toUserDto } from "src/modules/user/serializers";
 
 type BootstrapAdminOptions = {
   email: string;

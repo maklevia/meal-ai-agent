@@ -2,7 +2,7 @@ import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
 import { ForbiddenError } from "src/errors";
 import { ChatErrorMessages } from "src/errors/messages/chat.messages";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
-import { toChatThreadDto } from "src/modules/chat/mappers";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
 import { ChatThreadDto, ChatThreadScope } from "@meal/contracts";
 

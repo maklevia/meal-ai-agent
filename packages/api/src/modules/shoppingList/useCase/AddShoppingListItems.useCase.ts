@@ -1,6 +1,6 @@
 import { ShoppingListItemDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
-import { toShoppingListItemDto } from "src/modules/shoppingList/mappers";
+import { toShoppingListItemDto } from "src/modules/shoppingList/serializers";
 import type { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
 import { DeepPartial } from "typeorm";

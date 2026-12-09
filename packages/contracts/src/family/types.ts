@@ -1,4 +1,4 @@
-import { UserDto } from "src/user/types";
+import type { UserDto } from "src/user/types";
 
 export interface FamilyDto {
   id: number;

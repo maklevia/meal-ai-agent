@@ -1,7 +1,7 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { ChatMessageDto } from "@meal/contracts";
 import { AgentService } from "src/modules/agent/Agent.service";
-import { toChatMessageDto } from "src/modules/chat/mappers";
+import { toChatMessageDto } from "src/modules/chat/serializers";
 import { getChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import {
   ChatRealtimeNotifier,

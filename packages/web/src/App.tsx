@@ -2,10 +2,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { io, type Socket } from "socket.io-client";
 import {
   ChatMessageRole,
-  type AgentGenerationSnapshot,
   type ChatMessageDto,
-  type ChatThreadDto,
-  type SocketAck,
+  type ClientToServerEvents,
+  type ServerToClientEvents,
 } from "@meal/contracts";
 import { apiFetch } from "src/lib/api.ts";
 
@@ -24,30 +23,6 @@ type ChatMessage = {
   senderName?: string | null;
 };
 
-type ThreadJoinAck = SocketAck<{
-  thread: ChatThreadDto;
-  generation: AgentGenerationSnapshot | null;
-}>;
-
-type MessageSendAck = {
-  message: ChatMessageDto;
-  clientMessageId: string;
-  requestId: string | null;
-  inserted: boolean;
-};
-
-type AgentStarted = { threadId: number; requestId: string; messageId: number };
-type AgentDelta = { threadId: number; requestId: string; delta: string };
-type AgentCompleted = {
-  threadId: number;
-  requestId: string;
-  message: ChatMessageDto;
-};
-type AgentFailed = { threadId: number; requestId: string; reason: string };
-type MessageCreated = {
-  message: ChatMessageDto;
-};
-
 const agentBubbleId = (requestId: string) => `agent:${requestId}`;
 
 export default function App() {
@@ -59,10 +34,10 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [reconnectKey, setReconnectKey] = useState(0);
-  const socketRef = useRef<Socket | null>(null);
+  const socketRef = useRef<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);
 
   useEffect(() => {
-    const socket = io(SOCKET_URL, {
+    const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io(SOCKET_URL, {
       withCredentials: true,
       transports: ["websocket"],
     });
@@ -90,7 +65,7 @@ export default function App() {
     socket.on("connect", () => {
       setAuthed(true);
       setStatus(`connected · thread ${THREAD_ID}`);
-      socket.emit("thread:join", { threadId: THREAD_ID }, (ack: ThreadJoinAck) => {
+      socket.emit("thread:join", { threadId: THREAD_ID }, (ack) => {
         if (!ack?.ok) {
           setStatus(`join failed: ${ack?.error?.message ?? "unknown"}`);
         }
@@ -105,7 +80,7 @@ export default function App() {
 
     socket.on("disconnect", () => setStatus("disconnected"));
 
-    socket.on("agent:started", (p: AgentStarted) => {
+    socket.on("agent:started", (p) => {
       if (p.threadId !== THREAD_ID) return;
       setBusy(true);
       setMessages((prev) =>
@@ -118,7 +93,7 @@ export default function App() {
       );
     });
 
-    socket.on("agent:delta", (p: AgentDelta) => {
+    socket.on("agent:delta", (p) => {
       if (p.threadId !== THREAD_ID) return;
       setMessages((prev) =>
         prev.map((m) =>
@@ -129,7 +104,7 @@ export default function App() {
       );
     });
 
-    socket.on("agent:completed", (p: AgentCompleted) => {
+    socket.on("agent:completed", (p) => {
       if (p.threadId !== THREAD_ID) return;
       setBusy(false);
       setMessages((prev) => {
@@ -143,7 +118,7 @@ export default function App() {
       });
     });
 
-    socket.on("agent:failed", (p: AgentFailed) => {
+    socket.on("agent:failed", (p) => {
       if (p.threadId !== THREAD_ID) return;
       setBusy(false);
       setMessages((prev) =>
@@ -155,7 +130,7 @@ export default function App() {
       );
     });
 
-    socket.on("message:created", (p: MessageCreated) => {
+    socket.on("message:created", (p) => {
       setMessages((prev) =>
         prev.some((m) => m.id === p.message.id)
           ? prev
@@ -191,7 +166,7 @@ export default function App() {
     socket.emit(
       "message:send",
       { threadId: THREAD_ID, content, clientMessageId },
-      (ack: SocketAck<MessageSendAck>) => {
+      (ack) => {
         setMessages((prev) =>
           prev.map((m) => {
             if (m.id !== tempId) return m;

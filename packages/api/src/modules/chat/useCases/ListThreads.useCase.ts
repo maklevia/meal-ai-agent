@@ -1,6 +1,6 @@
 import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
 import { ChatThreadDto } from "@meal/contracts";
-import { toChatThreadDto } from "src/modules/chat/mappers";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
 
 type ListThreadsResult = {

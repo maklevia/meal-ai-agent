@@ -1,6 +1,6 @@
 import type { FamilyDto } from "@meal/contracts";
 import type { Family } from "src/modules/family/entities/Family.entity";
-import { toUserDto } from "src/modules/user/typedefs";
+import { toUserDto } from "src/modules/user/serializers";
 
 export function toFamilyDto(family: Family): FamilyDto {
   return {
