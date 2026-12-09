@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { kickMemberParamsSchema } from "src/modules/family/validators";
+import { kickMemberParamsSchema } from "@meal/contracts";
 import { KickFamilyMemberUseCase } from "src/modules/family/useCases/KickFamilyMember.useCase";
 
 export const kickMemberRoute = defineRoute({

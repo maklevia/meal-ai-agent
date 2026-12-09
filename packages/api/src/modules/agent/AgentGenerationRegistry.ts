@@ -1,8 +1,7 @@
+import { AgentGenerationSnapshot, AgentRunStatus } from "@meal/contracts";
 import { SNAPSHOT_TTL_MS } from "src/modules/agent/constants";
 import {
   ActiveAgentGeneration,
-  AgentGenerationSnapshot,
-  AgentRunStatus,
   TerminalAgentRunStatus,
 } from "src/modules/agent/typedefs";
 

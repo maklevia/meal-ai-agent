@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { leaveFamilyBodySchema } from "src/modules/family/validators";
+import { leaveFamilyBodySchema } from "@meal/contracts";
 import { LeaveFamilyUseCase } from "src/modules/family/useCases/LeaveFamily.useCase";
 
 export const leaveFamilyRoute = defineRoute({

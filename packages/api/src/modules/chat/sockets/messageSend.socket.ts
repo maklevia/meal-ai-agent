@@ -1,5 +1,5 @@
 import { ReceiveUserMessageUseCase } from "src/modules/chat/useCases/ReceiveUserMessage.useCase";
-import { sendMessagePayloadSchema } from "src/modules/chat/validators";
+import { sendMessagePayloadSchema } from "@meal/contracts";
 import { threadRoom } from "src/sockets/rooms";
 import { defineSocketEvent } from "src/sockets/SocketBuilder";
 

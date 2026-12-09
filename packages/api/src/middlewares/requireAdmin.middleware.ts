@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction, RequestHandler } from "express";
 import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { ForbiddenError } from "src/errors/http/ForbiddenError";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 
 export class RequireAdminMiddleware {
   handle: RequestHandler = (

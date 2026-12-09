@@ -4,7 +4,7 @@ import { GetThreadHistoryUseCase } from "src/modules/chat/useCases/GetThreadHist
 import {
   threadHistoryQuerySchema,
   threadParamsSchema,
-} from "src/modules/chat/validators";
+} from "@meal/contracts";
 
 export const getThreadHistoryRoute = defineRoute({
   method: HttpMethod.Get,

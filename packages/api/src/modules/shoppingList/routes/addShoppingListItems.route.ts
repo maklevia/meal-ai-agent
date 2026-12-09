@@ -1,7 +1,7 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
 import { AddShoppingListItemsUseCase } from "src/modules/shoppingList/useCase/AddShoppingListItems.useCase";
-import { addShoppingItemsBodySchema } from "src/modules/shoppingList/validators";
+import { addShoppingItemsBodySchema } from "@meal/contracts";
 
 export const addShoppingListItemsRoute = defineRoute({
   method: HttpMethod.Post,

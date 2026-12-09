@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { createRegistrationInvitationBodySchema } from "src/modules/auth/validators";
+import { createRegistrationInvitationBodySchema } from "@meal/contracts";
 import { CreateRegistrationInvitationUseCase } from "src/modules/auth/useCases/CreateRegistrationInvitation.useCase";
 import { requireAdmin } from "src/middlewares/requireAdmin.middleware";
 

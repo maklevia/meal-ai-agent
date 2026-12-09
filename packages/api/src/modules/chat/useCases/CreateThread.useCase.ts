@@ -3,7 +3,7 @@ import { ForbiddenError } from "src/errors";
 import { ChatErrorMessages } from "src/errors/messages/chat.messages";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
-import { ChatThreadScope } from "src/modules/chat/typedefs";
+import { ChatThreadScope } from "@meal/contracts";
 
 type CreateThreadOptions = {
   title: string;

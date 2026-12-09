@@ -12,7 +12,7 @@ import { agentConfig } from "src/modules/agent/agent.config";
 import { AGENT_INTERRUPTED_MESSAGE } from "src/modules/agent/constants";
 import { AgentRunRepository } from "src/modules/agent/repositories/AgentRun.repository";
 import { AgentStepRepository } from "src/modules/agent/repositories/AgentStep.repository";
-import { AgentRunStatus } from "src/modules/agent/typedefs";
+import { AgentRunStatus } from "@meal/contracts";
 import { getChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import {
   ChatRealtimeNotifier,

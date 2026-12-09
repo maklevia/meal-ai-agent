@@ -13,7 +13,7 @@ import {
 import { User } from "src/modules/user/entities/User.entity";
 import { Family } from "src/modules/family/entities/Family.entity";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
-import { ChatThreadStatus } from "src/modules/chat/typedefs";
+import { ChatThreadStatus } from "@meal/contracts";
 
 @Entity("chat_threads")
 @Check("CHK_thread_owner", '("user_id" IS NOT NULL AND "family_id" IS NULL) OR ("user_id" IS NULL AND "family_id" IS NOT NULL)')

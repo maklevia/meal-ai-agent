@@ -1,6 +1,6 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { getAgentGenerationRegistry } from "src/modules/agent/AgentGenerationRegistry";
-import { AgentGenerationSnapshot } from "src/modules/agent/typedefs";
+import { AgentGenerationSnapshot } from "@meal/contracts";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 
 type GetThreadOptions = {
