@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { bootstrapAdminBodySchema } from "src/modules/auth/validators";
+import { bootstrapAdminBodySchema } from "@meal/contracts";
 import { BootstrapAdminUseCase } from "src/modules/auth/useCases/BootstrapAdmin.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS, REFRESH_COOKIE_OPTIONS } from "src/modules/auth/constants";
 

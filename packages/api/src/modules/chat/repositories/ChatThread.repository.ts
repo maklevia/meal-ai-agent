@@ -1,6 +1,6 @@
 import { BaseRepository } from "src/db/BaseRepository";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
-import { ChatThreadStatus } from "src/modules/chat/typedefs";
+import { ChatThreadStatus } from "@meal/contracts";
 import { Family } from "src/modules/family/entities/Family.entity";
 import { User } from "src/modules/user/entities/User.entity";
 import { EntityManager, FindOptionsWhere } from "typeorm";

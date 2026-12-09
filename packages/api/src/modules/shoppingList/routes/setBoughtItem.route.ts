@@ -4,7 +4,7 @@ import { SetBoughtUseCase } from "src/modules/shoppingList/useCase/SetBought.use
 import {
   setBoughtBodySchema,
   setBoughtParamsSchema,
-} from "src/modules/shoppingList/validators";
+} from "@meal/contracts";
 
 export const setBoughtItemRoute = defineRoute({
   method: HttpMethod.Patch,

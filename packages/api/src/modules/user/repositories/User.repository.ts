@@ -1,6 +1,6 @@
 import { BaseRepository } from "src/db/BaseRepository";
 import { User } from "src/modules/user/entities/User.entity";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 import { EntityManager } from "typeorm";
 
 interface CreateUserOptions {

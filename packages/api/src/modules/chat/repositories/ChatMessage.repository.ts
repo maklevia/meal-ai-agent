@@ -1,8 +1,7 @@
 import { BaseRepository } from "src/db/BaseRepository";
-import { AgentRunStatus } from "src/modules/agent/typedefs";
+import { AgentRunStatus, ChatMessageRole } from "@meal/contracts";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
-import { ChatMessageRole } from "src/modules/chat/typedefs";
 import { EntityManager, FindOptionsWhere, LessThan } from "typeorm";
 
 type SaveMessageOptions = {

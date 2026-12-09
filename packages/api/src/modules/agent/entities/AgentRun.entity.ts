@@ -1,6 +1,6 @@
 import { FinishReason } from "ai";
 import { AgentStep } from "src/modules/agent/entities/AgentStep.entity";
-import { AgentRunStatus } from "src/modules/agent/typedefs";
+import { AgentRunStatus } from "@meal/contracts";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import {
   Column,

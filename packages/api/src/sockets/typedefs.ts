@@ -1,5 +1,5 @@
 import { Server, Socket } from "socket.io";
-import { AgentGenerationSnapshot } from "src/modules/agent/typedefs";
+import { AgentGenerationSnapshot, SocketAck } from "@meal/contracts";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { User } from "src/modules/user/entities/User.entity";
@@ -8,25 +8,6 @@ export interface SocketData {
   user: User;
   expiresAt: number | null;
 }
-
-export type SocketErrorCode =
-  | "UNAUTHENTICATED"
-  | "FORBIDDEN"
-  | "NOT_FOUND"
-  | "VALIDATION_FAILED"
-  | "CONFLICT"
-  | "RATE_LIMITED"
-  | "INTERNAL";
-
-export interface SocketErrorBody {
-  code: SocketErrorCode;
-  message: string;
-  details?: unknown;
-}
-
-export type SocketAck<TData = null> =
-  | { ok: true; data: TData }
-  | { ok: false; error: SocketErrorBody };
 
 export interface ClientToServerEvents {
   "health:ping": (

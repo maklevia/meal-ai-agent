@@ -4,7 +4,7 @@ import { RefreshTokenRepository } from "src/modules/auth/repositories/RefreshTok
 import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { AuthenticationError } from "src/errors/http/AuthenticationError";
 import { AUTH_CONSTANTS, SALT_ROUNDS } from "src/modules/auth/constants";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 import { AppJwtPayload } from "src/modules/auth/typedefs";
 import { createHash } from "crypto";
 import { PasswordResetCodeRepository } from "src/modules/auth/repositories/PasswordResetCode.repository";
