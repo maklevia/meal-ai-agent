@@ -1,7 +1,10 @@
 import { Server, Socket } from "socket.io";
-import { AgentGenerationSnapshot, SocketAck } from "@meal/contracts";
-import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
-import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
+import {
+  AgentGenerationSnapshot,
+  ChatMessageDto,
+  ChatThreadDto,
+  SocketAck,
+} from "@meal/contracts";
 import { User } from "src/modules/user/entities/User.entity";
 
 export interface SocketData {
@@ -17,7 +20,7 @@ export interface ClientToServerEvents {
     payload: { threadId: number },
     ack: (
       r: SocketAck<{
-        thread: ChatThread;
+        thread: ChatThreadDto;
         generation: AgentGenerationSnapshot | null;
       }>,
     ) => void,
@@ -30,7 +33,7 @@ export interface ClientToServerEvents {
     payload: { threadId: number; content: string; clientMessageId: string },
     ack: (
       r: SocketAck<{
-        message: ChatMessage;
+        message: ChatMessageDto;
         clientMessageId: string;
         requestId: string | null;
         inserted: boolean;
@@ -41,12 +44,12 @@ export interface ClientToServerEvents {
 
 export interface ServerToClientEvents {
   "auth:session": (payload: { expiresAt: number | null }) => void;
-  "message:created": (payload: { message: ChatMessage }) => void;
+  "message:created": (payload: { message: ChatMessageDto }) => void;
   "thread:notify": (payload: {
     threadId: number;
     messageId: number;
     preview: string;
-    createdAt: Date;
+    createdAt: string;
   }) => void;
 
   "agent:started": (payload: { threadId: number; requestId: string, messageId: number }) => void;
@@ -59,13 +62,13 @@ export interface ServerToClientEvents {
   "agent:completed": (p: {
     threadId: number;
     requestId: string;
-    message: ChatMessage;
+    message: ChatMessageDto;
   }) => void;
   "agent:interrupted": (p: {
     threadId: number;
     requestId: string;
     reason: string;
-    message: ChatMessage;
+    message: ChatMessageDto;
   }) => void;
   "agent:failed": (p: {
     threadId: number;

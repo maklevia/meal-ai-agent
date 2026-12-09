@@ -1,9 +1,10 @@
+import { ShoppingListItemDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
-import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
+import { toShoppingListItemDto } from "src/modules/shoppingList/mappers";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
 
 type GetShoppingListResult = {
-  shoppingList: ShoppingListItem[];
+  shoppingList: ShoppingListItemDto[];
 };
 
 export class GetShoppingListUseCase extends FamilyUseCase<
@@ -18,6 +19,6 @@ export class GetShoppingListUseCase extends FamilyUseCase<
       this.user.family.id,
     );
 
-    return { shoppingList };
+    return { shoppingList: shoppingList.map(toShoppingListItemDto) };
   }
 }

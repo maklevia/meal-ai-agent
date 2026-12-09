@@ -1,11 +1,10 @@
 import { randomUUID } from "node:crypto";
+import { FamilyInvitationDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { FamilyService } from "src/modules/family/Family.service";
 import { FamilyRepository } from "src/modules/family/repositories/Family.repository";
 
-type GenerateFamilyInvitationLinkResult = {
-  invitationLink: string;
-};
+type GenerateFamilyInvitationLinkResult = FamilyInvitationDto;
 
 export class GenerateFamilyInvitationLinkUseCase extends FamilyUseCase<
   void,

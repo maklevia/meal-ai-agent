@@ -51,6 +51,7 @@ export class UserRepository extends BaseRepository<User> {
   async findUserForLogin(email: string): Promise<User | null> {
     const foundUser = await this.repo
       .createQueryBuilder("user")
+      .leftJoinAndSelect("user.family", "family")
       .where("user.email = :email", { email })
       .addSelect("user.passwordHash")
       .getOne();

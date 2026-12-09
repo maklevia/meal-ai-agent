@@ -16,3 +16,8 @@ export interface SocketErrorBody {
 export type SocketAck<TData = null> =
   | { ok: true; data: TData }
   | { ok: false; error: SocketErrorBody };
+
+export interface QuantityDto {
+  amount: number;
+  units: string;
+}

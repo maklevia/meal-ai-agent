@@ -1,5 +1,7 @@
+import { ShoppingListItemDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
-import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
+import { toShoppingListItemDto } from "src/modules/shoppingList/mappers";
+import type { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
 import { DeepPartial } from "typeorm";
 
@@ -8,7 +10,7 @@ type AddItemsOptions = {
 };
 
 type AddItemsResult = {
-  addedItems: ShoppingListItem[];
+  addedItems: ShoppingListItemDto[];
 };
 
 export class AddShoppingListItemsUseCase extends FamilyUseCase<
@@ -26,6 +28,6 @@ export class AddShoppingListItemsUseCase extends FamilyUseCase<
       items: items,
     });
 
-    return { addedItems };
+    return { addedItems: addedItems.map(toShoppingListItemDto) };
   }
 }
