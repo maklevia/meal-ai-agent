@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "build": "node build.mjs && tsc -p tsconfig.build.json && node rewrite-declarations.mjs",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && node build.mjs && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "tsc-alias": "^1.9.12",
     "typescript": "^5.7.3"
   }
 }

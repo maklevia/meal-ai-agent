@@ -77,7 +77,9 @@ export class UserRepository extends BaseRepository<User> {
   async findUserById(id: number): Promise<User | null> {
     return this.repo.findOne({
       where: { id },
-      relations: { family: { owner: true } },
+      // family.owner is intentionally not loaded: owner checks go through
+      // family.ownerId, which maps the owner_id column without a users join.
+      relations: { family: true },
     });
   }
 
