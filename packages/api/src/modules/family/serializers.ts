@@ -6,7 +6,7 @@ export function toFamilyDto(family: Family): FamilyDto {
   return {
     id: family.id,
     name: family.name,
-    ownerId: family.owner?.id ?? family.ownerId,
+    ownerId: family.ownerId,
     members: (family.users ?? []).map((user) => toUserDto(user, family.id)),
     createdAt: family.createdAt.toISOString(),
     updatedAt: family.updatedAt.toISOString(),
