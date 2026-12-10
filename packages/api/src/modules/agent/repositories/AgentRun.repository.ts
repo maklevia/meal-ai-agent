@@ -1,7 +1,7 @@
 import { FinishReason } from "ai";
 import { BaseRepository } from "src/db/BaseRepository";
 import { AgentRun } from "src/modules/agent/entities/AgentRun.entity";
-import { AgentRunStatus } from "src/modules/agent/typedefs";
+import { AgentRunStatus } from "@meal/contracts";
 import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import { EntityManager, In } from "typeorm";
 

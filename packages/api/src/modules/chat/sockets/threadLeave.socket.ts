@@ -1,5 +1,5 @@
 import { LeaveThreadUseCase } from "src/modules/chat/useCases/LeaveThread.useCase";
-import { threadIdPayloadSchema } from "src/modules/chat/validators";
+import { threadIdPayloadSchema } from "@meal/contracts";
 import { threadRoom } from "src/sockets/rooms";
 import { defineSocketEvent } from "src/sockets/SocketBuilder";
 

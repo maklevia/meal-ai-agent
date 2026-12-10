@@ -4,7 +4,8 @@ import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { UseCase } from "src/core/UseCase.base";
 import { AuthenticationError, AuthErrorMessages } from "src/errors";
 import { serializeAppError } from "src/sockets/error";
-import { AppSocket, AppSocketServer, SocketAck } from "src/sockets/typedefs";
+import { SocketAck } from "@meal/contracts";
+import { AppSocket, AppSocketServer } from "src/sockets/typedefs";
 import { ZodType } from "zod";
 import { User } from "src/modules/user/entities/User.entity";
 

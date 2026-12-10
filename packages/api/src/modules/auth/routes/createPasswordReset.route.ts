@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { createPasswordResetLinkBodySchema } from "src/modules/auth/validators";
+import { createPasswordResetLinkBodySchema } from "@meal/contracts";
 import { CreatePasswordResetLinkUseCase } from "src/modules/auth/useCases/CreatePasswordResetLink.useCase";
 import { requireAdmin } from "src/middlewares/requireAdmin.middleware";
 

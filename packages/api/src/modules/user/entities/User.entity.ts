@@ -14,7 +14,7 @@ import { UserPreferences } from "src/modules/user/entities/UserPreferences.entit
 import { Family } from "src/modules/family/entities/Family.entity";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { RefreshToken } from "src/modules/auth/entities/RefreshToken.entity";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 import { PasswordResetCode } from "src/modules/auth/entities/PasswordResetCode.entity";
 
 @Entity("users")

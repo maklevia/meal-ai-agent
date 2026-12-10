@@ -6,7 +6,7 @@ import {
   NotFoundError,
   ValidationError,
 } from "src/errors";
-import { SocketErrorBody, SocketErrorCode } from "src/sockets/typedefs";
+import { SocketErrorBody, SocketErrorCode } from "@meal/contracts";
 import z from "zod";
 
 function codeForAppError(err: AppError): SocketErrorCode {

@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { loginBodySchema } from "src/modules/auth/validators";
+import { loginBodySchema } from "@meal/contracts";
 import { LoginUserUseCase } from "src/modules/auth/useCases/LoginUser.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS, REFRESH_COOKIE_OPTIONS } from "src/modules/auth/constants";
 

@@ -1,5 +1,5 @@
 import z from "zod";
-import { emailSchema } from "src/validation/schemas";
+import { emailSchema } from "src/validation";
 
 export const createFamilyBodySchema = z.object({
     familyName: z.string().trim().min(1).max(100),

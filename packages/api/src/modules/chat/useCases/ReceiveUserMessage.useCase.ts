@@ -1,6 +1,7 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
+import { ChatMessageDto } from "@meal/contracts";
 import { AgentService } from "src/modules/agent/Agent.service";
-import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
+import { toChatMessageDto } from "src/modules/chat/serializers";
 import { getChatRealtimeNotifier } from "src/modules/chat/realtime/chatNotifier";
 import {
   ChatRealtimeNotifier,
@@ -15,7 +16,7 @@ type ReceiveUserMessageOptions = {
 };
 
 type ReceiveUserMessageResult = {
-  message: ChatMessage;
+  message: ChatMessageDto;
   clientMessageId: string;
   requestId: string | null;
   inserted: boolean;
@@ -45,11 +46,12 @@ export class ReceiveUserMessageUseCase extends ThreadUseCase<
         clientMessageId,
         senderId: this.user.id,
       });
+    const messageDto = toChatMessageDto(message);
 
     if (!inserted) {
       this.agentService.releaseAgent(requestId);
       return {
-        message,
+        message: messageDto,
         clientMessageId,
         requestId: null,
         inserted: false,
@@ -60,7 +62,7 @@ export class ReceiveUserMessageUseCase extends ThreadUseCase<
     await this.threadRepository.touchThread(threadId).catch((error) => console.error(`Failed to touch thread ${threadId}:`, error));
 
     try {
-      this.notifier.notifyNewMessage({message, thread})
+      this.notifier.notifyNewMessage({message: messageDto, thread})
     } catch (error) {                                                                                    
      console.error(`Failed to notify new message for thread ${threadId}:`, error);                      
    }                                                                                                    
@@ -73,7 +75,7 @@ export class ReceiveUserMessageUseCase extends ThreadUseCase<
     });
 
     return {
-      message,
+      message: messageDto,
       clientMessageId,
       requestId,
       inserted: true,

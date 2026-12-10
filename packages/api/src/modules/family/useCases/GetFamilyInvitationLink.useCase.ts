@@ -1,11 +1,10 @@
+import { FamilyInvitationDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { FamilyErrorMessages } from "src/errors";
 import { NotFoundError } from "src/errors/http/NotFoundError";
 import { FamilyService } from "src/modules/family/Family.service";
 
-type GetFamilyInvitationLinkResult = {
-  invitationLink: string;
-};
+type GetFamilyInvitationLinkResult = FamilyInvitationDto;
 
 export class GetFamilyInvitationLinkUseCase extends FamilyUseCase<
   void,

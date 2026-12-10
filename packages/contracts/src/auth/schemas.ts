@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { emailSchema } from "src/validation/schemas";
-import { UserRole } from "src/modules/user/typedefs";
+import { emailSchema } from "src/validation";
+import { UserRole } from "src/user/constants";
 
 export const loginBodySchema = z.object({
   email: emailSchema,

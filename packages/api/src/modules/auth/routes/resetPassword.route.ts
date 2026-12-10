@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { validatePasswordResetCodeParamsSchema, resetPasswordBodySchema } from "src/modules/auth/validators";
+import { validatePasswordResetCodeParamsSchema, resetPasswordBodySchema } from "@meal/contracts";
 import { ResetPasswordUsingLinkUseCase } from "src/modules/auth/useCases/ResetPasswordUsingLink.useCase";
 import { COOKIE_NAMES, ACCESS_COOKIE_OPTIONS, REFRESH_COOKIE_OPTIONS } from "src/modules/auth/constants";
 

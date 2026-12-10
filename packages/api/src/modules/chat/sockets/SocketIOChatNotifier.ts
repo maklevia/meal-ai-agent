@@ -1,5 +1,5 @@
+import { ChatMessageDto } from "@meal/contracts";
 import { PREVIEW_LENGTH } from "src/modules/chat/constants";
-import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
 import {
   ChatRealtimeNotifier,
   ThreadRef,
@@ -10,7 +10,7 @@ import { AppSocketServer } from "src/sockets/typedefs";
 export class SocketIOChatNotifier implements ChatRealtimeNotifier {
   constructor(private readonly io: AppSocketServer) {}
 
-  notifyNewMessage(input: { thread: ThreadRef; message: ChatMessage }): void {
+  notifyNewMessage(input: { thread: ThreadRef; message: ChatMessageDto }): void {
     const { thread, message } = input;
     const ownerRoom =
       thread.familyId !== null
@@ -69,7 +69,7 @@ export class SocketIOChatNotifier implements ChatRealtimeNotifier {
   agentCompleted(input: {
     thread: ThreadRef;
     requestId: string;
-    message: ChatMessage;
+    message: ChatMessageDto;
   }): void {
     const payload = {
       threadId: input.thread.id,
@@ -84,7 +84,7 @@ export class SocketIOChatNotifier implements ChatRealtimeNotifier {
     thread: ThreadRef;
     requestId: string;
     reason: string;
-    message: ChatMessage;
+    message: ChatMessageDto;
   }): void {
     const payload = {
       threadId: input.thread.id,

@@ -22,7 +22,7 @@ export class LeaveFamilyUseCase extends FamilyUseCase<
   async executeFamily(options: LeaveFamilyOptions): Promise<LeaveFamilyResult> {
     const { newOwnerEmail } = options;
     const familyId = this.user.family.id;
-    const ownerId = this.user.family.owner.id;
+    const ownerId = this.user.family.ownerId;
 
     if (await this.isLastMemberOfFamily(familyId)) {
       await this.leaveAsLastMember(this.user.id, familyId);

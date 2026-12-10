@@ -1,7 +1,7 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
 import { MarkProductsAsFinishedUseCase } from "src/modules/product/useCases/MarkProductAsFinished.useCase";
-import { markProductParamsSchema } from "src/modules/product/validators";
+import { markProductParamsSchema } from "@meal/contracts";
 
 export const markProductFinishedRoute = defineRoute({
   method: HttpMethod.Patch,

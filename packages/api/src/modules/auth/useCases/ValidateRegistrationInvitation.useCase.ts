@@ -2,7 +2,7 @@ import { UseCase } from "src/core/UseCase.base";
 import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { ValidationError } from "src/errors/http/ValidationError";
 import { RegistrationInvitationRepository } from "src/modules/auth/repositories/RegistrationInvitation.repository";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 
 type ValidateRegistrationInvitationOptions = {
   invitationCode: string;

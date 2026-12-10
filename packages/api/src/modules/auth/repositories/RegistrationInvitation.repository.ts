@@ -1,6 +1,6 @@
 import { BaseRepository } from "src/db/BaseRepository";
 import { RegistrationInvitation } from "src/modules/auth/entities/RegistrationInvitation.entity";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 import { User } from "src/modules/user/entities/User.entity";
 import { EntityManager } from "typeorm";
 

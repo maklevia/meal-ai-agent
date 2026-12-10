@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { validatePasswordResetCodeParamsSchema } from "src/modules/auth/validators";
+import { validatePasswordResetCodeParamsSchema } from "@meal/contracts";
 import { ValidatePasswordResetCodeUseCase } from "src/modules/auth/useCases/ValidatePasswordResetCode.useCase";
 
 export const validatePasswordResetRoute = defineRoute({

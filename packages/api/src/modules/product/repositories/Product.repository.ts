@@ -32,7 +32,6 @@ export class ProductRepository extends BaseRepository<Product> {
         },
         finishedAt: IsNull(),
       },
-      relations: { family: true },
     });
   }
 

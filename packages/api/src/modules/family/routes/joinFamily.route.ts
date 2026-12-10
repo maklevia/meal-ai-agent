@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { joinFamilyBodySchema } from "src/modules/family/validators";
+import { joinFamilyBodySchema } from "@meal/contracts";
 import { JoinFamilyByInvitationLinkUseCase } from "src/modules/family/useCases/JoinFamilyByInvitationLink.useCase";
 
 export const joinFamilyRoute = defineRoute({
