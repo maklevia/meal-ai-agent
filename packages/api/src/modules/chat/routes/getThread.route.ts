@@ -1,7 +1,7 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
 import { GetThreadUseCase } from "src/modules/chat/useCases/GetThread.useCase";
-import { threadParamsSchema } from "src/modules/chat/validators";
+import { threadParamsSchema } from "@meal/contracts";
 
 export const getThreadRoute = defineRoute({
   method: HttpMethod.Get,

@@ -10,7 +10,7 @@ import {
   Relation,
 } from "typeorm";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
-import { ChatMessageRole } from "src/modules/chat/typedefs";
+import { ChatMessageRole } from "@meal/contracts";
 import { User } from "src/modules/user/entities/User.entity";
 import { AgentRun } from "src/modules/agent/entities/AgentRun.entity";
 

@@ -2,8 +2,9 @@ import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
 import { ForbiddenError } from "src/errors";
 import { ChatErrorMessages } from "src/errors/messages/chat.messages";
 import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
-import { ChatThreadScope } from "src/modules/chat/typedefs";
+import { ChatThreadDto, ChatThreadScope } from "@meal/contracts";
 
 type CreateThreadOptions = {
   title: string;
@@ -11,7 +12,7 @@ type CreateThreadOptions = {
 };
 
 type CreateThreadResult = {
-  thread: ChatThread;
+  thread: ChatThreadDto;
 };
 
 export class CreateThreadUseCase extends AuthUseCase<
@@ -25,7 +26,7 @@ export class CreateThreadUseCase extends AuthUseCase<
     const { title, scope } = options;
 
     if (scope === ChatThreadScope.Family) {
-      return { thread: await this.createFamilyThread(title) };
+      return { thread: toChatThreadDto(await this.createFamilyThread(title)) };
     }
 
     const thread = await this.threadRepository.createUserThread({
@@ -33,7 +34,7 @@ export class CreateThreadUseCase extends AuthUseCase<
       userId: this.user.id,
     });
 
-    return { thread };
+    return { thread: toChatThreadDto(thread) };
   }
 
   private async createFamilyThread(title: string): Promise<ChatThread> {

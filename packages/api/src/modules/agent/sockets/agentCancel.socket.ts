@@ -1,5 +1,5 @@
 import { CancelAgentReplyUseCase } from "src/modules/agent/useCases/CancelAgentReply.useCase";
-import { threadIdPayloadSchema } from "src/modules/chat/validators";
+import { threadIdPayloadSchema } from "@meal/contracts";
 import { defineSocketEvent } from "src/sockets/SocketBuilder";
 
 export const agentCancelSocket = defineSocketEvent({

@@ -1,5 +1,5 @@
 import { JwtPayload } from "jsonwebtoken";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 
 export interface AppJwtPayload extends JwtPayload {
     userId: number,

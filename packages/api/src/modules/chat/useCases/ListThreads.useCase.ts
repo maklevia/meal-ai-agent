@@ -1,9 +1,10 @@
 import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
-import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
+import { ChatThreadDto } from "@meal/contracts";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
 
 type ListThreadsResult = {
-  threads: ChatThread[];
+  threads: ChatThreadDto[];
 };
 
 export class ListThreadsUseCase extends AuthUseCase<void, ListThreadsResult> {
@@ -16,6 +17,6 @@ export class ListThreadsUseCase extends AuthUseCase<void, ListThreadsResult> {
       familyId: this.user.family?.id ?? null,
     });
 
-    return { threads };
+    return { threads: threads.map(toChatThreadDto) };
   }
 }

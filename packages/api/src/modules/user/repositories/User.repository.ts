@@ -1,6 +1,6 @@
 import { BaseRepository } from "src/db/BaseRepository";
 import { User } from "src/modules/user/entities/User.entity";
-import { UserRole } from "src/modules/user/typedefs";
+import { UserRole } from "@meal/contracts";
 import { EntityManager } from "typeorm";
 
 interface CreateUserOptions {
@@ -51,6 +51,7 @@ export class UserRepository extends BaseRepository<User> {
   async findUserForLogin(email: string): Promise<User | null> {
     const foundUser = await this.repo
       .createQueryBuilder("user")
+      .leftJoinAndSelect("user.family", "family")
       .where("user.email = :email", { email })
       .addSelect("user.passwordHash")
       .getOne();
@@ -76,7 +77,9 @@ export class UserRepository extends BaseRepository<User> {
   async findUserById(id: number): Promise<User | null> {
     return this.repo.findOne({
       where: { id },
-      relations: { family: { owner: true } },
+      // family.owner is intentionally not loaded: owner checks go through
+      // family.ownerId, which maps the owner_id column without a users join.
+      relations: { family: true },
     });
   }
 

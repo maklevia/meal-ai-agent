@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ChatThreadScope } from "src/modules/chat/typedefs";
+import { ChatThreadScope } from "src/chat/constants";
 
 export const createThreadBodySchema = z.object({
   title: z.string().trim().min(1).max(255),

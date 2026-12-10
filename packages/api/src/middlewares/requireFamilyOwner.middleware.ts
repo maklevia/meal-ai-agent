@@ -10,7 +10,7 @@ export class RequireFamilyOwner {
       throw new NotFoundError("User does not have a family");
     }
 
-    if (family.owner.id !== req.user.id) {
+    if (family.ownerId !== req.user.id) {
       throw new ForbiddenError("User has to be the owner of the family");
     }
 

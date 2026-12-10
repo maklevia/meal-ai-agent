@@ -1,14 +1,14 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { getAgentGenerationRegistry } from "src/modules/agent/AgentGenerationRegistry";
-import { AgentGenerationSnapshot } from "src/modules/agent/typedefs";
-import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
+import { AgentGenerationSnapshot, ChatThreadDto } from "@meal/contracts";
+import { toChatThreadDto } from "src/modules/chat/serializers";
 
 type GetThreadOptions = {
   threadId: number;
 };
 
 type GetThreadResult = {
-  thread: ChatThread;
+  thread: ChatThreadDto;
   generation: AgentGenerationSnapshot | null;
 };
 
@@ -21,7 +21,7 @@ export class GetThreadUseCase extends ThreadUseCase<
   }
   async executeThread(): Promise<GetThreadResult> {
     return {
-      thread: this.thread,
+      thread: toChatThreadDto(this.thread),
       generation: this.registry.getByThread(this.thread.id),
     };
   }

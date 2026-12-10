@@ -34,8 +34,11 @@ export class Family {
   @OneToMany(() => User, (user) => user.family)
   users: Relation<User[]>;
 
+  @Column({ name: "owner_id", type: "int" })
+  ownerId: number;
+
   @ManyToOne(() => User, { nullable: false, onDelete: "RESTRICT" })
-  @JoinColumn()
+  @JoinColumn({ name: "owner_id" })
   owner: Relation<User>;
 
   @OneToMany(() => Product, (product) => product.family, {

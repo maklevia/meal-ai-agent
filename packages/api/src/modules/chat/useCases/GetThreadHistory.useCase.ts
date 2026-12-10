@@ -1,5 +1,6 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
-import { ChatMessage } from "src/modules/chat/entities/ChatMessage.entity";
+import { ChatMessageDto } from "@meal/contracts";
+import { toChatMessageDto } from "src/modules/chat/serializers";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
 
 type GetThreadHistoryOptions = {
@@ -9,7 +10,7 @@ type GetThreadHistoryOptions = {
 };
 
 type GetThreadHistoryResult = {
-  messages: ChatMessage[];
+  messages: ChatMessageDto[];
   nextCursor: number | null;
 };
 
@@ -36,7 +37,7 @@ export class GetThreadHistoryUseCase extends ThreadUseCase<
     const oldest = page[page.length - 1];
 
     return {
-      messages: [...page].reverse(),
+      messages: [...page].reverse().map(toChatMessageDto),
       nextCursor: hasMore && oldest ? oldest.id : null,
     };
   }

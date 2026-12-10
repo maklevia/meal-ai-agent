@@ -7,7 +7,7 @@ import { createAgentTools } from "src/modules/agent/tools";
 import { AgentInput, ToolContext, ToolDependencies } from "src/modules/agent/typedefs";
 import { ThreadRef } from "src/modules/chat/realtime/ChatRealtimeNotifier";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
-import { ChatMessageRole } from "src/modules/chat/typedefs";
+import { ChatMessageRole } from "@meal/contracts";
 import { User } from "src/modules/user/entities/User.entity";
 import { UserPreferencesRepository } from "src/modules/user/repositories/UserPreferences.repository";
 

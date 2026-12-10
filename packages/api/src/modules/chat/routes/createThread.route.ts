@@ -1,7 +1,7 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
 import { CreateThreadUseCase } from "src/modules/chat/useCases/CreateThread.useCase";
-import { createThreadBodySchema } from "src/modules/chat/validators";
+import { createThreadBodySchema } from "@meal/contracts";
 
 export const createThreadRoute = defineRoute({
   method: HttpMethod.Post,

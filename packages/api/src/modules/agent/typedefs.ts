@@ -5,8 +5,11 @@ import {
   type ToolModelMessage,
   FinishReason,
   LanguageModelUsage,
-  ToolExecutionStartEvent,
 } from "ai";
+import {
+  AgentGenerationSnapshot,
+  AgentRunStatus,
+} from "@meal/contracts";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
 import { RecipeService } from "src/modules/recipe/Recipe.service";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
@@ -49,25 +52,10 @@ export type AgentStreamEvent =
   | { type: "delta"; delta: string }
   | { type: "finish"; text: string; outcome: AgentRunOutcome };
 
-export enum AgentRunStatus {
-  Started = "started",
-  Completed = "completed",
-  Failed = "failed",
-  Aborted = "aborted",
-}
-
 export type TerminalAgentRunStatus =
   | AgentRunStatus.Completed
   | AgentRunStatus.Failed
   | AgentRunStatus.Aborted;
-
-export type AgentGenerationSnapshot = {
-  requestId: string;
-  messageId: number | null;
-  status: AgentRunStatus;
-  contentSoFar: string;
-  startedAt: string;
-};
 
 export type ActiveAgentGeneration = AgentGenerationSnapshot & {
   threadId: number;
