@@ -9,4 +9,4 @@ export * from './validatePasswordReset.route';
 export * from './resetPassword.route';
 export * from './createInvitation.route';
 export * from './validateInvitation.route';
-export * from './me.route'
+export * from './me.route';
