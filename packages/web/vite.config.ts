@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
@@ -22,7 +23,12 @@ function srcAlias(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [srcAlias(), tailwindcss(), react()],
+  plugins: [
+    srcAlias(),
+    tanstackRouter({ target: 'react', autoCodeSplitting: true }),
+    react(),
+    tailwindcss(),
+  ],
   server: {
     port: 5173,
     // Proxy API calls to the independent backend during development.
