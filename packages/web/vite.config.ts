@@ -1,13 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
 /**
  * Resolves 'src/...' imports to the src directory.
- * A custom plugin (not resolve.alias) because rolldown's CSS resolution
- * bypasses resolve.alias, while plugin resolveId handles all file types.
  */
 function srcAlias(): Plugin {
   return {
@@ -23,7 +22,7 @@ function srcAlias(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [srcAlias(), react()],
+  plugins: [srcAlias(), tailwindcss(), react()],
   server: {
     port: 5173,
     // Proxy API calls to the independent backend during development.
@@ -33,6 +32,7 @@ export default defineConfig({
         target: process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:3000',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        cookiePathRewrite: { '/auth': '/api/auth' },
       },
     },
   },
