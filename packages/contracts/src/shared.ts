@@ -14,10 +14,14 @@ export interface SocketErrorBody {
 }
 
 export type SocketAck<TData = null> =
-  | { ok: true; data: TData }
-  | { ok: false; error: SocketErrorBody };
+  { ok: true; data: TData } | { ok: false; error: SocketErrorBody };
 
 export interface QuantityDto {
   amount: number;
   units: string;
+}
+
+export interface ApiErrorBody {
+  error: string;
+  details?: Array<{ path: string; message: string }>;
 }
