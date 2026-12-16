@@ -1,6 +1,6 @@
-import { z } from "zod";
-import { emailSchema } from "src/validation";
-import { UserRole } from "src/user/constants";
+import { z } from 'zod';
+import { emailSchema } from 'src/validation';
+import { UserRole } from 'src/user/constants';
 
 export const loginBodySchema = z.object({
   email: emailSchema,
@@ -23,14 +23,21 @@ export const tokenCookiesSchema = z.object({
 
 export type TokenCookies = z.infer<typeof tokenCookiesSchema>;
 
+export const registrationInvitationDtoSchema = z.object({
+  email: emailSchema,
+  role: z.nativeEnum(UserRole),
+});
+
+export type RegistrationInvitationDto = z.infer<typeof registrationInvitationDtoSchema>
+
 export const changePasswordBodySchema = z
   .object({
     oldPassword: z.string().min(8),
     newPassword: z.string().min(8),
   })
   .refine((data) => data.oldPassword !== data.newPassword, {
-    message: "New password must differ from the old password",
-    path: ["newPassword"],
+    message: 'New password must differ from the old password',
+    path: ['newPassword'],
   });
 
 export type ChangePasswordBody = z.infer<typeof changePasswordBodySchema>;
@@ -45,9 +52,11 @@ export type CreatePasswordResetLinkBody = z.infer<
 
 export const validatePasswordResetCodeParamsSchema = z.object({
   resetCode: z.string().uuid(),
-})
+});
 
-export type ValidatePasswordResetCodeParams = z.infer<typeof validatePasswordResetCodeParamsSchema>;
+export type ValidatePasswordResetCodeParams = z.infer<
+  typeof validatePasswordResetCodeParamsSchema
+>;
 
 export const resetPasswordBodySchema = z.object({
   newPassword: z.string().min(8),
@@ -68,10 +77,14 @@ export const createRegistrationInvitationBodySchema = z.object({
   role: z.nativeEnum(UserRole),
 });
 
-export type CreateRegistrationInvitationBody = z.infer<typeof createRegistrationInvitationBodySchema>;
+export type CreateRegistrationInvitationBody = z.infer<
+  typeof createRegistrationInvitationBodySchema
+>;
 
 export const validateRegistrationInvitationParamsSchema = z.object({
   invitationCode: z.string().uuid(),
 });
 
-export type ValidateRegistrationInvitationParams = z.infer<typeof validateRegistrationInvitationParamsSchema>;
+export type ValidateRegistrationInvitationParams = z.infer<
+  typeof validateRegistrationInvitationParamsSchema
+>;

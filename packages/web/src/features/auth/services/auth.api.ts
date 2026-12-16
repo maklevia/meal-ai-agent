@@ -1,7 +1,8 @@
-import type { LoginBody, UserDto } from '@meal/contracts';
+import type { LoginBody, RegisterBody, RegistrationInvitationDto, UserDto } from '@meal/contracts';
 import { apiRequest } from 'src/lib/api';
 import { HTTP_METHOD } from 'src/lib/api/constants';
 import { AUTH_ENDPOINTS } from 'src/features/auth/constants';
+import { buildPath } from 'src/lib/api/paths';
 
 export const authApi = {
   login: (body: LoginBody) =>
@@ -9,6 +10,21 @@ export const authApi = {
       method: HTTP_METHOD.Post,
       url: AUTH_ENDPOINTS.login,
       data: body,
+      skipAuthRefresh: true,
+    }),
+
+  register: (body: RegisterBody) =>
+    apiRequest<UserDto>({
+      method: HTTP_METHOD.Post,
+      url: AUTH_ENDPOINTS.register,
+      data: body,
+      skipAuthRefresh: true,
+    }),
+
+  validateInvitation: (invitationCode: string) =>
+    apiRequest<RegistrationInvitationDto>({
+      method: HTTP_METHOD.Get,
+      url: buildPath(AUTH_ENDPOINTS.validateInvitation, { invitationCode }),
       skipAuthRefresh: true,
     }),
 
