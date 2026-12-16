@@ -22,8 +22,6 @@ export function createSocketServer(httpServer: HttpServer): AppSocketServer {
 
   setChatRealtimeNotifier(new SocketIOChatNotifier(io));
 
-  // Cap handshake attempts per IP before auth runs (HTTP limiters don't
-  // cover websocket upgrades).
   io.use(new SocketHandshakeLimiter().handle);
   io.use(new SocketAuthMiddleware().handle);
 

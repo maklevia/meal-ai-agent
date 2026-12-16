@@ -123,7 +123,6 @@ export function registerRoutes(router: Router, routes: RouteConfig[]): void {
       );
     }
 
-    // Per-user rate limit runs right after auth so req.user is available.
     if (config.auth) handlers.push(authMiddleware, userLimiter);
     if (requiresFamily) handlers.push(requireFamily);
     if (config.owner) handlers.push(requireFamilyOwner);

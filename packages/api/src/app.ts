@@ -35,11 +35,8 @@ export function createApp() {
   });
   app.use(cookieParser());
 
-  // /health stays unthrottled so container healthchecks keep working.
   app.use("/health", healthRouter);
 
-  // Rate limit layers, outermost first: whole-app bucket, then per-IP
-  // (plus per-IP auth limiter on /auth), then per-user inside auth routes.
   app.use(appLimiter);
   app.use("/auth", authLimiter, authRouter);
 
