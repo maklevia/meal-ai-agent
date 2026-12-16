@@ -21,3 +21,8 @@ export interface QuantityDto {
   amount: number;
   units: string;
 }
+
+export interface ApiErrorBody {
+  error: string;
+  details?: Array<{ path: string; message: string }>;
+}
