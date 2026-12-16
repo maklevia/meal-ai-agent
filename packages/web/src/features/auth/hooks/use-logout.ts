@@ -7,11 +7,8 @@ export function useLogout() {
 
   return useMutation({
     mutationFn: authApi.logout,
-    // onSettled, not onSuccess: a failed logout request must still clear local state.
     onSettled: () => {
       queryClient.setQueryData(authKeys.session, null);
-      // When more features cache per-user data, clear them here:
-      // queryClient.clear();
     },
   });
 }
