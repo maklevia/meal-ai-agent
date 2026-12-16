@@ -4,6 +4,7 @@ import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { UseCase } from "src/core/UseCase.base";
 import { authMiddleware } from "src/middlewares/auth.middleware";
+import { userLimiter } from "src/middlewares/rateLimit.middleware";
 import { requireFamily } from "src/middlewares/requireFamily.middleware";
 import { requireFamilyOwner } from "src/middlewares/requireFamilyOwner.middleware";
 import { validate } from "src/middlewares/validate.middleware";
@@ -122,7 +123,8 @@ export function registerRoutes(router: Router, routes: RouteConfig[]): void {
       );
     }
 
-    if (config.auth) handlers.push(authMiddleware);
+    // Per-user rate limit runs right after auth so req.user is available.
+    if (config.auth) handlers.push(authMiddleware, userLimiter);
     if (requiresFamily) handlers.push(requireFamily);
     if (config.owner) handlers.push(requireFamilyOwner);
     if (config.middlewares) handlers.push(...config.middlewares);

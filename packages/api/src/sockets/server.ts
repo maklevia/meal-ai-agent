@@ -3,6 +3,7 @@ import { Server } from "socket.io";
 import { chatSocketEvents } from "src/modules/chat/Chat.sockets";
 import { env } from "src/config/env";
 import { SocketAuthMiddleware } from "src/sockets/auth";
+import { SocketHandshakeLimiter } from "src/sockets/rateLimit";
 import { healthPingSocket } from "src/sockets/events/healthPing.socket";
 import { familyRoom, userRoom } from "src/sockets/rooms";
 import { registerSocketEvents } from "src/sockets/SocketBuilder";
@@ -21,6 +22,9 @@ export function createSocketServer(httpServer: HttpServer): AppSocketServer {
 
   setChatRealtimeNotifier(new SocketIOChatNotifier(io));
 
+  // Cap handshake attempts per IP before auth runs (HTTP limiters don't
+  // cover websocket upgrades).
+  io.use(new SocketHandshakeLimiter().handle);
   io.use(new SocketAuthMiddleware().handle);
 
   registerSocketEvents(io, [healthPingSocket, ...chatSocketEvents, ...agentSocketEvents]);
