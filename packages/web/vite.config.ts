@@ -1,34 +1,26 @@
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig } from 'vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
-/**
- * Resolves 'src/...' imports to the src directory.
- */
-function srcAlias(): Plugin {
-  return {
-    name: 'resolve-src-alias',
-    enforce: 'pre',
-    resolveId(source) {
-      if (source.startsWith('src/')) {
-        return `${srcDir}/${source.slice('src/'.length)}`;
-      }
-    },
-  };
-}
-
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    srcAlias(),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
     tailwindcss(),
   ],
+  resolve: {
+    alias: {
+      // 'src/...' imports → <pkg>/src/... — use the built-in alias (not a custom
+      // resolveId returning an extensionless path): the standard resolver probes
+      // .ts/.tsx/... extensions, rolldown-vite does not for plugin-returned ids.
+      src: srcDir,
+    },
+  },
   server: {
     port: 5173,
     // Proxy API calls to the independent backend during development.

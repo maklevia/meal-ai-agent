@@ -3,7 +3,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { router } from 'src/app/router';
 import { queryClient } from 'src/lib/query-client';
 
-export function AppProdivers() {
+export function AppProviders() {
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
