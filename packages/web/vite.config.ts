@@ -5,9 +5,14 @@ import { defineConfig } from 'vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
+// Vite loads .env files from its root (packages/web) by default — point it at the
+// monorepo root so the root .env is read. Only `VITE_`-prefixed vars are exposed
+// to client code via import.meta.env (envPrefix default), so secrets stay server-side.
+const rootDir = fileURLToPath(new URL('../..', import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
+  envDir: rootDir,
   plugins: [
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
