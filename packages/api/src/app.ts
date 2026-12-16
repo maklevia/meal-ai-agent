@@ -2,7 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { env } from "src/config/env";
 import { errorMiddleware } from "src/middlewares/error.middleware";
-import { authLimiter, globalLimiter } from "src/middlewares/rateLimit.middleware";
+import { appLimiter, authLimiter, ipLimiter } from "src/middlewares/rateLimit.middleware";
 import { authRouter } from "src/modules/auth/Auth.routes";
 import { chatRouter } from "src/modules/chat/Chat.routes";
 import { healthRouter } from "src/routes/Health.routes";
@@ -36,9 +36,11 @@ export function createApp() {
   app.use(cookieParser());
 
   app.use("/health", healthRouter);
+
+  app.use(appLimiter);
   app.use("/auth", authLimiter, authRouter);
 
-  app.use(globalLimiter);
+  app.use(ipLimiter);
   app.use("/family", familyRouter);
   app.use("/products", productRouter);
   app.use("/chat", chatRouter);
