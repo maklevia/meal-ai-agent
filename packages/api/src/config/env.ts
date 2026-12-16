@@ -35,8 +35,13 @@ const envSchema = z.object({
   REFRESH_SECRET: z.string(),
 
   RATE_LIMIT_ENABLED: stringBoolean,
-  AUTH_RATE_LIMIT_MAX: z.coerce.number(),
-  GLOBAL_RATE_LIMIT_MAX: z.coerce.number(),
+  RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive(),
+  APP_RATE_LIMIT_MAX: z.coerce.number().int().positive(),
+  GLOBAL_RATE_LIMIT_MAX: z.coerce.number().int().positive(),
+  USER_RATE_LIMIT_MAX: z.coerce.number().int().positive(),
+  AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive(),
+  SOCKET_RATE_LIMIT_MAX: z.coerce.number().int().positive(),
+  SOCKET_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive(),
 
   SPOONACULAR_API_KEY: z.string(),
 

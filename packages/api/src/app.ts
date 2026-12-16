@@ -2,7 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { env } from "src/config/env";
 import { errorMiddleware } from "src/middlewares/error.middleware";
-import { authLimiter, globalLimiter } from "src/middlewares/rateLimit.middleware";
+import { appLimiter, authLimiter, ipLimiter } from "src/middlewares/rateLimit.middleware";
 import { authRouter } from "src/modules/auth/Auth.routes";
 import { chatRouter } from "src/modules/chat/Chat.routes";
 import { healthRouter } from "src/routes/Health.routes";
@@ -35,10 +35,15 @@ export function createApp() {
   });
   app.use(cookieParser());
 
+  // /health stays unthrottled so container healthchecks keep working.
   app.use("/health", healthRouter);
+
+  // Rate limit layers, outermost first: whole-app bucket, then per-IP
+  // (plus per-IP auth limiter on /auth), then per-user inside auth routes.
+  app.use(appLimiter);
   app.use("/auth", authLimiter, authRouter);
 
-  app.use(globalLimiter);
+  app.use(ipLimiter);
   app.use("/family", familyRouter);
   app.use("/products", productRouter);
   app.use("/chat", chatRouter);
