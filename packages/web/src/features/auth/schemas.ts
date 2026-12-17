@@ -6,7 +6,7 @@ export const registerFormSchema = registerBodySchema
     confirmPassword: z.string().min(8, 'Password must be at least 8 characters'),
   })
   .refine((values) => values.password === values.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'Passwords don’t match',
     path: ['confirmPassword'],
   });
 

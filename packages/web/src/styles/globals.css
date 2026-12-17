@@ -113,6 +113,20 @@
 
 @layer base {
     * { @apply border-border; }
-    body { @apply bg-background text-foreground antialiased; font-size: 15px; line-height: 1.5; }
-    h1, h2, h3 { @apply font-display; }
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font: 400 15px/1.5 'Geist Variable', system-ui, sans-serif;
+    }
+    h1, h2, h3 { @apply font-display font-semibold leading-[1.2]; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 18px; }
+    @media (min-width: 1001px) {
+        h1 { font-size: 26px; }
+    }
+    /* design: single focus style for all interactive elements */
+    :is(a, button, input, textarea):focus-visible {
+        outline: 3px solid var(--primary-ink);
+        outline-offset: 2px;
+    }
 }

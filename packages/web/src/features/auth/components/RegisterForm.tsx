@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { RegistrationInvitationDto } from '@meal/contracts';
 import { useForm } from 'react-hook-form';
-import { Button } from 'src/components/ui/button';
-import { Input } from 'src/components/ui/input';
-import { Label } from 'src/components/ui/label';
+import { FormField } from 'src/components/forms/FormField';
+import { FormServerError } from 'src/components/forms/FormServerError';
+import { PasswordField } from 'src/components/forms/PasswordField';
+import { SubmitButton } from 'src/components/forms/SubmitButton';
 import { useRegister } from 'src/features/auth/hooks/use-register';
 import {
   registerFormSchema,
@@ -11,27 +12,20 @@ import {
 } from 'src/features/auth/schemas';
 import { ApiError } from 'src/lib/api';
 
-interface RegisterFormProps {
-  invitation: RegistrationInvitationDto;
-  invitationCode: string;
-  onSuccess: () => void;
-}
-
 export function RegisterForm({
   invitation,
   invitationCode,
   onSuccess,
-}: RegisterFormProps) {
+}: {
+  invitation: RegistrationInvitationDto;
+  invitationCode: string;
+  onSuccess: () => void;
+}) {
   const register = useRegister();
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerFormSchema),
-    defaultValues: {
-      invitationCode,
-      name: '',
-      password: '',
-      confirmPassword: '',
-    },
+    defaultValues: { invitationCode, name: '', password: '', confirmPassword: '' },
     mode: 'onSubmit',
   });
 
@@ -54,79 +48,50 @@ export function RegisterForm({
         : null;
 
   return (
-    <form onSubmit={submit} className='space-y-4' noValidate>
-      <div className='space-y-2'>
-        <Label htmlFor='email'>Email</Label>
-        <Input
-          id='email'
-          type='email'
-          value={invitation.email}
-          readOnly
-          disabled
-          className='opacity-70'
-        />
-        <p className='text-xs text-muted-foreground'>
-          Invited role: {invitation.role}
-        </p>
-      </div>
-
-      <div className='space-y-2'>
-        <Label htmlFor='name'>Name</Label>
-        <Input
-          id='name'
-          type='text'
-          autoComplete='name'
-          aria-invalid={Boolean(form.formState.errors.name)}
-          {...form.register('name')}
-        />
-        {form.formState.errors.name && (
-          <p className='text-sm text-red-400'>
-            {form.formState.errors.name.message}
-          </p>
-        )}
-      </div>
-
-      <div className='space-y-2'>
-        <Label htmlFor='password'>Password</Label>
-        <Input
-          id='password'
-          type='password'
-          autoComplete='new-password'
-          aria-invalid={Boolean(form.formState.errors.password)}
-          {...form.register('password')}
-        />
-        {form.formState.errors.password && (
-          <p className='text-sm text-red-400'>
-            {form.formState.errors.password.message}
-          </p>
-        )}
-      </div>
-
-      <div className='space-y-2'>
-        <Label htmlFor='confirmPassword'>Confirm password</Label>
-        <Input
-          id='confirmPassword'
-          type='password'
-          autoComplete='new-password'
-          aria-invalid={Boolean(form.formState.errors.confirmPassword)}
-          {...form.register('confirmPassword')}
-        />
-        {form.formState.errors.confirmPassword && (
-          <p className='text-sm text-red-400'>
-            {form.formState.errors.confirmPassword.message}
-          </p>
-        )}
-      </div>
-
-      {serverError && (
-        <p role='alert' className='text-sm text-red-400'>
-          {serverError}
-        </p>
-      )}
-
-      <Button type='submit' className='w-full' disabled={register.isPending}>
-        {register.isPending ? 'Creating account…' : 'Create account'}
-      </Button>
+    <form onSubmit={submit} className='flex flex-col gap-4' noValidate>
+      <FormServerError message={serverError} />
+      <FormField
+        id='email'
+        label='Email'
+        type='email'
+        value={invitation.email}
+        readOnly
+        hint={
+          <span className='flex items-center gap-2'>
+            Invited as
+            <span className='inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-[3px] text-[13px] font-semibold text-foreground'>
+              {invitation.role}
+            </span>
+          </span>
+        }
+      />
+      <FormField
+        id='name'
+        label='Name'
+        type='text'
+        maxLength={25}
+        autoComplete='name'
+        error={form.formState.errors.name?.message}
+        {...form.register('name')}
+      />
+      <PasswordField
+        id='password'
+        label='Password'
+        autoComplete='new-password'
+        hint='At least 8 characters'
+        error={form.formState.errors.password?.message}
+        {...form.register('password')}
+      />
+      <PasswordField
+        id='confirmPassword'
+        label='Confirm password'
+        autoComplete='new-password'
+        error={form.formState.errors.confirmPassword?.message}
+        {...form.register('confirmPassword')}
+      />
+      <SubmitButton pending={register.isPending} pendingLabel='Creating account…'>
+        Create account
+      </SubmitButton>
     </form>
   );
 }

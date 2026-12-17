@@ -1,17 +1,14 @@
-import { loginBodySchema, type LoginBody } from '@meal/contracts';
-import { useLogin } from 'src/features/auth/hooks/use-login';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Input } from 'src/components/ui/input';
-import { Label } from 'src/components/ui/label';
-import { Button } from 'src/components/ui/button';
+import { loginBodySchema, type LoginBody } from '@meal/contracts';
+import { useForm } from 'react-hook-form';
+import { FormField } from 'src/components/forms/FormField';
+import { FormServerError } from 'src/components/forms/FormServerError';
+import { PasswordField } from 'src/components/forms/PasswordField';
+import { SubmitButton } from 'src/components/forms/SubmitButton';
+import { useLogin } from 'src/features/auth/hooks/use-login';
 import { ApiError } from 'src/lib/api';
 
-interface LoginFormProps {
-  onSuccess: () => void;
-}
-
-export function LoginForm({ onSuccess }: LoginFormProps) {
+export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   const login = useLogin();
 
   const form = useForm<LoginBody>({
@@ -20,9 +17,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     mode: 'onSubmit',
   });
 
-  const submit = form.handleSubmit((values) => {
-    login.mutate(values, { onSuccess });
-  });
+  const submit = form.handleSubmit((values) => login.mutate(values, { onSuccess }));
 
   const serverError =
     login.error instanceof ApiError
@@ -32,48 +27,26 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         : null;
 
   return (
-    <form onSubmit={submit} className='space-y-4' noValidate>
-      <div className='space-y-2'>
-        <Label htmlFor='email'>Email</Label>
-        <Input
-          id='email'
-          type='email'
-          autoComplete='email'
-          aria-invalid={Boolean(form.formState.errors.email)}
-          {...form.register('email')}
-        />
-        {form.formState.errors.email && (
-          <p className='text-sm text-red-400'>
-            {form.formState.errors.email.message}
-          </p>
-        )}
-      </div>
-
-      <div className='space-y-2'>
-        <Label htmlFor='password'>Password</Label>
-        <Input
-          id='password'
-          type='password'
-          autoComplete='current-password'
-          aria-invalid={Boolean(form.formState.errors.password)}
-          {...form.register('password')}
-        />
-        {form.formState.errors.password && (
-          <p className='text-sm text-red-400'>
-            {form.formState.errors.password.message}
-          </p>
-        )}
-      </div>
-
-      {serverError && (
-        <p role='alert' className='text-sm text-red-400'>
-          {serverError}
-        </p>
-      )}
-
-      <Button type='submit' className='w-full' disabled={login.isPending}>
-        {login.isPending ? 'Signing in…' : 'Sign in'}
-      </Button>
+    <form onSubmit={submit} className='flex flex-col gap-[18px]' noValidate>
+      <FormServerError message={serverError} />
+      <FormField
+        id='email'
+        label='Email'
+        type='email'
+        autoComplete='email'
+        error={form.formState.errors.email?.message}
+        {...form.register('email')}
+      />
+      <PasswordField
+        id='password'
+        label='Password'
+        autoComplete='current-password'
+        error={form.formState.errors.password?.message}
+        {...form.register('password')}
+      />
+      <SubmitButton pending={login.isPending} pendingLabel='Logging in…'>
+        Log in
+      </SubmitButton>
     </form>
   );
 }
