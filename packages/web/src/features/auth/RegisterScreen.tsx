@@ -11,7 +11,7 @@ export function RegisterScreen() {
   if (invitation === null || !token) {
     return (
       <AuthLayout
-        title='Meal AI'
+        title='Create your account'
         subtitle='This invitation link is invalid or has expired.'
       >
         <Button
@@ -26,7 +26,7 @@ export function RegisterScreen() {
 
   return (
     <AuthLayout
-      title='Meal AI'
+      title='Create your account'
       subtitle={`Create your account for ${invitation.email}`}
     >
       <RegisterForm

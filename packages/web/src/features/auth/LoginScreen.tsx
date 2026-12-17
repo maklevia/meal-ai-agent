@@ -6,7 +6,11 @@ export function LoginScreen() {
   const navigate = useNavigate();
 
   return (
-    <AuthLayout title='MealAI' subtitle='Sign in to continue.'>
+    <AuthLayout
+      title='Log in'
+      subtitle='Find dinner in what you already have.'
+      footer='Meal AI is invitation only. To join, open the link in your invitation.'
+    >
       <LoginForm onSuccess={() => navigate({ to: '/', replace: true })} />
     </AuthLayout>
   );
