@@ -81,6 +81,8 @@
     --overlay: rgba(46, 27, 20, .46);
     --toast: #2E1B14; --toast-fg: #FBF4E4;
     --shadow: 0 18px 50px -12px rgba(84, 45, 24, .32);
+    --chart-1: #EF6144; --chart-2: #1E6A42; --chart-3: #E58A2B;
+    --chart-4: #A81237; --chart-5: #725E4C;
 }
 
 /* DARK */
@@ -104,6 +106,8 @@
     --overlay: rgba(10, 5, 3, .66);
     --toast: #FBF4E4; --toast-fg: #2E1B14;
     --shadow: 0 18px 50px -12px rgba(0, 0, 0, .7);
+    --chart-1: #F06A4E; --chart-2: #84CF9F; --chart-3: #E58A2B;
+    --chart-4: #FF93A9; --chart-5: #C2AD9B;
 }
 
 
