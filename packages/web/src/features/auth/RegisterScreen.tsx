@@ -1,5 +1,7 @@
-import { getRouteApi, useNavigate } from '@tanstack/react-router';
+import { useCallback } from 'react';
+import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { Button } from 'src/components/ui/button';
+import { RegisterArt } from 'src/features/auth/components/AuthArt';
 import { AuthLayout } from 'src/features/auth/components/AuthLayout';
 import { RegisterForm } from 'src/features/auth/components/RegisterForm';
 
@@ -7,18 +9,21 @@ export function RegisterScreen() {
   const { invitation } = getRouteApi('/register').useRouteContext();
   const { token } = getRouteApi('/register').useSearch();
   const navigate = useNavigate();
+  const handleSuccess = useCallback(
+    () => navigate({ to: '/', replace: true }),
+    [navigate],
+  );
 
   if (invitation === null || !token) {
     return (
       <AuthLayout
-        title='Meal AI'
-        subtitle='This invitation link is invalid or has expired.'
+        title='This invitation link doesn’t work'
+        subtitle='It may have expired, been used already, or been copied incompletely. Links last 24 hours. Ask the person who invited you for a new one.'
+        logoWidth={184}
+        panel={<RegisterArt />}
       >
-        <Button
-          className='w-full'
-          onClick={() => navigate({ to: '/login', replace: true })}
-        >
-          Go to login
+        <Button asChild className='w-full'>
+          <Link to='/login'>Go to login</Link>
         </Button>
       </AuthLayout>
     );
@@ -26,14 +31,16 @@ export function RegisterScreen() {
 
   return (
     <AuthLayout
-      title='Meal AI'
-      subtitle={`Create your account for ${invitation.email}`}
+      title='Create your account'
+      logoWidth={184}
+      panel={<RegisterArt />}
     >
       <RegisterForm
         invitation={invitation}
         invitationCode={token}
-        onSuccess={() => navigate({ to: '/', replace: true })}
+        onSuccess={handleSuccess}
       />
     </AuthLayout>
   );
 }
+

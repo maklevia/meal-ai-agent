@@ -1,13 +1,23 @@
-import type { ReactNode } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from 'src/components/ui/button';
 import { useLogout } from 'src/features/auth/hooks/use-logout';
 import { useSession } from 'src/features/auth/hooks/use-session';
 
-export function AppShell({ children }: { children: ReactNode }) {
+type AppShellProps = {
+  children: ReactNode;
+};
+
+export function AppShell({ children }: AppShellProps) {
   const { data: user } = useSession();
   const logout = useLogout();
   const navigate = useNavigate();
+
+  const handleLogout = useCallback(() => {
+    logout.mutate(undefined, {
+      onSettled: () => navigate({ to: '/login', replace: true }),
+    });
+  }, [logout, navigate]);
 
   return (
     <div className='min-h-dvh bg-background'>
@@ -20,11 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             variant='outline'
             size='sm'
             disabled={logout.isPending}
-            onClick={() =>
-              logout.mutate(undefined, {
-                onSettled: () => navigate({ to: '/login', replace: true }),
-              })
-            }
+            onClick={handleLogout}
           >
             {logout.isPending ? 'Signing out…' : 'Sign out'}
           </Button>

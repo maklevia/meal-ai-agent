@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
     "@hookform/resolvers": "^7.0.13",
     "@meal/contracts": "*",
     "@tanstack/react-query": "^5.108.7",
