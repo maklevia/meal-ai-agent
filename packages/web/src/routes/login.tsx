@@ -1,12 +1,11 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { LoginScreen } from 'src/features/auth/LoginScreen';
-import { authKeys } from 'src/features/auth/constants';
+import { sessionQueryOptions } from 'src/features/auth/session';
 
 export const Route = createFileRoute('/login')({
-  beforeLoad: ({ context }) => {
-    if (context.queryClient.getQueryData(authKeys.session)) {
-      throw redirect({ to: '/' });
-    }
+  beforeLoad: async ({ context }) => {
+    const user = await context.queryClient.query(sessionQueryOptions);
+    if (user) throw redirect({ to: '/' });
   },
   component: LoginScreen,
 });

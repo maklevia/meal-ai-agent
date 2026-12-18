@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { authKeys } from 'src/features/auth/constants';
 import { RegisterPendingScreen } from 'src/features/auth/components/RegisterPendingScreen';
+import { sessionQueryOptions } from 'src/features/auth/session';
 import { RegisterScreen } from 'src/features/auth/RegisterScreen';
 import { authApi } from 'src/features/auth/services/auth.api';
 import { ApiError } from 'src/lib/api';
@@ -14,9 +14,8 @@ export const Route = createFileRoute('/register')({
     return parsed.success ? parsed.data : { token: undefined };
   },
   beforeLoad: async ({ context, search }) => {
-    if (context.queryClient.getQueryData(authKeys.session)) {
-      throw redirect({ to: '/' });
-    }
+    const user = await context.queryClient.query(sessionQueryOptions);
+    if (user) throw redirect({ to: '/' });
 
     if (!search.token) return { invitation: null };
 

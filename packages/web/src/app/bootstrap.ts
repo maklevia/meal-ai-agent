@@ -9,7 +9,8 @@ export function bootstrap() {
     onSessionExpired: () => {
       queryClient.setQueryData(authKeys.session, null);
 
-      if (router.state.location.pathname !== '/login') {
+      // don't race an in-flight initial load — its beforeLoad redirect owns that case
+      if (!router.state.isLoading && router.state.location.pathname !== '/login') {
         void router.navigate({ to: '/login', replace: true });
       }
     },
