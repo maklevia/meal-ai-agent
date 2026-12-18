@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { authKeys } from 'src/features/auth/constants';
-import { RegisterPendingScreen, RegisterScreen } from 'src/features/auth/RegisterScreen';
+import { RegisterPendingScreen } from 'src/features/auth/components/RegisterPendingScreen';
+import { RegisterScreen } from 'src/features/auth/RegisterScreen';
 import { authApi } from 'src/features/auth/services/auth.api';
 import { ApiError } from 'src/lib/api';
 import z from 'zod';

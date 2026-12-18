@@ -5,8 +5,9 @@ import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
 import { useLogin } from 'src/features/auth/hooks/use-login';
-import { loginFormSchema, type LoginFormValues } from 'src/features/auth/schemas';
-import { ApiError } from 'src/lib/api';
+import { loginFormSchema } from 'src/features/auth/schemas';
+import type { LoginFormValues } from 'src/features/auth/types';
+import { getErrorMessage } from 'src/lib/api';
 
 export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   const login = useLogin();
@@ -19,12 +20,9 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
 
   const submit = form.handleSubmit((values) => login.mutate(values, { onSuccess }));
 
-  const serverError =
-    login.error instanceof ApiError
-      ? login.error.message
-      : login.error
-        ? 'Could not sign in. Try again.'
-        : null;
+  const serverError = login.error
+    ? getErrorMessage(login.error, 'Could not sign in. Try again.')
+    : null;
 
   return (
     <form onSubmit={submit} className='flex flex-col gap-[18px]' noValidate>

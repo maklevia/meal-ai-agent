@@ -6,11 +6,9 @@ import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
 import { useRegister } from 'src/features/auth/hooks/use-register';
-import {
-  registerFormSchema,
-  type RegisterFormValues,
-} from 'src/features/auth/schemas';
-import { ApiError } from 'src/lib/api';
+import { registerFormSchema } from 'src/features/auth/schemas';
+import type { RegisterFormValues } from 'src/features/auth/types';
+import { getErrorMessage } from 'src/lib/api';
 
 export function RegisterForm({
   invitation,
@@ -40,12 +38,9 @@ export function RegisterForm({
     );
   });
 
-  const serverError =
-    register.error instanceof ApiError
-      ? register.error.message
-      : register.error
-        ? 'Could not create the account. Try again.'
-        : null;
+  const serverError = register.error
+    ? getErrorMessage(register.error, 'Could not create the account. Try again.')
+    : null;
 
   return (
     <form onSubmit={submit} className='flex flex-col gap-4' noValidate>

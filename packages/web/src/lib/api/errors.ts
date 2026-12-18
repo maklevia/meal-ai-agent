@@ -48,3 +48,8 @@ export function toApiError(error: unknown): ApiError {
     { cause: error },
   );
 }
+
+/** User-facing message for a mutation/query error: api message when available, fallback otherwise. */
+export function getErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof ApiError ? error.message : fallback;
+}
