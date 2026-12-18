@@ -1,18 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { loginBodySchema, type LoginBody } from '@meal/contracts';
 import { useForm } from 'react-hook-form';
 import { FormField } from 'src/components/forms/FormField';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
 import { useLogin } from 'src/features/auth/hooks/use-login';
+import { loginFormSchema, type LoginFormValues } from 'src/features/auth/schemas';
 import { ApiError } from 'src/lib/api';
 
 export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   const login = useLogin();
 
-  const form = useForm<LoginBody>({
-    resolver: zodResolver(loginBodySchema),
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginFormSchema),
     defaultValues: { email: '', password: '' },
     mode: 'onSubmit',
   });
