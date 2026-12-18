@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { LoginArt } from 'src/features/auth/components/AuthArt';
 import { AuthLayout } from 'src/features/auth/components/AuthLayout';
@@ -5,6 +6,10 @@ import { LoginForm } from 'src/features/auth/components/LoginForm';
 
 export function LoginScreen() {
   const navigate = useNavigate();
+  const handleSuccess = useCallback(
+    () => navigate({ to: '/', replace: true }),
+    [navigate],
+  );
 
   return (
     <AuthLayout
@@ -14,7 +19,7 @@ export function LoginScreen() {
       logoWidth={216}
       panel={<LoginArt />}
     >
-      <LoginForm onSuccess={() => navigate({ to: '/', replace: true })} />
+      <LoginForm onSuccess={handleSuccess} />
     </AuthLayout>
   );
 }

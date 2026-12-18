@@ -1,6 +1,10 @@
 import { CircleAlert } from 'lucide-react';
 
-export function FormServerError({ message }: { message: string | null }) {
+type FormServerErrorProps = {
+  message: string | null;
+};
+
+export function FormServerError({ message }: FormServerErrorProps) {
   if (!message) return null;
 
   return (

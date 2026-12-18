@@ -1,7 +1,3 @@
-/**
- * Decorative food collages for the coral side panel, positioned exactly as in
- * the design (absolute, square aspect, soft drop shadow).
- */
 const imgClass =
   'absolute aspect-square [filter:drop-shadow(0_14px_14px_rgba(70,20,8,.34))]';
 

@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
 import { ThemeToggle } from 'src/components/ThemeToggle';
 
-/**
- * Split-screen auth layout matching the design:
- * left = centered column (max 380px) on --background, right = coral art panel
- * (hidden <=1000px, where the form goes top-aligned full-width).
- */
+type AuthLayoutProps = {
+  title?: string;
+  subtitle?: string;
+  footer?: string;
+  logoWidth?: number;
+  panel?: ReactNode;
+  children: ReactNode;
+};
+
 export function AuthLayout({
   title,
   subtitle,
@@ -13,14 +17,7 @@ export function AuthLayout({
   logoWidth = 216,
   panel,
   children,
-}: {
-  title?: string;
-  subtitle?: string;
-  footer?: string;
-  logoWidth?: number;
-  panel?: ReactNode;
-  children: ReactNode;
-}) {
+}: AuthLayoutProps) {
   return (
     <div className='grid min-h-dvh bg-background text-foreground min-[1001px]:grid-cols-2'>
       <main className='relative flex flex-col items-center justify-start px-5 pb-8 pt-14 min-[1001px]:justify-center min-[1001px]:p-[40px_24px]'>

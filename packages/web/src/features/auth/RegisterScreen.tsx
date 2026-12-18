@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { Button } from 'src/components/ui/button';
 import { RegisterArt } from 'src/features/auth/components/AuthArt';
@@ -8,6 +9,10 @@ export function RegisterScreen() {
   const { invitation } = getRouteApi('/register').useRouteContext();
   const { token } = getRouteApi('/register').useSearch();
   const navigate = useNavigate();
+  const handleSuccess = useCallback(
+    () => navigate({ to: '/', replace: true }),
+    [navigate],
+  );
 
   if (invitation === null || !token) {
     return (
@@ -33,7 +38,7 @@ export function RegisterScreen() {
       <RegisterForm
         invitation={invitation}
         invitationCode={token}
-        onSuccess={() => navigate({ to: '/', replace: true })}
+        onSuccess={handleSuccess}
       />
     </AuthLayout>
   );

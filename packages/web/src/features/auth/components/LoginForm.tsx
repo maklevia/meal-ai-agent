@@ -9,7 +9,11 @@ import { loginFormSchema } from 'src/features/auth/schemas';
 import type { LoginFormValues } from 'src/features/auth/types';
 import { getErrorMessage } from 'src/lib/api';
 
-export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
+type LoginFormProps = {
+  onSuccess: () => void;
+};
+
+export function LoginForm({ onSuccess }: LoginFormProps) {
   const login = useLogin();
 
   const form = useForm<LoginFormValues>({

@@ -10,15 +10,17 @@ import { registerFormSchema } from 'src/features/auth/schemas';
 import type { RegisterFormValues } from 'src/features/auth/types';
 import { getErrorMessage } from 'src/lib/api';
 
+type RegisterFormProps = {
+  invitation: RegistrationInvitationDto;
+  invitationCode: string;
+  onSuccess: () => void;
+};
+
 export function RegisterForm({
   invitation,
   invitationCode,
   onSuccess,
-}: {
-  invitation: RegistrationInvitationDto;
-  invitationCode: string;
-  onSuccess: () => void;
-}) {
+}: RegisterFormProps) {
   const register = useRegister();
 
   const form = useForm<RegisterFormValues>({

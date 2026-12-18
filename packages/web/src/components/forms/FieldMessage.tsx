@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 
-export function FieldMessage({
-  error,
-  hint,
-}: {
+type FieldMessageProps = {
   error?: string;
   hint?: ReactNode;
-}) {
+};
+
+export function FieldMessage({ error, hint }: FieldMessageProps) {
   if (error) {
     return (
       <p

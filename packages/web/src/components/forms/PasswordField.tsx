@@ -1,8 +1,15 @@
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { FieldMessage } from 'src/components/forms/FieldMessage';
 import { Input } from 'src/components/ui/input';
 import { Label } from 'src/components/ui/label';
+
+type PasswordFieldProps = {
+  id: string;
+  label: string;
+  error?: string;
+  hint?: ReactNode;
+} & React.ComponentProps<typeof Input>;
 
 export function PasswordField({
   id,
@@ -10,13 +17,9 @@ export function PasswordField({
   error,
   hint,
   ...inputProps
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  hint?: ReactNode;
-} & React.ComponentProps<typeof Input>) {
+}: PasswordFieldProps) {
   const [show, setShow] = useState(false);
+  const toggleShow = useCallback(() => setShow((v) => !v), []);
 
   return (
     <div className='flex min-w-0 flex-col gap-1.5'>
@@ -32,7 +35,7 @@ export function PasswordField({
         <button
           type='button'
           aria-label={show ? 'Hide password' : 'Show password'}
-          onClick={() => setShow((v) => !v)}
+          onClick={toggleShow}
           className='absolute right-px top-px grid size-11 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground'
         >
           {show ? <EyeOff className='size-5' /> : <Eye className='size-5' />}
