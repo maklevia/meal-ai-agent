@@ -9,7 +9,7 @@ export function bootstrap() {
     onSessionExpired: () => {
       queryClient.setQueryData(authKeys.session, null);
 
-      if (router.state.location.pathname !== '/login') {
+      if (!router.state.isLoading && router.state.location.pathname !== '/login') {
         void router.navigate({ to: '/login', replace: true });
       }
     },

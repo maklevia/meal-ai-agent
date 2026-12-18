@@ -4,7 +4,9 @@ import { sessionQueryOptions } from 'src/features/auth/session';
 
 export const Route = createFileRoute('/_authed')({
   beforeLoad: async ({ context }) => {
-    const user = await context.queryClient.query(sessionQueryOptions);
+    const user = await context.queryClient
+      .query(sessionQueryOptions)
+      .catch(() => null);
     if (!user) throw redirect({ to: '/login' });
   },
   component: () => (
