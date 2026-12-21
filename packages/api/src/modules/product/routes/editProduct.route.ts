@@ -16,3 +16,4 @@ export const editProductRoute = defineRoute({
     details: req.body.details,
   }),
 });
+

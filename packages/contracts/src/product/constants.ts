@@ -1,1 +1,2 @@
 export const FINISHED_PRODUCTS_WINDOW_DAYS = 7;
+

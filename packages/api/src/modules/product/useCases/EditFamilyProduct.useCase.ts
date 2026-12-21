@@ -16,3 +16,4 @@ export class EditFamilyProductUseCase extends FamilyUseCase<EditProductOptions, 
     });
   }
 }
+

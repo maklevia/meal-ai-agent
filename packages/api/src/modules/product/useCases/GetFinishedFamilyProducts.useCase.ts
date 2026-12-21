@@ -24,3 +24,4 @@ export class GetFinishedFamilyProductsUseCase extends FamilyUseCase<
     return { products: products.map((product) => toProductDto(product)) };
   }
 }
+

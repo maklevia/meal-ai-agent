@@ -14,3 +14,4 @@ export const deleteProductRoute = defineRoute({
     productId: Number(req.params.productId),
   }),
 });
+
