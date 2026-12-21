@@ -13,5 +13,6 @@ export * from 'src/family/schemas';
 export * from 'src/family/types';
 export * from 'src/product/schemas';
 export * from 'src/product/types';
+export * from 'src/product/constants'
 export * from 'src/shopping-list/schemas';
 export * from 'src/shopping-list/types';
