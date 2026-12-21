@@ -13,6 +13,10 @@ import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
+import { Route as AuthedChatRouteImport } from './routes/_authed/chat'
+import { Route as AuthedPantryRouteImport } from './routes/_authed/pantry'
+import { Route as AuthedProfileRouteImport } from './routes/_authed/profile'
+import { Route as AuthedShoppingListRouteImport } from './routes/_authed/shopping-list'
 
 const AuthedRoute = AuthedRouteImport.update({
   id: '/_authed',
@@ -33,15 +37,43 @@ const AuthedIndexRoute = AuthedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedChatRoute = AuthedChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedPantryRoute = AuthedPantryRouteImport.update({
+  id: '/pantry',
+  path: '/pantry',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedProfileRoute = AuthedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedShoppingListRoute = AuthedShoppingListRouteImport.update({
+  id: '/shopping-list',
+  path: '/shopping-list',
+  getParentRoute: () => AuthedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/chat': typeof AuthedChatRoute
+  '/pantry': typeof AuthedPantryRoute
+  '/profile': typeof AuthedProfileRoute
+  '/shopping-list': typeof AuthedShoppingListRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/chat': typeof AuthedChatRoute
+  '/pantry': typeof AuthedPantryRoute
+  '/profile': typeof AuthedProfileRoute
+  '/shopping-list': typeof AuthedShoppingListRoute
   '/': typeof AuthedIndexRoute
 }
 export interface FileRoutesById {
@@ -49,14 +81,41 @@ export interface FileRoutesById {
   '/_authed': typeof AuthedRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/_authed/chat': typeof AuthedChatRoute
+  '/_authed/pantry': typeof AuthedPantryRoute
+  '/_authed/profile': typeof AuthedProfileRoute
+  '/_authed/shopping-list': typeof AuthedShoppingListRoute
   '/_authed/': typeof AuthedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/chat'
+    | '/pantry'
+    | '/profile'
+    | '/shopping-list'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/register' | '/'
-  id: '__root__' | '/_authed' | '/login' | '/register' | '/_authed/'
+  to:
+    | '/login'
+    | '/register'
+    | '/chat'
+    | '/pantry'
+    | '/profile'
+    | '/shopping-list'
+    | '/'
+  id:
+    | '__root__'
+    | '/_authed'
+    | '/login'
+    | '/register'
+    | '/_authed/chat'
+    | '/_authed/pantry'
+    | '/_authed/profile'
+    | '/_authed/shopping-list'
+    | '/_authed/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,14 +154,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/chat': {
+      id: '/_authed/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AuthedChatRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/pantry': {
+      id: '/_authed/pantry'
+      path: '/pantry'
+      fullPath: '/pantry'
+      preLoaderRoute: typeof AuthedPantryRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/profile': {
+      id: '/_authed/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthedProfileRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/shopping-list': {
+      id: '/_authed/shopping-list'
+      path: '/shopping-list'
+      fullPath: '/shopping-list'
+      preLoaderRoute: typeof AuthedShoppingListRouteImport
+      parentRoute: typeof AuthedRoute
+    }
   }
 }
 
 interface AuthedRouteChildren {
+  AuthedChatRoute: typeof AuthedChatRoute
+  AuthedPantryRoute: typeof AuthedPantryRoute
+  AuthedProfileRoute: typeof AuthedProfileRoute
+  AuthedShoppingListRoute: typeof AuthedShoppingListRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
+  AuthedChatRoute: AuthedChatRoute,
+  AuthedPantryRoute: AuthedPantryRoute,
+  AuthedProfileRoute: AuthedProfileRoute,
+  AuthedShoppingListRoute: AuthedShoppingListRoute,
   AuthedIndexRoute: AuthedIndexRoute,
 }
 

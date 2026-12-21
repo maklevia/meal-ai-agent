@@ -1,6 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { HomeScreen } from 'src/features/home/HomeScreen';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_authed/')({
-  component: () => <HomeScreen />,
+  beforeLoad: () => {throw redirect({to: '/chat'})},
 });
