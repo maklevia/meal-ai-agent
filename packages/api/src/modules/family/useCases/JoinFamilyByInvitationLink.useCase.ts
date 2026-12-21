@@ -3,21 +3,18 @@ import { ConflictError } from "src/errors";
 import { FamilyErrorMessages } from "src/errors/messages/family.messages";
 import { NotFoundError } from "src/errors/http/NotFoundError";
 import { FamilyRepository } from "src/modules/family/repositories/Family.repository";
-
-type JoinFamilyByInvitationLinkOptions = {
-  invitationToken: string;
-};
+import type { JoinFamilyInput } from "@meal/contracts";
 
 type JoinFamilyByInvitationLinkResult = void;
 
 export class JoinFamilyByInvitationLinkUseCase extends AuthUseCase<
-  JoinFamilyByInvitationLinkOptions,
+  JoinFamilyInput,
   JoinFamilyByInvitationLinkResult
 > {
   private readonly familyRepository: FamilyRepository = new FamilyRepository();
 
   override async executeAuth(
-    options: JoinFamilyByInvitationLinkOptions,
+    options: JoinFamilyInput,
   ): Promise<JoinFamilyByInvitationLinkResult> {
     const { invitationToken } = options;
 

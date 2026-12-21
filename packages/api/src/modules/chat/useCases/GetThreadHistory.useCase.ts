@@ -2,12 +2,7 @@ import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { ChatMessageDto } from "@meal/contracts";
 import { toChatMessageDto } from "src/modules/chat/serializers";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
-
-type GetThreadHistoryOptions = {
-  threadId: number;
-  beforeId?: number;
-  limit: number;
-};
+import type { ThreadRef, ThreadHistoryQuery } from "@meal/contracts";
 
 type GetThreadHistoryResult = {
   messages: ChatMessageDto[];
@@ -15,14 +10,14 @@ type GetThreadHistoryResult = {
 };
 
 export class GetThreadHistoryUseCase extends ThreadUseCase<
-  GetThreadHistoryOptions,
+  ThreadRef & ThreadHistoryQuery,
   GetThreadHistoryResult
 > {
   private readonly messageRepository: ChatMessageRepository =
     new ChatMessageRepository();
 
   async executeThread(
-    options: GetThreadHistoryOptions,
+    options: ThreadRef & ThreadHistoryQuery,
   ): Promise<GetThreadHistoryResult> {
     const { threadId, beforeId, limit } = options;
 

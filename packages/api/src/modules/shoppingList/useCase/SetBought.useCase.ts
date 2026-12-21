@@ -1,16 +1,12 @@
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { NotFoundError } from "src/errors";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
+import type { ShoppingListItemRef, SetBoughtInput } from "@meal/contracts";
 
-type SetBoughtOptions = {
-  shoppingListItemId: number;
-  isBought: boolean;
-};
-
-export class SetBoughtUseCase extends FamilyUseCase<SetBoughtOptions, void> {
+export class SetBoughtUseCase extends FamilyUseCase<ShoppingListItemRef & SetBoughtInput, void> {
   private readonly shoppingListRepository: ShoppingListRepository =
     new ShoppingListRepository();
-  async executeFamily(options: SetBoughtOptions): Promise<void> {
+  async executeFamily(options: ShoppingListItemRef & SetBoughtInput): Promise<void> {
     const isRowUpdated = await this.shoppingListRepository.setBought({
       ...options,
       familyId: this.user.family.id,

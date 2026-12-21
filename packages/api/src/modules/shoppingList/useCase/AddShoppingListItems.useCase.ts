@@ -1,26 +1,21 @@
 import { ShoppingListItemDto } from "@meal/contracts";
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { toShoppingListItemDto } from "src/modules/shoppingList/serializers";
-import type { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
-import { DeepPartial } from "typeorm";
-
-type AddItemsOptions = {
-  items: DeepPartial<ShoppingListItem>[];
-};
+import type { AddShoppingItemsInput } from "@meal/contracts";
 
 type AddItemsResult = {
   addedItems: ShoppingListItemDto[];
 };
 
 export class AddShoppingListItemsUseCase extends FamilyUseCase<
-  AddItemsOptions,
+  AddShoppingItemsInput,
   AddItemsResult
 > {
   private readonly shoppingListRepository: ShoppingListRepository =
     new ShoppingListRepository();
 
-  async executeFamily(options: AddItemsOptions): Promise<AddItemsResult> {
+  async executeFamily(options: AddShoppingItemsInput): Promise<AddItemsResult> {
     const { items } = options;
 
     const addedItems = await this.shoppingListRepository.createMultiple({

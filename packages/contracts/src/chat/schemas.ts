@@ -6,13 +6,13 @@ export const createThreadBodySchema = z.object({
   scope: z.nativeEnum(ChatThreadScope).default(ChatThreadScope.User),
 });
 
-export type CreateThreadBody = z.infer<typeof createThreadBodySchema>;
+export type CreateThreadInput = z.infer<typeof createThreadBodySchema>;
 
 export const threadParamsSchema = z.object({
   threadId: z.coerce.number().int().positive(),
 });
 
-export type ThreadParams = z.infer<typeof threadParamsSchema>;
+export type ThreadRef = z.infer<typeof threadParamsSchema>;
 
 export const threadHistoryQuerySchema = z.object({
   beforeId: z.coerce.number().int().positive().optional(),
@@ -25,7 +25,6 @@ export const threadIdPayloadSchema = z.object({
   threadId: z.number().int().positive(),
 });
 
-export type ThreadIdPayload = z.infer<typeof threadIdPayloadSchema>;
 
 export const sendMessagePayloadSchema = z.object({
   threadId: z.number().int().positive(),
@@ -33,4 +32,4 @@ export const sendMessagePayloadSchema = z.object({
   clientMessageId: z.string().uuid(),
 });
 
-export type SendMessagePayload = z.infer<typeof sendMessagePayloadSchema>;
+export type SendMessageInput = z.infer<typeof sendMessagePayloadSchema>;

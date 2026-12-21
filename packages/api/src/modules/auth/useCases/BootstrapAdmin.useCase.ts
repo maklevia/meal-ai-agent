@@ -7,12 +7,7 @@ import { AuthService } from "src/modules/auth/Auth.service";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
 import { UserDto } from "@meal/contracts";
 import { toUserDto } from "src/modules/user/serializers";
-
-type BootstrapAdminOptions = {
-  email: string;
-  password: string;
-  name: string;
-};
+import type { BootstrapAdminInput } from "@meal/contracts";
 
 type BootstrapAdminResult = {
   user: UserDto;
@@ -21,13 +16,13 @@ type BootstrapAdminResult = {
 };
 
 export class BootstrapAdminUseCase extends UseCase<
-  BootstrapAdminOptions,
+  BootstrapAdminInput,
   BootstrapAdminResult
 > {
   private readonly authService: AuthService = new AuthService();
   private readonly uow: IUnitOfWork = new UnitOfWork();
 
-  async execute(options: BootstrapAdminOptions): Promise<BootstrapAdminResult> {
+  async execute(options: BootstrapAdminInput): Promise<BootstrapAdminResult> {
     const { email, password, name } = options;
 
     const existsAnyUser = await this.userRepository.existsAny();

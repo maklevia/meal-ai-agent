@@ -2,11 +2,7 @@ import { UseCase } from "src/core/UseCase.base";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { PasswordResetCodeRepository } from "src/modules/auth/repositories/PasswordResetCode.repository";
 import { RefreshTokenRepository } from "src/modules/auth/repositories/RefreshToken.repository";
-
-type ResetPasswordOptions = {
-  resetCode: string;
-  newPassword: string;
-};
+import type { ValidatePasswordResetCodeInput, ResetPasswordInput } from "@meal/contracts";
 
 type ResetPasswordResult = {
     accessToken: string;
@@ -14,7 +10,7 @@ type ResetPasswordResult = {
 };
 
 export class ResetPasswordUsingLinkUseCase extends UseCase<
-  ResetPasswordOptions,
+  ValidatePasswordResetCodeInput & ResetPasswordInput,
   ResetPasswordResult
 > {
   private readonly passwordResetCodeRepository: PasswordResetCodeRepository =
@@ -22,7 +18,7 @@ export class ResetPasswordUsingLinkUseCase extends UseCase<
   private readonly authService: AuthService = new AuthService();
   private readonly refreshTokenRepository: RefreshTokenRepository = new RefreshTokenRepository();
 
-  async execute(options: ResetPasswordOptions): Promise<ResetPasswordResult> {
+  async execute(options: ValidatePasswordResetCodeInput & ResetPasswordInput): Promise<ResetPasswordResult> {
     const { resetCode, newPassword } = options;
 
     const codeRecord = await this.authService.assertValidResetCode(resetCode);

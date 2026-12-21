@@ -1,17 +1,20 @@
 import { BaseRepository } from "src/db/BaseRepository";
 import { Family } from "src/modules/family/entities/Family.entity";
 import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
-import { DeepPartial, EntityManager } from "typeorm";
+import { EntityManager } from "typeorm";
+import type {
+  SetBoughtInput,
+  ShoppingListItemInput,
+  ShoppingListItemRef,
+} from "@meal/contracts";
 
 type CreateMultipleOptions = {
   familyId: number;
-  items: DeepPartial<ShoppingListItem>[];
+  items: ShoppingListItemInput[];
 };
 
-type MarkIsBoughtOptions = {
+type MarkIsBoughtOptions = ShoppingListItemRef & SetBoughtInput & {
   familyId: number;
-  shoppingListItemId: number;
-  isBought: boolean;
 };
 
 export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {

@@ -1,3 +1,5 @@
+import z from "zod";
+
 export type SocketErrorCode =
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'
@@ -17,11 +19,12 @@ export type SocketAck<TData = null> =
   | { ok: true; data: TData }
   | { ok: false; error: SocketErrorBody };
 
-export interface QuantityDto {
-  amount: number;
-  units: string;
-}
+ export const quantitySchema = z.object({
+  amount: z.number().positive(),
+  units: z.string().trim().min(1).max(50),
+}); 
 
+export type QuantityDto = z.infer<typeof quantitySchema>
 export interface ApiErrorBody {
   error: string;
   details?: Array<{ path: string; message: string }>;

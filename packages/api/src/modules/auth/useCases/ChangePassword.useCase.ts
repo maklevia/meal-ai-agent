@@ -3,23 +3,18 @@ import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { AuthenticationError } from "src/errors/http/AuthenticationError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { RefreshTokenRepository } from "src/modules/auth/repositories/RefreshToken.repository";
-
-type ChangePasswordOptions = {
-  oldPassword: string;
-  newPassword: string;
-  currentRefreshToken: string
-};
+import type { ChangePasswordInput } from "@meal/contracts";
 
 type ChangePasswordResult = void;
 
 export class ChangePasswordUseCase extends AuthUseCase<
-  ChangePasswordOptions,
+  ChangePasswordInput & { currentRefreshToken: string },
   ChangePasswordResult
 > {
   private readonly authService: AuthService = new AuthService();
   private readonly refreshTokenRepository: RefreshTokenRepository = new RefreshTokenRepository();
 
-  async executeAuth(options: ChangePasswordOptions): Promise<ChangePasswordResult> {
+  async executeAuth(options: ChangePasswordInput & { currentRefreshToken: string }): Promise<ChangePasswordResult> {
     const { oldPassword, newPassword, currentRefreshToken } = options;
 
     const existingUser =

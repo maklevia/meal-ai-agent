@@ -6,23 +6,20 @@ import { ForbiddenError } from "src/errors";
 import { NotFoundError } from "src/errors/http/NotFoundError";
 import { RefreshTokenRepository } from "src/modules/auth/repositories/RefreshToken.repository";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
-
-type KickFamilyMemberOptions = {
-  memberEmail: string;
-};
+import type { KickMemberInput } from "@meal/contracts";
 
 type KickFamilyMemberResult = void;
 
 export class KickFamilyMemberUseCase extends FamilyUseCase<
-  KickFamilyMemberOptions,
+  KickMemberInput,
   KickFamilyMemberResult
 > {
   private readonly uow: IUnitOfWork = new UnitOfWork();
 
   async executeFamily(
-    options: KickFamilyMemberOptions,
+    options: KickMemberInput,
   ): Promise<KickFamilyMemberResult> {
-    const { memberEmail } = options;
+    const { email: memberEmail } = options;
     const familyId = this.user.family.id;
 
     const member = await this.userRepository.findFamilyMemberByEmail(
