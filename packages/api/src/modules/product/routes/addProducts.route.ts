@@ -1,6 +1,6 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { AddProductsForFamily } from "src/modules/product/useCases/AddProductsForFamily.useCase";
+import { AddProductsForFamilyUseCase } from "src/modules/product/useCases/AddProductsForFamily.useCase";
 import { addProductsBodySchema } from "@meal/contracts";
 
 export const addProductsRoute = defineRoute({
@@ -9,7 +9,7 @@ export const addProductsRoute = defineRoute({
   auth: true,
   family: true,
   validators: { body: addProductsBodySchema },
-  useCase: () => new AddProductsForFamily(),
+  useCase: () => new AddProductsForFamilyUseCase(),
   map: (req) => ({
     products: req.body.products,
   }),

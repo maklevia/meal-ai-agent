@@ -8,12 +8,7 @@ import {
   toThreadRef,
 } from "src/modules/chat/realtime/ChatRealtimeNotifier";
 import { ChatMessageRepository } from "src/modules/chat/repositories/ChatMessage.repository";
-
-type ReceiveUserMessageOptions = {
-  threadId: number;
-  content: string;
-  clientMessageId: string;
-};
+import type { SendMessageInput } from "@meal/contracts";
 
 type ReceiveUserMessageResult = {
   message: ChatMessageDto;
@@ -23,7 +18,7 @@ type ReceiveUserMessageResult = {
 };
 
 export class ReceiveUserMessageUseCase extends ThreadUseCase<
-  ReceiveUserMessageOptions,
+  SendMessageInput,
   ReceiveUserMessageResult
 > {
   private readonly notifier: ChatRealtimeNotifier = getChatRealtimeNotifier();
@@ -31,7 +26,7 @@ export class ReceiveUserMessageUseCase extends ThreadUseCase<
     new ChatMessageRepository();
   private readonly agentService: AgentService = new AgentService();
   async executeThread(
-    options: ReceiveUserMessageOptions,
+    options: SendMessageInput,
   ): Promise<ReceiveUserMessageResult> {
     const { content, clientMessageId } = options;
     const threadId = this.thread.id;

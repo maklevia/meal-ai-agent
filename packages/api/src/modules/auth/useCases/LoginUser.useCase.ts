@@ -4,11 +4,7 @@ import { AuthenticationError } from "src/errors/http/AuthenticationError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { UserDto } from "@meal/contracts";
 import { toUserDto } from "src/modules/user/serializers";
-
-type LoginOptions = {
-  email: string;
-  password: string;
-};
+import type { LoginInput } from "@meal/contracts";
 
 type LoginResult = {
   user: UserDto;
@@ -16,10 +12,10 @@ type LoginResult = {
   refreshToken: string;
 };
 
-export class LoginUserUseCase extends UseCase<LoginOptions, LoginResult> {
+export class LoginUserUseCase extends UseCase<LoginInput, LoginResult> {
   private readonly authService: AuthService = new AuthService();
 
-  async execute(options: LoginOptions): Promise<LoginResult> {
+  async execute(options: LoginInput): Promise<LoginResult> {
     const { email, password } = options;
 
     const existingUser = await this.requireUserByEmail(email);

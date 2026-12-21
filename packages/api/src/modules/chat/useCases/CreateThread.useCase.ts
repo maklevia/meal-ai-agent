@@ -5,24 +5,20 @@ import { ChatThread } from "src/modules/chat/entities/ChatThread.entity";
 import { toChatThreadDto } from "src/modules/chat/serializers";
 import { ChatThreadRepository } from "src/modules/chat/repositories/ChatThread.repository";
 import { ChatThreadDto, ChatThreadScope } from "@meal/contracts";
-
-type CreateThreadOptions = {
-  title: string;
-  scope: ChatThreadScope;
-};
+import type { CreateThreadInput } from "@meal/contracts";
 
 type CreateThreadResult = {
   thread: ChatThreadDto;
 };
 
 export class CreateThreadUseCase extends AuthUseCase<
-  CreateThreadOptions,
+  CreateThreadInput,
   CreateThreadResult
 > {
   private readonly threadRepository: ChatThreadRepository =
     new ChatThreadRepository();
 
-  async executeAuth(options: CreateThreadOptions): Promise<CreateThreadResult> {
+  async executeAuth(options: CreateThreadInput): Promise<CreateThreadResult> {
     const { title, scope } = options;
 
     if (scope === ChatThreadScope.Family) {

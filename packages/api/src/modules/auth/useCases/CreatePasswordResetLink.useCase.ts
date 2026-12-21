@@ -5,23 +5,20 @@ import { NotFoundError } from "src/errors/http/NotFoundError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { RESET_CODE_EXPIRES_IN_HOURS } from "src/modules/auth/constants";
 import { PasswordResetCodeRepository } from "src/modules/auth/repositories/PasswordResetCode.repository";
-
-type CreatePasswordResetLinkOptions = {
-  email: string;
-};
+import type { CreatePasswordResetLinkInput } from "@meal/contracts";
 
 type CreatePasswordResetLinkResult = {
   passwordResetLink: string;
 };
 
 export class CreatePasswordResetLinkUseCase extends UseCase<
-  CreatePasswordResetLinkOptions,
+  CreatePasswordResetLinkInput,
   CreatePasswordResetLinkResult
 > {
     private readonly authService: AuthService = new AuthService();
     private readonly passwordResetLinkRepository: PasswordResetCodeRepository = new PasswordResetCodeRepository();
 
-    async execute(options: CreatePasswordResetLinkOptions): Promise<CreatePasswordResetLinkResult> {
+    async execute(options: CreatePasswordResetLinkInput): Promise<CreatePasswordResetLinkResult> {
         const { email } = options;
 
         const user = await this.userRepository.findUserByEmail(email);

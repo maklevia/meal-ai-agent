@@ -1,24 +1,19 @@
 import { RegistrationInvitationRepository } from "src/modules/auth/repositories/RegistrationInvitation.repository";
-import { UserRole } from "@meal/contracts";
 import { INVITATION_VALID_HOURS } from "src/modules/auth/constants";
 import { AuthUseCase } from "src/core/useCases/AuthUseCase.base";
-
-type CreateRegistrationInvitationOptions = {
-  email: string;
-  role: UserRole;
-};
+import type { CreateRegistrationInvitationInput } from "@meal/contracts";
 
 type CreateRegistrationInvitationResult = {
   invitationLink: string;
 };
 export class CreateRegistrationInvitationUseCase extends AuthUseCase<
-  CreateRegistrationInvitationOptions,
+  CreateRegistrationInvitationInput,
   CreateRegistrationInvitationResult
 > {
   private readonly registrationInvitationRepository: RegistrationInvitationRepository = new RegistrationInvitationRepository();
 
   async executeAuth(
-    options: CreateRegistrationInvitationOptions,
+    options: CreateRegistrationInvitationInput,
   ): Promise<CreateRegistrationInvitationResult> {
     const { email, role } = options;
 

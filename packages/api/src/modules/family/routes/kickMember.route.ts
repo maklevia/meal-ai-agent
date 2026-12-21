@@ -11,7 +11,5 @@ export const kickMemberRoute = defineRoute({
   owner: true,
   validators: { params: kickMemberParamsSchema },
   useCase: () => new KickFamilyMemberUseCase(),
-  map: (req) => ({
-    memberEmail: req.params.email,
-  }),
+  map: (req) => ({ email: req.params.email }),
 });

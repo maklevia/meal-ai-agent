@@ -1,20 +1,17 @@
 import { UseCase } from "src/core/UseCase.base";
 import { AuthService } from "src/modules/auth/Auth.service";
-
-type ValidatePasswordResetCodeOptions = {
-  resetCode: string;
-};
+import type { ValidatePasswordResetCodeInput } from "@meal/contracts";
 
 type ValidatePasswordResetCodeResult = void;
 
 export class ValidatePasswordResetCodeUseCase extends UseCase<
-  ValidatePasswordResetCodeOptions,
+  ValidatePasswordResetCodeInput,
   ValidatePasswordResetCodeResult
 > {
   private readonly authService: AuthService = new AuthService();
 
   async execute(
-    options: ValidatePasswordResetCodeOptions,
+    options: ValidatePasswordResetCodeInput,
   ): Promise<ValidatePasswordResetCodeResult> {
     const { resetCode } = options;
 

@@ -3,20 +3,17 @@ import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { AuthenticationError } from "src/errors/http/AuthenticationError";
 import { AuthService } from "src/modules/auth/Auth.service";
 import { RefreshTokenRepository } from "src/modules/auth/repositories/RefreshToken.repository";
-
-type RefreshOptions = {
-  refreshToken: string;
-};
+import type { TokenCookies } from "@meal/contracts";
 
 type RefreshResult = {
   accessToken: string;
 };
 
-export class RefreshUseCase extends UseCase<RefreshOptions, RefreshResult> {
+export class RefreshUseCase extends UseCase<TokenCookies, RefreshResult> {
   private readonly refreshTokenRepository: RefreshTokenRepository = new RefreshTokenRepository();
   private readonly authService: AuthService = new AuthService();
 
-  async execute(options: RefreshOptions): Promise<RefreshResult> {
+  async execute(options: TokenCookies): Promise<RefreshResult> {
     const { refreshToken } = options;
 
     const {userId, userRole} = this.authService.validateRefreshToken(refreshToken);

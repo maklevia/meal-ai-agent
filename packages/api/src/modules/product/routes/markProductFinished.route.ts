@@ -1,15 +1,15 @@
 import { defineRoute } from "src/core/RouteBuilder";
 import { HttpMethod } from "src/core/HttpMethod";
-import { MarkProductsAsFinishedUseCase } from "src/modules/product/useCases/MarkProductAsFinished.useCase";
-import { markProductParamsSchema } from "@meal/contracts";
+import { MarkProductAsFinishedUseCase } from "src/modules/product/useCases/MarkProductAsFinished.useCase";
+import { productParamSchema } from "@meal/contracts";
 
 export const markProductFinishedRoute = defineRoute({
   method: HttpMethod.Patch,
   path: "/:productId/finish",
   auth: true,
   family: true,
-  validators: { params: markProductParamsSchema },
-  useCase: () => new MarkProductsAsFinishedUseCase(),
+  validators: { params: productParamSchema },
+  useCase: () => new MarkProductAsFinishedUseCase(),
   map: (req) => ({
     productId: Number(req.params.productId),
   }),

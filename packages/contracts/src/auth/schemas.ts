@@ -7,7 +7,7 @@ export const loginBodySchema = z.object({
   password: z.string().min(8),
 });
 
-export type LoginBody = z.infer<typeof loginBodySchema>;
+export type LoginInput = z.infer<typeof loginBodySchema>;
 
 export const registerBodySchema = z.object({
   invitationCode: z.string().uuid(),
@@ -15,7 +15,7 @@ export const registerBodySchema = z.object({
   name: z.string().trim().min(1).max(25),
 });
 
-export type RegisterBody = z.infer<typeof registerBodySchema>;
+export type RegisterInput = z.infer<typeof registerBodySchema>;
 
 export const tokenCookiesSchema = z.object({
   refreshToken: z.string().min(1),
@@ -40,13 +40,13 @@ export const changePasswordBodySchema = z
     path: ['newPassword'],
   });
 
-export type ChangePasswordBody = z.infer<typeof changePasswordBodySchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordBodySchema>;
 
 export const createPasswordResetLinkBodySchema = z.object({
   email: emailSchema,
 });
 
-export type CreatePasswordResetLinkBody = z.infer<
+export type CreatePasswordResetLinkInput = z.infer<
   typeof createPasswordResetLinkBodySchema
 >;
 
@@ -54,7 +54,7 @@ export const validatePasswordResetCodeParamsSchema = z.object({
   resetCode: z.string().uuid(),
 });
 
-export type ValidatePasswordResetCodeParams = z.infer<
+export type ValidatePasswordResetCodeInput = z.infer<
   typeof validatePasswordResetCodeParamsSchema
 >;
 
@@ -62,7 +62,7 @@ export const resetPasswordBodySchema = z.object({
   newPassword: z.string().min(8),
 });
 
-export type ResetPasswordBody = z.infer<typeof resetPasswordBodySchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordBodySchema>;
 
 export const bootstrapAdminBodySchema = z.object({
   email: emailSchema,
@@ -70,14 +70,14 @@ export const bootstrapAdminBodySchema = z.object({
   name: z.string().trim().min(1).max(25),
 });
 
-export type BootstrapAdminBody = z.infer<typeof bootstrapAdminBodySchema>;
+export type BootstrapAdminInput = z.infer<typeof bootstrapAdminBodySchema>;
 
 export const createRegistrationInvitationBodySchema = z.object({
   email: emailSchema,
   role: z.nativeEnum(UserRole),
 });
 
-export type CreateRegistrationInvitationBody = z.infer<
+export type CreateRegistrationInvitationInput = z.infer<
   typeof createRegistrationInvitationBodySchema
 >;
 
@@ -85,6 +85,6 @@ export const validateRegistrationInvitationParamsSchema = z.object({
   invitationCode: z.string().uuid(),
 });
 
-export type ValidateRegistrationInvitationParams = z.infer<
+export type ValidateRegistrationInvitationInput = z.infer<
   typeof validateRegistrationInvitationParamsSchema
 >;

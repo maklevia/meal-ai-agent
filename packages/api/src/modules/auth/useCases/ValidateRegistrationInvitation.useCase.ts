@@ -3,10 +3,7 @@ import { AuthErrorMessages } from "src/errors/messages/auth.messages";
 import { ValidationError } from "src/errors/http/ValidationError";
 import { RegistrationInvitationRepository } from "src/modules/auth/repositories/RegistrationInvitation.repository";
 import { UserRole } from "@meal/contracts";
-
-type ValidateRegistrationInvitationOptions = {
-  invitationCode: string;
-};
+import type { ValidateRegistrationInvitationInput } from "@meal/contracts";
 
 type ValidateRegistrationInvitationResult = {
   email: string;
@@ -14,14 +11,14 @@ type ValidateRegistrationInvitationResult = {
 };
 
 export class ValidateRegistrationInvitationUseCase extends UseCase<
-  ValidateRegistrationInvitationOptions,
+  ValidateRegistrationInvitationInput,
   ValidateRegistrationInvitationResult
 > {
   private readonly registrationInvitationRepository: RegistrationInvitationRepository =
     new RegistrationInvitationRepository();
 
   async execute(
-    options: ValidateRegistrationInvitationOptions,
+    options: ValidateRegistrationInvitationInput,
   ): Promise<ValidateRegistrationInvitationResult> {
     const { invitationCode } = options;
 

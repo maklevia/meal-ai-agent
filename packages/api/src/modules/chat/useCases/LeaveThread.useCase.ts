@@ -1,9 +1,8 @@
 import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
-
-type LeaveThreadOptions = { threadId: number };
+import type { ThreadRef } from "@meal/contracts";
 
 export class LeaveThreadUseCase extends ThreadUseCase<
-  LeaveThreadOptions,
+  ThreadRef,
   void
 > {
   async executeThread(): Promise<void> {}

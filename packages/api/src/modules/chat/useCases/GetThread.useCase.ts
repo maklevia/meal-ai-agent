@@ -2,10 +2,7 @@ import { ThreadUseCase } from "src/core/useCases/ThreadUseCase.base";
 import { getAgentGenerationRegistry } from "src/modules/agent/AgentGenerationRegistry";
 import { AgentGenerationSnapshot, ChatThreadDto } from "@meal/contracts";
 import { toChatThreadDto } from "src/modules/chat/serializers";
-
-type GetThreadOptions = {
-  threadId: number;
-};
+import type { ThreadRef } from "@meal/contracts";
 
 type GetThreadResult = {
   thread: ChatThreadDto;
@@ -13,7 +10,7 @@ type GetThreadResult = {
 };
 
 export class GetThreadUseCase extends ThreadUseCase<
-  GetThreadOptions,
+  ThreadRef,
   GetThreadResult
 > {
   constructor(private readonly registry = getAgentGenerationRegistry()) {

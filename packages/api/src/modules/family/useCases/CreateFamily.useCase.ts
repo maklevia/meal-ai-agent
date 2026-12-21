@@ -5,20 +5,17 @@ import { FamilyErrorMessages } from "src/errors/messages/family.messages";
 import { ConflictError } from "src/errors/http/ConflictError";
 import { FamilyRepository } from "src/modules/family/repositories/Family.repository";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
-
-type CreateFamilyOptions = {
-  familyName: string;
-};
+import type { CreateFamilyInput } from "@meal/contracts";
 
 type CreateFamilyResult = void;
 
 export class CreateFamilyUseCase extends AuthUseCase<
-  CreateFamilyOptions,
+  CreateFamilyInput,
   CreateFamilyResult
 > {
   private readonly uow: IUnitOfWork = new UnitOfWork();
 
-  async executeAuth(options: CreateFamilyOptions): Promise<CreateFamilyResult> {
+  async executeAuth(options: CreateFamilyInput): Promise<CreateFamilyResult> {
     const { familyName } = options;
 
     if (this.user.family) {

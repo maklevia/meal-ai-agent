@@ -7,7 +7,7 @@ type GetNotFinishedProductsResult = {
   products: ProductDto[];
 } | null;
 
-export class GetNotFinishedFamilyProducts extends FamilyUseCase<
+export class GetNotFinishedFamilyProductsUseCase extends FamilyUseCase<
   void,
   GetNotFinishedProductsResult
 > {

@@ -1,20 +1,17 @@
 import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { ProductRepository } from "src/modules/product/repositories/Product.repository";
-
-type MarkProductOptions = {
-  productId: number;
-};
+import type { ProductRef } from "@meal/contracts";
 
 type MarkProductResult = void;
 
-export class MarkProductsAsFinishedUseCase extends FamilyUseCase<
-  MarkProductOptions,
+export class MarkProductAsFinishedUseCase extends FamilyUseCase<
+  ProductRef,
   MarkProductResult
 > {
   private readonly productRepository: ProductRepository =
     new ProductRepository();
 
-  async executeFamily(options: MarkProductOptions): Promise<MarkProductResult> {
+  async executeFamily(options: ProductRef): Promise<MarkProductResult> {
     const { productId } = options;
 
     await this.productRepository.markProductAsFinished({

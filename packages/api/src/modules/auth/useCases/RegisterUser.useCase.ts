@@ -9,12 +9,7 @@ import { RegistrationInvitationRepository } from "src/modules/auth/repositories/
 import { UserRepository } from "src/modules/user/repositories/User.repository";
 import { UserDto } from "@meal/contracts";
 import { toUserDto } from "src/modules/user/serializers";
-
-type RegisterOptions = {
-  invitationCode: string;
-  password: string;
-  name: string;
-};
+import type { RegisterInput } from "@meal/contracts";
 
 type RegisterResult = {
   user: UserDto;
@@ -23,7 +18,7 @@ type RegisterResult = {
 };
 
 export class RegisterUserUseCase extends UseCase<
-  RegisterOptions,
+  RegisterInput,
   RegisterResult
 > {
   private readonly authService: AuthService = new AuthService();
@@ -31,7 +26,7 @@ export class RegisterUserUseCase extends UseCase<
   private readonly invitations: RegistrationInvitationRepository =
     new RegistrationInvitationRepository();
 
-  async execute(options: RegisterOptions): Promise<RegisterResult> {
+  async execute(options: RegisterInput): Promise<RegisterResult> {
     const { invitationCode, password, name } = options;
 
     const invitation =

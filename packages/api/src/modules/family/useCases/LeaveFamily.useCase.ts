@@ -6,20 +6,17 @@ import { ValidationError } from "src/errors";
 import { NotFoundError } from "src/errors/http/NotFoundError";
 import { FamilyRepository } from "src/modules/family/repositories/Family.repository";
 import { UserRepository } from "src/modules/user/repositories/User.repository";
-
-type LeaveFamilyOptions = {
-  newOwnerEmail?: string;
-};
+import type { LeaveFamilyInput } from "@meal/contracts";
 
 type LeaveFamilyResult = void;
 
 export class LeaveFamilyUseCase extends FamilyUseCase<
-  LeaveFamilyOptions,
+  LeaveFamilyInput,
   LeaveFamilyResult
 > {
   private readonly uow: IUnitOfWork = new UnitOfWork();
 
-  async executeFamily(options: LeaveFamilyOptions): Promise<LeaveFamilyResult> {
+  async executeFamily(options: LeaveFamilyInput): Promise<LeaveFamilyResult> {
     const { newOwnerEmail } = options;
     const familyId = this.user.family.id;
     const ownerId = this.user.family.ownerId;
