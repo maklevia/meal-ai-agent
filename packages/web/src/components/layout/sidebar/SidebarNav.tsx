@@ -17,7 +17,7 @@ export function SidebarNav() {
             key={item.to}
             to={item.to}
             className='flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium hover:bg-muted
-            aria-current-[page]:bg-primary aria-current-[page]:text-primary-foreground aria-current-[page]:font-semibold'
+            aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:font-semibold'
           >
             <Icon className='size-5' /> {item.label}
           </Link>

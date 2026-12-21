@@ -8,13 +8,13 @@ export function SidebarUser() {
   if (!user) return null;
 
   return (
-    <div className='flex items-center gap-2.5 border-t border-border py-2.5 pr-2.5'>
+    <div className='flex items-center gap-2.5 border-t border-border pl-5 py-2.5 pr-2.5'>
       <Link
         to='/profile'
-        className='flex min-w-0 items-center gap-2.5 rounded-xl hover:bg-muted'
+        className='flex flex-1 min-w-0 items-center gap-2.5 rounded-xl hover:bg-muted'
       >
         <Avatar name={user.name} />
-        <span className='min-w-0 flex-1 truncate font-semibols'>
+        <span className='min-w-0 flex-1 truncate font-semibold'>
           {user.name}
         </span>
       </Link>
