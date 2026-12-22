@@ -1,5 +1,5 @@
 export const FAMILY_ENDPOINTS = {
-  get: '/family',
+  current: '/family',
 } as const;
 
 export const familyKeys = {

@@ -4,13 +4,11 @@ import { familyKeys } from 'src/features/family/constants';
 import { familyApi } from 'src/features/family/services/family.api';
 
 export function useFamily() {
-  const { data, isLoading, error } = useQuery({
+  return useQuery({
     queryKey: familyKeys.current,
-    queryFn: familyApi.get,
+    queryFn: familyApi.current,
     staleTime: Infinity,
     refetchOnMount: false,
     enabled: !!useSession().data?.familyId,
   });
-
-  return { data, isLoading, error };
 }

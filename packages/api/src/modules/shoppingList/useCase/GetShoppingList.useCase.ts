@@ -3,9 +3,7 @@ import { FamilyUseCase } from "src/core/useCases/FamilyUseCase.base";
 import { toShoppingListItemDto } from "src/modules/shoppingList/serializers";
 import { ShoppingListRepository } from "src/modules/shoppingList/repositories/ShoppingList.repository";
 
-type GetShoppingListResult = {
-  shoppingList: ShoppingListItemDto[];
-};
+type GetShoppingListResult = ShoppingListItemDto[];
 
 export class GetShoppingListUseCase extends FamilyUseCase<
   void,
@@ -19,6 +17,6 @@ export class GetShoppingListUseCase extends FamilyUseCase<
       this.user.family.id,
     );
 
-    return { shoppingList: shoppingList.map(toShoppingListItemDto) };
+    return shoppingList.map(toShoppingListItemDto);
   }
 }
