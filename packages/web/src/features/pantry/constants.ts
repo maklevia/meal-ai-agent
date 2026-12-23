@@ -2,7 +2,6 @@ export const pantryKeys = {
   all: ['pantry'] as const,
   list: ['pantry', 'list'] as const,
   finished: ['pantry', 'finished'] as const,
-  
 };
 
 export const PANTRY_QUERY_DEFAULTS = {
@@ -13,5 +12,6 @@ export const PANTRY_QUERY_DEFAULTS = {
 
 export const PANTRY_ENDPOINTS = {
   list: '/products',
-  add: '/products'
-} as const
+  add: '/products',
+  update: '/products/:productId',
+} as const;

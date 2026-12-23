@@ -1,7 +1,8 @@
-import type { AddProductsInput, ProductDto } from '@meal/contracts';
+import type { AddProductsInput, ProductDto, ProductInput, ProductRef } from '@meal/contracts';
 import { PANTRY_ENDPOINTS } from 'src/features/pantry/constants';
 import { apiRequest } from 'src/lib/api';
 import { HTTP_METHOD } from 'src/lib/api/constants';
+import { buildPath } from 'src/lib/api/paths';
 
 export const pantryApi = {
   list: () =>
@@ -14,5 +15,11 @@ export const pantryApi = {
       method: HTTP_METHOD.Post,
       url: PANTRY_ENDPOINTS.add,
       data: products,
+    }),
+  update: (ref: ProductRef, body: ProductInput) =>
+    apiRequest<void>({
+      method: HTTP_METHOD.Patch,
+      url: buildPath(PANTRY_ENDPOINTS.update, { productId: String(ref.productId) }),
+      data: body,
     }),
 };

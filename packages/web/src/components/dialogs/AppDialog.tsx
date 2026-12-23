@@ -1,4 +1,4 @@
-import type { SubmitEventHandler, ReactNode } from 'react';
+import { useState, type ReactNode, type SubmitEvent } from 'react';
 import { Button } from 'src/components/ui/button';
 import {
   Dialog,
@@ -8,22 +8,26 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from 'src/components/ui/dialog';
 
 type AppDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  trigger?: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   title: string;
   description?: string;
   children: ReactNode;
   actionLabel: string;
   actionVariant?: 'default' | 'destructive';
   actionDisabled?: boolean;
-  onSubmit: SubmitEventHandler<HTMLFormElement>;
+  onSubmit: (event: SubmitEvent<HTMLFormElement>) => boolean | Promise<boolean>;
+  onClose?: () => void;
 };
 
 export function AppDialog({
-  open,
+  trigger,
+  open: openProp,
   onOpenChange,
   title,
   description,
@@ -32,17 +36,38 @@ export function AppDialog({
   actionVariant = 'default',
   actionDisabled,
   onSubmit,
+  onClose
 }: AppDialogProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = openProp ?? internalOpen;
+
+  const handleOpenChange = (next: boolean) => {
+    if (openProp === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+    if (!next) onClose?.();
+  };
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    try {
+      const shouldClose = await onSubmit(event);
+      if (shouldClose) handleOpenChange(false);
+    } catch {
+      // the caller renders the error; the dialog stays open
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent>
-        <form onSubmit={onSubmit}>
+        <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             {description && <DialogDescription>{description}</DialogDescription>}
           </DialogHeader>
           {children}
-          <DialogFooter>
+          <DialogFooter className='max-sm:[&>button]:flex-1'>
             <DialogClose asChild>
               <Button variant='ghost' type='button'>
                 Cancel
