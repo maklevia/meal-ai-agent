@@ -4,9 +4,9 @@ import { Toaster } from 'src/components/ui/sonner';
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className='grid h-dvh grid-cols-[284px_minmax(0,1fr)] bg-background text-foreground'>
+    <div className='grid min-h-dvh grid-cols-[284px_minmax(0,1fr)] bg-background text-foreground'>
       <Sidebar threads={<></>} />
-      <main className='relative flex h-dvh min-h-0 min-w-0 flex-col overflow-y-auto'>
+      <main className='relative min-w-0'>
         {children}
         <Toaster />
       </main>

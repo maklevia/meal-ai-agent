@@ -9,7 +9,7 @@ type SidebarProps = { threads?: ReactNode };
 
 export function Sidebar({ threads }: SidebarProps) {
   return (
-    <aside className='flex h-dvh min-h-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground'>
+    <aside className='sticky top-0 flex h-dvh min-h-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground'>
       <Link to='/chat' className='flex justify-center px-5 pb-3.5 pt-[18px]'>
         <img
           src='/assets/logo.png'

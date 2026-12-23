@@ -14,7 +14,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          position: "absolute",
+          position: "fixed",
           "--normal-bg": "var(--toast)",
           "--normal-text": "var(--toast-fg)",
           "--normal-border": "transparent",

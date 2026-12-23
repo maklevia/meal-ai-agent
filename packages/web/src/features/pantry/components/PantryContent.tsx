@@ -37,7 +37,7 @@ export function PantryContent({ view, addAction }: PantryContentProps) {
 
       {productsLists.current.length > 0 && (
         <ProductList products={productsLists.current} row={ProductRow} />
-      )g}
+      )}
 
       {productsLists.finished.length > 0 && (
         <ProductList
