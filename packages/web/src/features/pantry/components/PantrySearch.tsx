@@ -1,5 +1,4 @@
 import { Search } from 'lucide-react';
-import { useState, type ChangeEvent } from 'react';
 import { Input } from 'src/components/ui/input';
 
 type PantrySearchProps = {
