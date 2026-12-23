@@ -7,7 +7,10 @@ export type PantryView =
   | { status: 'empty' }
   | {
       status: 'ready';
-      products: ProductDto[];
+      products: {
+        current: ProductDto[];
+        finished: ProductDto[];
+      };
       productCount: number;
       familyName: string;
     };

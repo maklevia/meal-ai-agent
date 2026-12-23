@@ -12,6 +12,7 @@ export const PANTRY_QUERY_DEFAULTS = {
 
 export const PANTRY_ENDPOINTS = {
   list: '/products',
+  finished: '/products/finished',
   add: '/products',
   update: '/products/:productId',
 } as const;
