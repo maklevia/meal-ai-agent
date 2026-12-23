@@ -17,7 +17,7 @@ type AppDialogProps = {
   onOpenChange?: (open: boolean) => void;
   title: string;
   description?: string;
-  children: ReactNode;
+  children?: ReactNode;
   actionLabel: string;
   actionVariant?: 'default' | 'destructive';
   actionDisabled?: boolean;

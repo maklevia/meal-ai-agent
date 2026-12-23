@@ -34,4 +34,18 @@ export const pantryApi = {
       }),
       data: body,
     }),
+  delete: (ref: ProductRef) =>
+    apiRequest<void>({
+      method: HTTP_METHOD.Delete,
+      url: buildPath(PANTRY_ENDPOINTS.delete, {
+        productId: String(ref.productId),
+      }),
+    }),
+  markAsFinished: (ref: ProductRef) =>
+    apiRequest<void>({
+      method: HTTP_METHOD.Patch,
+      url: buildPath(PANTRY_ENDPOINTS.markAsFinished, {
+        productId: String(ref.productId),
+      }),
+    }),
 };

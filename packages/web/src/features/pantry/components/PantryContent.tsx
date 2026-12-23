@@ -25,6 +25,9 @@ export function PantryContent({ view, addAction }: PantryContentProps) {
     query: searchQuery,
   });
 
+  const noMatches =
+    productsLists.current.length === 0 && productsLists.finished.length === 0;
+
   return (
     <Page>
       <PantryHeader
@@ -33,7 +36,7 @@ export function PantryContent({ view, addAction }: PantryContentProps) {
         action={addAction}
       />
 
-      <PantrySearch value={searchQuery} onChange={onSearchChange} />
+      <PantrySearch value={searchQuery} onChange={onSearchChange} noMatches={noMatches}/>
 
       {productsLists.current.length > 0 && (
         <ProductList products={productsLists.current} row={ProductRow} />

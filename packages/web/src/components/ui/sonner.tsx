@@ -15,6 +15,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       style={
         {
           position: "fixed",
+          /* center over the content column, not the viewport (sidebar 284px) — design: .shell~.toast */
+          left: "calc(50% + 142px)",
           "--normal-bg": "var(--toast)",
           "--normal-text": "var(--toast-fg)",
           "--normal-border": "transparent",
