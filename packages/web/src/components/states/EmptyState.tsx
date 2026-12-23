@@ -14,7 +14,9 @@ export function EmptyState({ resource, action }: EmptyStateProps) {
 
   return (
     <StateView
-      media={<img src='assets/food-citrus.svg' alt='' className='size-[136px]' />}
+      media={
+        <img src='assets/food-citrus.svg' alt='' className='size-[136px]' />
+      }
       title={`Your ${resource} is empty`}
       description={description}
       action={action}

@@ -7,7 +7,12 @@ type StateViewProps = {
   action?: ReactNode;
 };
 
-export function StateView({ media, title, description, action }: StateViewProps) {
+export function StateView({
+  media,
+  title,
+  description,
+  action,
+}: StateViewProps) {
   return (
     <div className='m-auto flex flex-col items-center gap-3.5 p-12 px-5 text-center'>
       {media}
