@@ -1,9 +1,5 @@
 import type { ReactNode } from 'react';
 
-/**
- * Design `.ph`: flex row, gap 12px, first div flex:1 min-width:0.
- * Subtitle is a sibling line pulled up under the header (design `.sub`: margin-top -20px).
- */
 type PageHeaderProps = {
   title: string;
   subtitle?: string;
