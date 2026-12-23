@@ -3,9 +3,7 @@ import { FamilyUseCase } from 'src/core/useCases/FamilyUseCase.base';
 import { ProductRepository } from 'src/modules/product/repositories/Product.repository';
 import { toProductDto } from 'src/modules/product/serializers';
 
-type GetFinishedProductsResult = {
-  products: ProductDto[];
-} | null;
+type GetFinishedProductsResult = ProductDto[];
 
 export class GetFinishedFamilyProductsUseCase extends FamilyUseCase<
   void,
@@ -19,9 +17,7 @@ export class GetFinishedFamilyProductsUseCase extends FamilyUseCase<
         this.user.family.id,
       );
 
-    if (products.length === 0) return null;
-
-    return { products: products.map((product) => toProductDto(product)) };
+    return products.map((product) => toProductDto(product));
   }
 }
 

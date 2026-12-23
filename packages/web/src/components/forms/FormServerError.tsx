@@ -8,12 +8,12 @@ export function FormServerError({ message }: FormServerErrorProps) {
   if (!message) return null;
 
   return (
-    <div
+    <p
       role='alert'
-      className='flex items-start gap-2.5 rounded-xl bg-destructive-soft p-[12px_14px] font-medium text-destructive'
+      className='flex items-start gap-1.5 text-sm font-medium text-destructive'
     >
-      <CircleAlert className='size-5 shrink-0' />
+      <CircleAlert className='mt-0.5 size-4 shrink-0' />
       <span>{message}</span>
-    </div>
+    </p>
   );
 }

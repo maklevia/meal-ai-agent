@@ -1,6 +1,6 @@
-import { BaseRepository } from "src/db/BaseRepository";
-import { Family } from "src/modules/family/entities/Family.entity";
-import { EntityManager } from "typeorm";
+import { BaseRepository } from 'src/db/BaseRepository';
+import { Family } from 'src/modules/family/entities/Family.entity';
+import { EntityManager } from 'typeorm';
 
 type UpdateFamilyOwnerOptions = {
   familyId: number;
@@ -58,5 +58,10 @@ export class FamilyRepository extends BaseRepository<Family> {
   async updateFamilyOwner(options: UpdateFamilyOwnerOptions): Promise<void> {
     const { familyId, newOwnerId } = options;
     await this.repo.update({ id: familyId }, { ownerId: newOwnerId });
+  }
+
+  async getFamily(familyId: number): Promise<Family | null> {
+    const family = await this.repo.findOne({ where: { id: familyId } });
+    return family;
   }
 }
