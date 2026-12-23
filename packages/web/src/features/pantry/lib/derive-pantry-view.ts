@@ -7,7 +7,7 @@ type DerivePantryViewInput = {
   user: UserDto | undefined | null;
   family: ServerState<FamilyDto>;
   products: ServerState<ProductDto[]>;
-  finishedProducts: ServerState<ProductDto[]>
+  finishedProducts: ServerState<ProductDto[]>;
 };
 
 export function derivePantryView({
@@ -35,7 +35,8 @@ export function derivePantryView({
   if (family.phase !== 'ready') return { status: 'loading' };
   const current = products.data;
   const finished = finishedProducts.data;
-  if (current.length === 0 && finished.length === 0) return { status: 'empty' };
+  if (current.length === 0 && finished.length === 0)
+    return { status: 'empty' };
   return {
     status: 'ready',
     products: { current, finished },

@@ -16,5 +16,5 @@ export const PANTRY_ENDPOINTS = {
   add: '/products',
   update: '/products/:productId',
   delete: '/products/:productId',
-  markAsFinished: '/products/:productId/finish'
+  markAsFinished: '/products/:productId/finish',
 } as const;

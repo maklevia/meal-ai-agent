@@ -11,10 +11,11 @@ type ProductRowProps = {
 };
 
 export function ProductRow({ product }: ProductRowProps) {
-  const { mutateAsync: deleteProduct, isPending: isDeleting } = useDeleteProduct();
+  const { mutateAsync: deleteProduct, isPending: isDeleting } =
+    useDeleteProduct();
   const { mutate: finishProduct } = useFinishProduct();
 
-  const onFinishClick = () => finishProduct(product.id);
+  const handleFinish = () => finishProduct(product.id);
 
   return (
     <li className='flex min-h-[60px] items-center gap-3.5 border-t border-border px-2.5 py-2 pl-[18px] first:border-t-0'>
@@ -31,7 +32,7 @@ export function ProductRow({ product }: ProductRowProps) {
           className='text-muted-foreground'
           title='Mark as finished'
           aria-label={`Mark ${product.name} as finished`}
-          onClick={onFinishClick}
+          onClick={handleFinish}
         >
           <CircleCheck className='size-5' />
         </Button>

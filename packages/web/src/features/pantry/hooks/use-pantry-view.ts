@@ -7,8 +7,14 @@ import { derivePantryView } from 'src/features/pantry/lib/derive-pantry-view';
 export function usePantryView() {
   const sessionQuery = useSession();
   const family = useFamily();
-  const products = useProducts({ enabled: !!sessionQuery.data?.familyId });
-  const finishedProducts = useFinishedProducts({enabled: !!sessionQuery.data?.familyId})
+  const enabled = !!sessionQuery.data?.familyId;
+  const products = useProducts({ enabled });
+  const finishedProducts = useFinishedProducts({ enabled });
 
-  return derivePantryView({ user: sessionQuery.data, family, products, finishedProducts });
+  return derivePantryView({
+    user: sessionQuery.data,
+    family,
+    products,
+    finishedProducts,
+  });
 }

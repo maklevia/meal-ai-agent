@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { Page } from 'src/components/layout/Page';
 import { EmptyState } from 'src/components/states/EmptyState';
 import { ErrorState } from 'src/components/states/ErrorState';
 import { FamilyGate } from 'src/components/states/FamilyGate';
@@ -24,13 +25,29 @@ export function PantryScreen() {
 
   switch (view.status) {
     case 'no-family':
-      return <FamilyGate resource='pantry' />;
+      return (
+        <Page>
+          <FamilyGate resource='pantry' />
+        </Page>
+      );
     case 'loading':
-      return <LoadingRows />;
+      return (
+        <Page>
+          <LoadingRows />
+        </Page>
+      );
     case 'error':
-      return <ErrorState title={view.message} onRetry={view.retry} />;
+      return (
+        <Page>
+          <ErrorState title={view.message} onRetry={view.retry} />
+        </Page>
+      );
     case 'empty':
-      return <EmptyState resource='pantry' action={addAction} />;
+      return (
+        <Page>
+          <EmptyState resource='pantry' action={addAction} />
+        </Page>
+      );
     case 'ready':
       return <PantryContent view={view} addAction={addAction} />;
   }
