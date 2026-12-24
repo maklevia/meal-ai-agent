@@ -41,6 +41,7 @@ export class ProductRepository extends BaseRepository<Product> {
         },
         finishedAt: IsNull(),
       },
+      order: { createdAt: 'DESC' },
     });
   }
 

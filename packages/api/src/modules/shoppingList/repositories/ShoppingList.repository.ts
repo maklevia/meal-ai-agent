@@ -31,12 +31,30 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
   ): Promise<ShoppingListItem[]> {
     const { items, familyId } = options;
 
-    const records = items.map((item) => ({
-      ...item,
-      family: { id: familyId } as Family,
-    }));
+    return this.repo.manager.transaction(async (tm) => {
+      await tm.findOneOrFail(Family, {
+        where: { id: familyId },
+        lock: { mode: 'pessimistic_write' },
+      });
 
-    return this.repo.save(records);
+      const existing = await tm.findBy(ShoppingListItem, {
+        family: { id: familyId },
+      });
+      const existingNames = new Set(
+        existing.map((item) => item.name.trim().toLowerCase()),
+      );
+
+      const records = items
+        .filter((item) => !existingNames.has(item.name.trim().toLowerCase()))
+        .map((item) => ({
+          ...item,
+          family: { id: familyId } as Family,
+        }));
+
+      if (records.length === 0) return [];
+
+      return tm.save(ShoppingListItem, records);
+    });
   }
 
   async setBought(options: MarkIsBoughtOptions): Promise<boolean> {

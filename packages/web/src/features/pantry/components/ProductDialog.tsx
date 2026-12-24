@@ -1,5 +1,5 @@
 import type { ProductDto } from '@meal/contracts';
-import type { ReactNode, SubmitEvent } from 'react';
+import { useMemo, type ReactNode, type SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { AppDialog } from 'src/components/dialogs/AppDialog';
@@ -30,17 +30,21 @@ export function ProductDialog({
   const saveProduct = useSaveProduct();
   const isEdit = !!product;
 
-  const defaultValues: ProductFormValues = {
-    name: product?.name ?? initialName,
-    details: {
-      amount: product?.details.amount ?? ('' as unknown as number),
-      units: product?.details.units ?? '',
-    },
-  };
+  const defaultValues: ProductFormValues = useMemo(
+    () => ({
+      name: product?.name ?? initialName,
+      details: {
+        amount: product?.details.amount ?? ('' as unknown as number),
+        units: product?.details.units ?? '',
+      },
+    }),
+    [product, initialName],
+  );
 
   const form = useForm<ProductFormValues>({
     resolver: productFormResolver,
     defaultValues,
+    values: defaultValues,
     mode: 'onSubmit',
     shouldUnregister: true,
   });
@@ -71,7 +75,7 @@ export function ProductDialog({
       onOpenChange={onOpenChange}
       title={isEdit ? 'Edit product' : 'Add product'}
       actionLabel={isEdit ? 'Save changes' : 'Add product'}
-      actionDisabled={saveProduct.isPending}
+      actionDisabled={saveProduct.isPending || (isEdit && !form.formState.isDirty)}
       onSubmit={submit}
       onClose={() => form.reset(defaultValues)}
     >
