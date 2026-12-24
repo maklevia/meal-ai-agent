@@ -75,7 +75,7 @@ export function ProductDialog({
       onOpenChange={onOpenChange}
       title={isEdit ? 'Edit product' : 'Add product'}
       actionLabel={isEdit ? 'Save changes' : 'Add product'}
-      actionDisabled={saveProduct.isPending}
+      actionDisabled={saveProduct.isPending || (isEdit && !form.formState.isDirty)}
       onSubmit={submit}
       onClose={() => form.reset(defaultValues)}
     >

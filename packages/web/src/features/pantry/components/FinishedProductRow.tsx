@@ -10,7 +10,8 @@ type FinishedProductRowProps = {
 };
 
 export function FinishedProductRow({ product }: FinishedProductRowProps) {
-  const { mutate: addShoppingListItem } = useAddShoppingListItem();
+  const { mutate: addShoppingListItem, isPending: isAdding } =
+    useAddShoppingListItem();
 
   const handleBuyAgain = () => {
     const item: ShoppingListItemInput = {
@@ -38,6 +39,7 @@ export function FinishedProductRow({ product }: FinishedProductRowProps) {
         variant='ghost'
         className='px-3'
         aria-label={`Add ${product.name} to shopping list`}
+        disabled={isAdding}
         onClick={handleBuyAgain}
       >
         <ShoppingCart className='size-[18px]' />
