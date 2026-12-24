@@ -1,21 +1,22 @@
-import { BaseRepository } from "src/db/BaseRepository";
-import { Family } from "src/modules/family/entities/Family.entity";
-import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
-import { EntityManager } from "typeorm";
+import { BaseRepository } from 'src/db/BaseRepository';
+import { Family } from 'src/modules/family/entities/Family.entity';
+import { ShoppingListItem } from 'src/modules/shoppingList/entities/ShoppingListItem.entity';
+import { EntityManager } from 'typeorm';
 import type {
   SetBoughtInput,
   ShoppingListItemInput,
   ShoppingListItemRef,
-} from "@meal/contracts";
+} from '@meal/contracts';
 
 type CreateMultipleOptions = {
   familyId: number;
   items: ShoppingListItemInput[];
 };
 
-type MarkIsBoughtOptions = ShoppingListItemRef & SetBoughtInput & {
-  familyId: number;
-};
+type MarkIsBoughtOptions = ShoppingListItemRef &
+  SetBoughtInput & {
+    familyId: number;
+  };
 
 export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
   constructor(manager?: EntityManager) {
@@ -63,7 +64,7 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
       .createQueryBuilder()
       .update(ShoppingListItem)
       .set({ isBought: isBought })
-      .where("id = :itemId AND family_id = :familyId", {
+      .where('id = :itemId AND family_id = :familyId', {
         itemId: shoppingListItemId,
         familyId,
       })
@@ -78,5 +79,21 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
     const result = await this.repo.findBy({ family: { id: familyId } });
 
     return result;
+  }
+
+  async deleteShoppingListItem(
+    options: ShoppingListItemRef & { familyId: number },
+  ): Promise<boolean> {
+    const { shoppingListItemId, familyId } = options;
+    const result = await this.repo
+      .createQueryBuilder()
+      .delete()
+      .where('id = :itemId AND family_id = :familyId', {
+        itemId: shoppingListItemId,
+        familyId,
+      })
+      .execute();
+
+    return !!result.affected;
   }
 }
