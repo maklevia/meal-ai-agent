@@ -1,20 +1,26 @@
-import { BaseRepository } from "src/db/BaseRepository";
-import { Family } from "src/modules/family/entities/Family.entity";
-import { ShoppingListItem } from "src/modules/shoppingList/entities/ShoppingListItem.entity";
-import { EntityManager } from "typeorm";
+import { BaseRepository } from 'src/db/BaseRepository';
+import { Family } from 'src/modules/family/entities/Family.entity';
+import { ShoppingListItem } from 'src/modules/shoppingList/entities/ShoppingListItem.entity';
+import { EntityManager } from 'typeorm';
 import type {
   SetBoughtInput,
   ShoppingListItemInput,
   ShoppingListItemRef,
-} from "@meal/contracts";
+} from '@meal/contracts';
 
 type CreateMultipleOptions = {
   familyId: number;
   items: ShoppingListItemInput[];
 };
 
-type MarkIsBoughtOptions = ShoppingListItemRef & SetBoughtInput & {
+type MarkIsBoughtOptions = ShoppingListItemRef &
+  SetBoughtInput & {
+    familyId: number;
+  };
+
+type DeleteManyOptions = {
   familyId: number;
+  ids: number[];
 };
 
 export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
@@ -63,7 +69,7 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
       .createQueryBuilder()
       .update(ShoppingListItem)
       .set({ isBought: isBought })
-      .where("id = :itemId AND family_id = :familyId", {
+      .where('id = :itemId AND family_id = :familyId', {
         itemId: shoppingListItemId,
         familyId,
       })
@@ -75,8 +81,47 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
   }
 
   async getShoppingList(familyId: number): Promise<ShoppingListItem[]> {
-    const result = await this.repo.findBy({ family: { id: familyId } });
+    const result = await this.repo.find({
+      where: { family: { id: familyId } },
+      order: { createdAt: 'DESC' },
+    });
 
     return result;
+  }
+
+  async deleteShoppingListItem(
+    options: ShoppingListItemRef & { familyId: number },
+  ): Promise<boolean> {
+    const { shoppingListItemId, familyId } = options;
+    const result = await this.repo
+      .createQueryBuilder()
+      .delete()
+      .where('id = :itemId AND family_id = :familyId', {
+        itemId: shoppingListItemId,
+        familyId,
+      })
+      .execute();
+
+    return !!result.affected;
+  }
+
+  async deleteMany(options: DeleteManyOptions): Promise<number> {
+    const { ids, familyId } = options;
+
+    return this.repo.manager.transaction(async (tm) => {
+      await tm.findOneOrFail(Family, {
+        where: { id: familyId },
+        lock: { mode: 'pessimistic_write' },
+      });
+
+      const result = await tm
+        .createQueryBuilder()
+        .delete()
+        .from(ShoppingListItem)
+        .where('family_id = :familyId AND id IN (:...ids)', { familyId, ids })
+        .execute();
+
+      return result.affected ?? 0;
+    });
   }
 }

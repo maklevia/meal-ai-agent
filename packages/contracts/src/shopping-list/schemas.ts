@@ -1,8 +1,8 @@
 import z from "zod";
-import { quantitySchema } from "src/shared";
+import { productNameSchema, quantitySchema } from "src/shared";
 
 export const shoppingListItemInputSchema = z.object({
-  name: z.string().trim().min(1).max(255),
+  name: productNameSchema,
   details: quantitySchema,
 });
 
@@ -25,3 +25,9 @@ export const setBoughtBodySchema = z.object({
 })
 
 export type SetBoughtInput = z.infer<typeof setBoughtBodySchema>;
+
+export const deleteShoppingItemsBodySchema = z.object({
+  ids: z.array(z.coerce.number().int().positive()).min(1),
+});
+
+export type DeleteShoppingItemsInput = z.infer<typeof deleteShoppingItemsBodySchema>;

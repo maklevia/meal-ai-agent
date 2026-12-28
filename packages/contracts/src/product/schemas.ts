@@ -1,8 +1,8 @@
-import { quantitySchema } from 'src/shared';
+import { productNameSchema, quantitySchema } from 'src/shared';
 import { z } from 'zod';
 
 const productBodySchema = z.object({
-  name: z.string().trim().min(1).max(255),
+  name: productNameSchema,
   details: quantitySchema,
 });
 
