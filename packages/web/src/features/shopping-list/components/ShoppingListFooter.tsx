@@ -19,13 +19,16 @@ export function ShoppingListFooter({ boughtItems }: ShoppingListFooterProps) {
   const isBusy = addProducts.isPending || deleteItems.isPending;
   const ids = boughtItems.map((item) => item.id);
 
+  const handleCleared = () =>
+    toast.success(MESSAGES.itemsCleared(boughtItems.length));
+  const handleClearFailed = () => toast.error(MESSAGES.clearError);
+
   const handleClear = () =>
     deleteItems.mutate(
       { ids },
       {
-        onSuccess: () =>
-          toast.success(MESSAGES.itemsCleared(boughtItems.length)),
-        onError: () => toast.error(MESSAGES.clearError),
+        onSuccess: handleCleared,
+        onError: handleClearFailed,
       },
     );
   const handleMove = async () => {

@@ -60,21 +60,25 @@ export function ProductDialog({
     shouldUnregister: true,
   });
 
+  const handleSave = async (values: ProductFormValues) => {
+    try {
+      await saveProduct.mutateAsync({ productId: product?.id, ...values });
+    } catch {
+      return false;
+    }
+    toast.success(
+      isEdit
+        ? MESSAGES.productUpdated(values.name)
+        : MESSAGES.productAdded(values.name),
+    );
+    return true;
+  };
+
+  const handleClose = () => form.reset(defaultValues);
+
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
-    let succeeded = false;
-    await form.handleSubmit(async (values) => {
-      succeeded = await saveProduct
-        .mutateAsync({ productId: product?.id, ...values })
-        .then(() => {
-          toast.success(
-            isEdit
-              ? MESSAGES.productUpdated(values.name)
-              : MESSAGES.productAdded(values.name),
-          );
-          return true;
-        }, () => false);
-    })(event);
-    return succeeded;
+    const succeeded = await form.handleSubmit(handleSave)(event);
+    return succeeded ?? false;
   };
 
   const serverError = saveProduct.error
@@ -90,7 +94,7 @@ export function ProductDialog({
       actionLabel={isEdit ? PANTRY_LABELS.saveChanges : PANTRY_LABELS.addProduct}
       actionDisabled={saveProduct.isPending || (isEdit && !form.formState.isDirty)}
       onSubmit={submit}
-      onClose={() => form.reset(defaultValues)}
+      onClose={handleClose}
     >
       <div className='flex flex-col gap-4'>
         <FormField

@@ -1,4 +1,5 @@
 import { Plus, Search, X } from 'lucide-react';
+import type { ChangeEvent } from 'react';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
 import { ProductDialog } from 'src/features/pantry/components/ProductDialog';
@@ -15,6 +16,10 @@ export function PantrySearch({
   onChange,
   noMatches,
 }: PantrySearchProps) {
+  const handleQueryChange = (event: ChangeEvent<HTMLInputElement>) =>
+    onChange(event.target.value);
+  const handleClear = () => onChange('');
+
   return (
     <>
       <div className='relative'>
@@ -25,7 +30,7 @@ export function PantrySearch({
           className='pl-11 pr-[50px]'
           placeholder={PANTRY_LABELS.search}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={handleQueryChange}
         />
         {value && (
           <button
@@ -33,7 +38,7 @@ export function PantrySearch({
             className='absolute right-px top-px grid size-11 place-items-center rounded-xl bg-transparent text-muted-foreground'
             title={PANTRY_LABELS.clearSearch}
             aria-label={PANTRY_LABELS.clearSearch}
-            onClick={() => onChange('')}
+            onClick={handleClear}
           >
             <X className='size-4' />
           </button>

@@ -15,6 +15,9 @@ export function FinishedProductRow({ item }: FinishedProductRowProps) {
   const { mutate: addShoppingListItem, isPending: isAdding } =
     useAddShoppingListItem();
 
+  const handleAdded = () =>
+    toast.success(MESSAGES.addedToShoppingList(item.name));
+
   const handleBuyAgain = () => {
     const shoppingItem: ShoppingListItemInput = {
       name: item.name,
@@ -24,7 +27,7 @@ export function FinishedProductRow({ item }: FinishedProductRowProps) {
       },
     };
     addShoppingListItem(shoppingItem, {
-      onSuccess: () => toast.success(MESSAGES.addedToShoppingList(item.name)),
+      onSuccess: handleAdded,
     });
   };
 

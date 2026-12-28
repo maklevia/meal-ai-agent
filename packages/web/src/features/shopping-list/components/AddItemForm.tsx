@@ -37,13 +37,13 @@ export function AddItemForm() {
     mode: 'onSubmit',
   });
 
+  const handleItemAdded = (_result: void, values: ShoppingListFormValues) => {
+    toast.success(MESSAGES.addedToShoppingList(values.name));
+    form.reset();
+  };
+
   const submit: SubmitHandler<ShoppingListFormValues> = (values) => {
-    addItem.mutate(values, {
-      onSuccess: () => {
-        toast.success(MESSAGES.addedToShoppingList(values.name));
-        form.reset();
-      },
-    });
+    addItem.mutate(values, { onSuccess: handleItemAdded });
   };
 
   const serverError = addItem.error

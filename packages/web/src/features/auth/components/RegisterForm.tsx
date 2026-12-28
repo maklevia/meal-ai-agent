@@ -30,7 +30,7 @@ export function RegisterForm({
     mode: 'onSubmit',
   });
 
-  const submit = form.handleSubmit((values) => {
+  const handleRegister = (values: RegisterFormValues) => {
     register.mutate(
       {
         invitationCode: values.invitationCode,
@@ -39,7 +39,9 @@ export function RegisterForm({
       },
       { onSuccess },
     );
-  });
+  };
+
+  const submit = form.handleSubmit(handleRegister);
 
   const serverError = register.error
     ? getErrorMessage(register.error, MESSAGES.createAccountError)

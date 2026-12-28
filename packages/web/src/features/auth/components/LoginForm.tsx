@@ -23,7 +23,10 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     mode: 'onSubmit',
   });
 
-  const submit = form.handleSubmit((values) => login.mutate(values, { onSuccess }));
+  const handleLogin = (values: LoginFormValues) =>
+    login.mutate(values, { onSuccess });
+
+  const submit = form.handleSubmit(handleLogin);
 
   const serverError = login.error
     ? getErrorMessage(login.error, MESSAGES.signInError)

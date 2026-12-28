@@ -18,6 +18,14 @@ export function ProductRow({ item }: ProductRowProps) {
   const { mutate: finishProduct } = useFinishProduct();
 
   const handleFinish = () => finishProduct(item.id);
+  const handleDelete = async () => {
+    try {
+      await deleteProduct(item.id);
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   return (
     <li className={rowClassName}>
@@ -69,12 +77,7 @@ export function ProductRow({ item }: ProductRowProps) {
           actionLabel={PANTRY_LABELS.delete}
           actionVariant='destructive'
           actionDisabled={isDeleting}
-          onSubmit={() =>
-            deleteProduct(item.id).then(
-              () => true,
-              () => false,
-            )
-          }
+          onSubmit={handleDelete}
         />
       </span>
     </li>
