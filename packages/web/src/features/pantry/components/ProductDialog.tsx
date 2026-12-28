@@ -4,7 +4,18 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { AppDialog } from 'src/components/dialogs/AppDialog';
 import { FormField } from 'src/components/forms/FormField';
+import {
+  AMOUNT_LABEL,
+  ITEM_UNITS,
+  NAME_LABEL,
+  NAME_MAX_LENGTH,
+  NAME_PLACEHOLDER,
+  UNITS_LABEL,
+  UNITS_MAX_LENGTH,
+  UNITS_PLACEHOLDER,
+} from 'src/components/forms/constants';
 import { FormServerError } from 'src/components/forms/FormServerError';
+import { MESSAGES, PANTRY_LABELS } from 'src/features/pantry/constants';
 import { useSaveProduct } from 'src/features/pantry/hooks/use-save-product';
 import {
   productFormResolver,
@@ -56,7 +67,9 @@ export function ProductDialog({
         .mutateAsync({ productId: product?.id, ...values })
         .then(() => {
           toast.success(
-            isEdit ? `${values.name} updated` : `${values.name} added`,
+            isEdit
+              ? MESSAGES.productUpdated(values.name)
+              : MESSAGES.productAdded(values.name),
           );
           return true;
         }, () => false);
@@ -65,7 +78,7 @@ export function ProductDialog({
   };
 
   const serverError = saveProduct.error
-    ? getErrorMessage(saveProduct.error, 'Could not save the product. Try again.')
+    ? getErrorMessage(saveProduct.error, MESSAGES.saveError)
     : null;
 
   return (
@@ -73,8 +86,8 @@ export function ProductDialog({
       trigger={trigger}
       open={open}
       onOpenChange={onOpenChange}
-      title={isEdit ? 'Edit product' : 'Add product'}
-      actionLabel={isEdit ? 'Save changes' : 'Add product'}
+      title={isEdit ? PANTRY_LABELS.editProduct : PANTRY_LABELS.addProduct}
+      actionLabel={isEdit ? PANTRY_LABELS.saveChanges : PANTRY_LABELS.addProduct}
       actionDisabled={saveProduct.isPending || (isEdit && !form.formState.isDirty)}
       onSubmit={submit}
       onClose={() => form.reset(defaultValues)}
@@ -82,18 +95,18 @@ export function ProductDialog({
       <div className='flex flex-col gap-4'>
         <FormField
           id='product-name'
-          label='Name'
+          label={NAME_LABEL}
           type='text'
-          maxLength={255}
+          maxLength={NAME_MAX_LENGTH}
           autoComplete='off'
-          placeholder='e.g. Milk'
+          placeholder={NAME_PLACEHOLDER}
           error={form.formState.errors.name?.message}
           {...form.register('name')}
         />
         <div className='grid grid-cols-2 gap-3'>
           <FormField
             id='product-amount'
-            label='Amount'
+            label={AMOUNT_LABEL}
             type='text'
             inputMode='decimal'
             autoComplete='off'
@@ -102,17 +115,17 @@ export function ProductDialog({
           />
           <FormField
             id='product-units'
-            label='Units'
+            label={UNITS_LABEL}
             type='text'
-            maxLength={50}
+            maxLength={UNITS_MAX_LENGTH}
             autoComplete='off'
             list='product-units-list'
-            placeholder='g, ml, pcs'
+            placeholder={UNITS_PLACEHOLDER}
             error={form.formState.errors.details?.units?.message}
             {...form.register('details.units')}
           />
           <datalist id='product-units-list'>
-            {['g', 'kg', 'ml', 'l', 'pcs', 'bunch'].map((u) => (
+            {ITEM_UNITS.map((u) => (
               <option key={u} value={u} />
             ))}
           </datalist>

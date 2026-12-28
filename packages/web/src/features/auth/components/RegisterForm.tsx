@@ -5,6 +5,7 @@ import { FormField } from 'src/components/forms/FormField';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
+import { AUTH_LABELS, MESSAGES } from 'src/features/auth/constants';
 import { useRegister } from 'src/features/auth/hooks/use-register';
 import { registerFormSchema } from 'src/features/auth/schemas';
 import type { RegisterFormValues } from 'src/features/auth/types';
@@ -41,7 +42,7 @@ export function RegisterForm({
   });
 
   const serverError = register.error
-    ? getErrorMessage(register.error, 'Could not create the account. Try again.')
+    ? getErrorMessage(register.error, MESSAGES.createAccountError)
     : null;
 
   return (
@@ -49,13 +50,13 @@ export function RegisterForm({
       <FormServerError message={serverError} />
       <FormField
         id='email'
-        label='Email'
+        label={AUTH_LABELS.email}
         type='email'
         value={invitation.email}
         readOnly
         hint={
           <span className='flex items-center gap-2'>
-            Invited as
+            {AUTH_LABELS.invitedAs}
             <span className='inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-[3px] text-[13px] font-semibold text-foreground'>
               {invitation.role}
             </span>
@@ -64,7 +65,7 @@ export function RegisterForm({
       />
       <FormField
         id='name'
-        label='Name'
+        label={AUTH_LABELS.name}
         type='text'
         maxLength={25}
         autoComplete='name'
@@ -73,21 +74,24 @@ export function RegisterForm({
       />
       <PasswordField
         id='password'
-        label='Password'
+        label={AUTH_LABELS.password}
         autoComplete='new-password'
-        hint='At least 8 characters'
+        hint={AUTH_LABELS.passwordHint}
         error={form.formState.errors.password?.message}
         {...form.register('password')}
       />
       <PasswordField
         id='confirmPassword'
-        label='Confirm password'
+        label={AUTH_LABELS.confirmPassword}
         autoComplete='new-password'
         error={form.formState.errors.confirmPassword?.message}
         {...form.register('confirmPassword')}
       />
-      <SubmitButton pending={register.isPending} pendingLabel='Creating account…'>
-        Create account
+      <SubmitButton
+        pending={register.isPending}
+        pendingLabel={AUTH_LABELS.creatingAccount}
+      >
+        {AUTH_LABELS.createAccount}
       </SubmitButton>
     </form>
   );

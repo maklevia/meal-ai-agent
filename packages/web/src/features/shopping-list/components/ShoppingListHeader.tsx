@@ -1,4 +1,5 @@
 import { PageHeader } from 'src/components/layout/PageHeader';
+import { SHOPPING_LIST_LABELS } from 'src/features/shopping-list/constants';
 
 type ShoppingListHeaderProps = {
   familyName: string;
@@ -11,7 +12,9 @@ export function ShoppingListHeader({
 }: ShoppingListHeaderProps) {
   const subtitle =
     itemsToBuyCount === undefined
-      ? `Shared with ${familyName} family`
-      : `${itemsToBuyCount} items to buy, shared with ${familyName} family`;
-  return <PageHeader title='Shopping list' subtitle={subtitle} />;
+      ? SHOPPING_LIST_LABELS.subtitleEmpty(familyName)
+      : SHOPPING_LIST_LABELS.subtitle(itemsToBuyCount, familyName);
+  return (
+    <PageHeader title={SHOPPING_LIST_LABELS.title} subtitle={subtitle} />
+  );
 }

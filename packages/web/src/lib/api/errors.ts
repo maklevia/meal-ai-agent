@@ -1,5 +1,6 @@
 import type { ApiErrorBody } from '@meal/contracts';
 import axios from 'axios';
+import { DEFAULT_ERROR_MESSAGE } from 'src/lib/api/constants';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -35,7 +36,7 @@ export function toApiError(error: unknown): ApiError {
 
     return new ApiError(
       status,
-      body?.error ?? error.message ?? 'Request failed',
+      body?.error ?? error.message ?? DEFAULT_ERROR_MESSAGE,
       body?.details,
       { cause: error },
     );
@@ -43,7 +44,7 @@ export function toApiError(error: unknown): ApiError {
 
   return new ApiError(
     0,
-    error instanceof Error ? error.message : 'Request failed',
+    error instanceof Error ? error.message : DEFAULT_ERROR_MESSAGE,
     undefined,
     { cause: error },
   );

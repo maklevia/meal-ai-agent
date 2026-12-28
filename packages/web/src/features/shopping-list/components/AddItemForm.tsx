@@ -3,16 +3,28 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { toast } from 'sonner';
 import { FieldMessage } from 'src/components/forms/FieldMessage';
 import { FormField } from 'src/components/forms/FormField';
+import {
+  AMOUNT_LABEL,
+  ITEM_LABEL,
+  ITEM_UNITS,
+  NAME_MAX_LENGTH,
+  NAME_PLACEHOLDER,
+  UNITS_LABEL,
+  UNITS_MAX_LENGTH,
+  UNITS_PLACEHOLDER,
+} from 'src/components/forms/constants';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { Button } from 'src/components/ui/button';
+import {
+  MESSAGES,
+  SHOPPING_LIST_LABELS,
+} from 'src/features/shopping-list/constants';
 import { useAddShoppingListItem } from 'src/features/shopping-list/hooks/use-add-shopping-list-item';
 import {
   shoppingListItemFormResolver,
   type ShoppingListFormValues,
 } from 'src/features/shopping-list/schemas';
 import { getErrorMessage } from 'src/lib/api';
-
-const UNITS = ['g', 'kg', 'ml', 'l', 'pcs', 'bunch'];
 
 export function AddItemForm() {
   const addItem = useAddShoppingListItem();
@@ -28,14 +40,14 @@ export function AddItemForm() {
   const submit: SubmitHandler<ShoppingListFormValues> = (values) => {
     addItem.mutate(values, {
       onSuccess: () => {
-        toast.success(`${values.name} added to shopping list`);
+        toast.success(MESSAGES.addedToShoppingList(values.name));
         form.reset();
       },
     });
   };
 
   const serverError = addItem.error
-    ? getErrorMessage(addItem.error, 'Could not add the item. Try again.')
+    ? getErrorMessage(addItem.error, MESSAGES.addError)
     : null;
 
   const { errors } = form.formState;
@@ -53,17 +65,17 @@ export function AddItemForm() {
       <div className='grid grid-cols-[minmax(0,1fr)_110px_110px_auto] items-end gap-3'>
         <FormField
           id='shopping-item-name'
-          label='Item'
+          label={ITEM_LABEL}
           type='text'
-          maxLength={255}
+          maxLength={NAME_MAX_LENGTH}
           autoComplete='off'
-          placeholder='e.g. Milk'
+          placeholder={NAME_PLACEHOLDER}
           aria-invalid={Boolean(errors.name)}
           {...form.register('name')}
         />
         <FormField
           id='shopping-item-amount'
-          label='Amount'
+          label={AMOUNT_LABEL}
           type='text'
           inputMode='decimal'
           autoComplete='off'
@@ -72,23 +84,23 @@ export function AddItemForm() {
         />
         <FormField
           id='shopping-item-units'
-          label='Units'
+          label={UNITS_LABEL}
           type='text'
-          maxLength={50}
+          maxLength={UNITS_MAX_LENGTH}
           autoComplete='off'
           list='shopping-item-units'
-          placeholder='g, ml, pcs'
+          placeholder={UNITS_PLACEHOLDER}
           aria-invalid={Boolean(errors.details?.units)}
           {...form.register('details.units')}
         />
         <datalist id='shopping-item-units'>
-          {UNITS.map((u) => (
+          {ITEM_UNITS.map((u) => (
             <option key={u} value={u} />
           ))}
         </datalist>
         <Button type='submit' disabled={addItem.isPending} className='min-h-[46px]'>
           <Plus className='size-[18px]' />
-          Add
+          {SHOPPING_LIST_LABELS.add}
         </Button>
       </div>
       <FieldMessage error={firstError} />

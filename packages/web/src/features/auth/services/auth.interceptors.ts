@@ -4,6 +4,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios';
 import { AUTH_ENDPOINTS } from 'src/features/auth/constants';
+import { HTTP_STATUS } from 'src/lib/api/constants';
 import { createSingleFlight } from 'src/lib/single-flight';
 
 declare module 'axios' {
@@ -39,7 +40,11 @@ export function installAuthInterceptors(
     async (error: AxiosError) => {
       const config = error.config as RetryConfig | undefined;
 
-      if (!config || error.response?.status !== 401 || config.skipAuthRefresh) {
+      if (
+        !config ||
+        error.response?.status !== HTTP_STATUS.Unauthorized ||
+        config.skipAuthRefresh
+      ) {
         throw error;
       }
 

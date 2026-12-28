@@ -1,29 +1,31 @@
 import { useCallback } from 'react';
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
+import { ROUTES } from 'src/app/nav';
 import { Button } from 'src/components/ui/button';
 import { RegisterArt } from 'src/features/auth/components/AuthArt';
 import { AuthLayout } from 'src/features/auth/components/AuthLayout';
 import { RegisterForm } from 'src/features/auth/components/RegisterForm';
+import { AUTH_LABELS } from 'src/features/auth/constants';
 
 export function RegisterScreen() {
   const { invitation } = getRouteApi('/register').useRouteContext();
   const { token } = getRouteApi('/register').useSearch();
   const navigate = useNavigate();
   const handleSuccess = useCallback(
-    () => navigate({ to: '/', replace: true }),
+    () => navigate({ to: ROUTES.home, replace: true }),
     [navigate],
   );
 
   if (invitation === null || !token) {
     return (
       <AuthLayout
-        title='This invitation link doesn’t work'
-        subtitle='It may have expired, been used already, or been copied incompletely. Links last 24 hours. Ask the person who invited you for a new one.'
+        title={AUTH_LABELS.invalidInvitationTitle}
+        subtitle={AUTH_LABELS.invalidInvitationSubtitle}
         logoWidth={184}
         panel={<RegisterArt />}
       >
         <Button asChild className='w-full'>
-          <Link to='/login'>Go to login</Link>
+          <Link to={ROUTES.login}>{AUTH_LABELS.goToLogin}</Link>
         </Button>
       </AuthLayout>
     );
@@ -31,7 +33,7 @@ export function RegisterScreen() {
 
   return (
     <AuthLayout
-      title='Create your account'
+      title={AUTH_LABELS.registerTitle}
       logoWidth={184}
       panel={<RegisterArt />}
     >

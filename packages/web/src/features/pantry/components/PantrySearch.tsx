@@ -2,6 +2,7 @@ import { Plus, Search, X } from 'lucide-react';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
 import { ProductDialog } from 'src/features/pantry/components/ProductDialog';
+import { PANTRY_LABELS } from 'src/features/pantry/constants';
 
 type PantrySearchProps = {
   value: string;
@@ -20,9 +21,9 @@ export function PantrySearch({
         <Search className='absolute left-3.5 top-[13px] size-5 text-muted-foreground' />
         <Input
           type='search'
-          aria-label='Search pantry'
+          aria-label={PANTRY_LABELS.search}
           className='pl-11 pr-[50px]'
-          placeholder='Search pantry'
+          placeholder={PANTRY_LABELS.search}
           value={value}
           onChange={(e) => onChange(e.target.value)}
         />
@@ -30,8 +31,8 @@ export function PantrySearch({
           <button
             type='button'
             className='absolute right-px top-px grid size-11 place-items-center rounded-xl bg-transparent text-muted-foreground'
-            title='Clear search'
-            aria-label='Clear search'
+            title={PANTRY_LABELS.clearSearch}
+            aria-label={PANTRY_LABELS.clearSearch}
             onClick={() => onChange('')}
           >
             <X className='size-4' />
@@ -41,12 +42,12 @@ export function PantrySearch({
 
       {noMatches && (
         <div className='flex flex-col items-center justify-center gap-3.5 p-6 text-center'>
-          <h2>No “{value}” in your pantry</h2>
+          <h2>{PANTRY_LABELS.noMatchesTitle(value)}</h2>
           <ProductDialog
             trigger={
               <Button variant='outline'>
                 <Plus className='size-4' />
-                Add “{value}”
+                {PANTRY_LABELS.addMatch(value)}
               </Button>
             }
             initialName={value.charAt(0).toUpperCase() + value.slice(1)}

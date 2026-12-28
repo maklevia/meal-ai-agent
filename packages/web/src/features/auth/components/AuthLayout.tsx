@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { UI_LABELS } from 'src/components/constants';
 import { ThemeToggle } from 'src/components/ThemeToggle';
+import { ASSETS } from 'src/lib/constants';
 
 type AuthLayoutProps = {
   title?: string;
@@ -25,8 +27,8 @@ export function AuthLayout({
 
         <div className='flex w-full max-w-[380px] flex-col gap-[26px]'>
           <img
-            src='/assets/logo.png'
-            alt='Meal AI Agent'
+            src={ASSETS.logo}
+            alt={UI_LABELS.appName}
             style={{ width: logoWidth, height: 'auto' }}
           />
           {(title || subtitle) && (

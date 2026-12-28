@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { PageHeader } from 'src/components/layout/PageHeader';
-import { pluralize } from 'src/lib/format';
+import { PANTRY_LABELS } from 'src/features/pantry/constants';
 
 type PantryHeaderProps = {
   productCount: number;
@@ -15,8 +15,8 @@ export function PantryHeader({
 }: PantryHeaderProps) {
   return (
     <PageHeader
-      title='Pantry'
-      subtitle={`${pluralize(productCount, 'product')}, shared with ${familyName} family.`}
+      title={PANTRY_LABELS.title}
+      subtitle={PANTRY_LABELS.subtitle(productCount, familyName)}
       action={action}
     />
   );

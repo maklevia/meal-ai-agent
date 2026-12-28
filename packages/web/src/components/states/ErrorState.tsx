@@ -1,4 +1,5 @@
 import { CloudOff } from 'lucide-react';
+import { UI_LABELS } from 'src/components/constants';
 import { Button } from 'src/components/ui/button';
 import { StateView } from 'src/components/states/StateView';
 
@@ -11,8 +12,8 @@ type ErrorStateProps = {
 
 export function ErrorState({
   title,
-  description = 'Check your connection, then try again.',
-  retryLabel = 'Try again',
+  description = UI_LABELS.connectionError,
+  retryLabel = UI_LABELS.tryAgain,
   onRetry,
 }: ErrorStateProps) {
   return (

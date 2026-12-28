@@ -4,6 +4,7 @@ import { FormField } from 'src/components/forms/FormField';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
+import { AUTH_LABELS, MESSAGES } from 'src/features/auth/constants';
 import { useLogin } from 'src/features/auth/hooks/use-login';
 import { loginFormSchema } from 'src/features/auth/schemas';
 import type { LoginFormValues } from 'src/features/auth/types';
@@ -25,7 +26,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   const submit = form.handleSubmit((values) => login.mutate(values, { onSuccess }));
 
   const serverError = login.error
-    ? getErrorMessage(login.error, 'Could not sign in. Try again.')
+    ? getErrorMessage(login.error, MESSAGES.signInError)
     : null;
 
   return (
@@ -33,7 +34,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       <FormServerError message={serverError} />
       <FormField
         id='email'
-        label='Email'
+        label={AUTH_LABELS.email}
         type='email'
         autoComplete='email'
         error={form.formState.errors.email?.message}
@@ -41,13 +42,16 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       />
       <PasswordField
         id='password'
-        label='Password'
+        label={AUTH_LABELS.password}
         autoComplete='current-password'
         error={form.formState.errors.password?.message}
         {...form.register('password')}
       />
-      <SubmitButton pending={login.isPending} pendingLabel='Logging in…'>
-        Log in
+      <SubmitButton
+        pending={login.isPending}
+        pendingLabel={AUTH_LABELS.loggingIn}
+      >
+        {AUTH_LABELS.loginButton}
       </SubmitButton>
     </form>
   );
