@@ -24,6 +24,8 @@ export type SocketAck<TData = null> =
   units: z.string().trim().min(1).max(50),
 }); 
 
+export const productNameSchema = z.string().trim().min(1).max(255)
+
 export type QuantityDto = z.infer<typeof quantitySchema>
 export interface ApiErrorBody {
   error: string;
