@@ -1,14 +1,14 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { toApiError } from 'src/lib/api';
-import type { ServerState } from 'src/types/server-state';
+import { ServerPhase, type ServerState } from 'src/types/server-state';
 
 export function toServerState<T>(query: UseQueryResult<T>): ServerState<T> {
-  if (query.isPending) return { phase: 'pending' };
+  if (query.isPending) return { phase: ServerPhase.Pending };
   if (query.isError)
     return {
-      phase: 'error',
+      phase: ServerPhase.Error,
       error: toApiError(query.error),
       retry: () => query.refetch(),
     };
-  return { phase: 'ready', data: query.data };
+  return { phase: ServerPhase.Ready, data: query.data };
 }

@@ -4,6 +4,7 @@ import { AppDialog } from 'src/components/dialogs/AppDialog';
 import { rowClassName } from 'src/components/list/ItemList';
 import { Button } from 'src/components/ui/button';
 import { ProductDialog } from 'src/features/pantry/components/ProductDialog';
+import { PANTRY_LABELS } from 'src/features/pantry/constants';
 import { useDeleteProduct } from 'src/features/pantry/hooks/use-delete-product';
 import { useFinishProduct } from 'src/features/pantry/hooks/use-finish-product';
 
@@ -17,6 +18,14 @@ export function ProductRow({ item }: ProductRowProps) {
   const { mutate: finishProduct } = useFinishProduct();
 
   const handleFinish = () => finishProduct(item.id);
+  const handleDelete = async () => {
+    try {
+      await deleteProduct(item.id);
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   return (
     <li className={rowClassName}>
@@ -31,8 +40,8 @@ export function ProductRow({ item }: ProductRowProps) {
           variant='ghost'
           size='icon'
           className='text-muted-foreground'
-          title='Mark as finished'
-          aria-label={`Mark ${item.name} as finished`}
+          title={PANTRY_LABELS.markAsFinished}
+          aria-label={PANTRY_LABELS.markAsFinishedAria(item.name)}
           onClick={handleFinish}
         >
           <CircleCheck className='size-5' />
@@ -43,8 +52,8 @@ export function ProductRow({ item }: ProductRowProps) {
               variant='ghost'
               size='icon'
               className='text-muted-foreground'
-              title='Edit'
-              aria-label={`Edit ${item.name}`}
+              title={PANTRY_LABELS.edit}
+              aria-label={PANTRY_LABELS.editAria(item.name)}
             >
               <Pencil className='size-[18px]' />
             </Button>
@@ -57,23 +66,18 @@ export function ProductRow({ item }: ProductRowProps) {
               variant='ghost'
               size='icon'
               className='text-muted-foreground'
-              title='Delete'
-              aria-label={`Delete ${item.name}`}
+              title={PANTRY_LABELS.delete}
+              aria-label={PANTRY_LABELS.deleteAria(item.name)}
             >
               <Trash2 className='size-[18px]' />
             </Button>
           }
-          title={`Delete ${item.name}?`}
-          description='It disappears from the pantry for everyone in your family. If you ran out, mark it as finished instead.'
-          actionLabel='Delete'
+          title={PANTRY_LABELS.deleteTitle(item.name)}
+          description={PANTRY_LABELS.deleteDescription}
+          actionLabel={PANTRY_LABELS.delete}
           actionVariant='destructive'
           actionDisabled={isDeleting}
-          onSubmit={() =>
-            deleteProduct(item.id).then(
-              () => true,
-              () => false,
-            )
-          }
+          onSubmit={handleDelete}
         />
       </span>
     </li>

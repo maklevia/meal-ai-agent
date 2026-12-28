@@ -1,9 +1,12 @@
 import type { z } from 'zod';
+import { ZOD_ISSUE_INVALID_TYPE } from 'src/components/forms/constants';
 
 const fieldMessages: Record<string, string | ((code: string) => string)> = {
   name: 'Enter a name',
   'details.amount': (code) =>
-    code === 'invalid_type' ? 'Enter an amount' : 'Amount must be more than 0',
+    code === ZOD_ISSUE_INVALID_TYPE
+      ? 'Enter an amount'
+      : 'Amount must be more than 0',
   'details.units': 'Enter units',
 };
 

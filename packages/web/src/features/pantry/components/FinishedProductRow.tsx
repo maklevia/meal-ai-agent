@@ -3,6 +3,7 @@ import { ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
 import { rowClassName } from 'src/components/list/ItemList';
 import { Button } from 'src/components/ui/button';
+import { MESSAGES, PANTRY_LABELS } from 'src/features/pantry/constants';
 import { formatFinishedAt } from 'src/features/pantry/lib/format-finished-at';
 import { useAddShoppingListItem } from 'src/features/shopping-list/hooks/use-add-shopping-list-item';
 
@@ -14,6 +15,9 @@ export function FinishedProductRow({ item }: FinishedProductRowProps) {
   const { mutate: addShoppingListItem, isPending: isAdding } =
     useAddShoppingListItem();
 
+  const handleAdded = () =>
+    toast.success(MESSAGES.addedToShoppingList(item.name));
+
   const handleBuyAgain = () => {
     const shoppingItem: ShoppingListItemInput = {
       name: item.name,
@@ -23,7 +27,7 @@ export function FinishedProductRow({ item }: FinishedProductRowProps) {
       },
     };
     addShoppingListItem(shoppingItem, {
-      onSuccess: () => toast.success(`${item.name} added to shopping list`),
+      onSuccess: handleAdded,
     });
   };
 
@@ -40,12 +44,12 @@ export function FinishedProductRow({ item }: FinishedProductRowProps) {
       <Button
         variant='ghost'
         className='px-3'
-        aria-label={`Add ${item.name} to shopping list`}
+        aria-label={PANTRY_LABELS.buyAgainAria(item.name)}
         disabled={isAdding}
         onClick={handleBuyAgain}
       >
         <ShoppingCart className='size-[18px]' />
-        Buy again
+        {PANTRY_LABELS.buyAgain}
       </Button>
     </li>
   );

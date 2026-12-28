@@ -1,15 +1,16 @@
 import { Link } from '@tanstack/react-router';
 import { Refrigerator, ShoppingCart, type LucideIcon } from 'lucide-react';
-import { MAIN_NAV } from 'src/app/nav';
+import { MAIN_NAV, ROUTES } from 'src/app/nav';
+import { UI_LABELS } from 'src/components/constants';
 
 const NAV_ICONS: Record<(typeof MAIN_NAV)[number]['to'], LucideIcon> = {
-  '/pantry': Refrigerator,
-  '/shopping-list': ShoppingCart,
+  [ROUTES.pantry]: Refrigerator,
+  [ROUTES.shoppingList]: ShoppingCart,
 };
 
 export function SidebarNav() {
   return (
-    <nav aria-label='Main' className='flex flex-col gap-0.5 px-3'>
+    <nav aria-label={UI_LABELS.mainNav} className='flex flex-col gap-0.5 px-3'>
       {MAIN_NAV.map((item) => {
         const Icon = NAV_ICONS[item.to];
         return (

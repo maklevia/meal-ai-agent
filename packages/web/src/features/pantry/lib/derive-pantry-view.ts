@@ -1,7 +1,9 @@
 import type { FamilyDto, ProductDto, UserDto } from '@meal/contracts';
+import { MESSAGES } from 'src/features/pantry/constants';
 import type { PantryView } from 'src/features/pantry/types';
 import { getErrorMessage } from 'src/lib/api';
-import type { ServerState } from 'src/types/server-state';
+import { ServerPhase, type ServerState } from 'src/types/server-state';
+import { ViewStatus } from 'src/types/view';
 
 type DerivePantryViewInput = {
   user: UserDto | undefined | null;
@@ -16,29 +18,32 @@ export function derivePantryView({
   products,
   finishedProducts,
 }: DerivePantryViewInput): PantryView {
-  if (!user?.familyId) return { status: 'no-family' };
-  if (products.phase === 'pending' || finishedProducts.phase === 'pending')
-    return { status: 'loading' };
-  if (products.phase === 'error')
+  if (!user?.familyId) return { status: ViewStatus.NoFamily };
+  if (
+    products.phase === ServerPhase.Pending ||
+    finishedProducts.phase === ServerPhase.Pending
+  )
+    return { status: ViewStatus.Loading };
+  if (products.phase === ServerPhase.Error)
     return {
-      status: 'error',
-      message: getErrorMessage(products.error, 'The pantry didn`t load'),
+      status: ViewStatus.Error,
+      message: getErrorMessage(products.error, MESSAGES.loadError),
       retry: products.retry,
     };
-  if (finishedProducts.phase === 'error')
+  if (finishedProducts.phase === ServerPhase.Error)
     return {
-      status: 'error',
-      message: getErrorMessage(finishedProducts.error, 'The pantry didn`t load'),
+      status: ViewStatus.Error,
+      message: getErrorMessage(finishedProducts.error, MESSAGES.loadError),
       retry: finishedProducts.retry,
     };
 
-  if (family.phase !== 'ready') return { status: 'loading' };
+  if (family.phase !== ServerPhase.Ready) return { status: ViewStatus.Loading };
   const current = products.data;
   const finished = finishedProducts.data;
   if (current.length === 0 && finished.length === 0)
-    return { status: 'empty' };
+    return { status: ViewStatus.Empty };
   return {
-    status: 'ready',
+    status: ViewStatus.Ready,
     products: { current, finished },
     productCount: current.length,
     familyName: family.data.name,

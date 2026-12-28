@@ -4,13 +4,13 @@ import { useShoppingList } from 'src/features/shopping-list/hooks/use-shopping-l
 import { deriveShoppingListView } from 'src/features/shopping-list/lib/derive-shopping-list-view';
 
 export function useShoppingListView() {
-  const sessionQuery = useSession();
+  const user = useSession();
   const family = useFamily();
-  const enabled = !!sessionQuery.data?.familyId;
+  const enabled = !!user?.familyId;
   const shoppingList = useShoppingList({ enabled: enabled });
 
   return deriveShoppingListView({
-    user: sessionQuery.data,
+    user: user,
     family: family,
     shoppingList: shoppingList,
   });

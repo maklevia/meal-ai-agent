@@ -14,7 +14,7 @@ type UseProductOptions = {
 };
 
 export function useProducts({ enabled }: UseProductOptions): ServerState<ProductDto[]> {
-  const { data: user } = useSession();
+  const user = useSession();
   const query = useQuery({
     queryKey: pantryKeys.list,
     queryFn: pantryApi.list,

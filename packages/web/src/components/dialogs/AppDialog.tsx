@@ -1,4 +1,10 @@
-import { useState, type ReactNode, type SubmitEvent } from 'react';
+import {
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type SubmitEvent,
+} from 'react';
+import { UI_LABELS } from 'src/components/constants';
 import { Button } from 'src/components/ui/button';
 import {
   Dialog,
@@ -19,7 +25,7 @@ type AppDialogProps = {
   description?: string;
   children?: ReactNode;
   actionLabel: string;
-  actionVariant?: 'default' | 'destructive';
+  actionVariant?: ComponentProps<typeof Button>['variant'];
   actionDisabled?: boolean;
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => boolean | Promise<boolean>;
   onClose?: () => void;
@@ -52,9 +58,7 @@ export function AppDialog({
     try {
       const shouldClose = await onSubmit(event);
       if (shouldClose) handleOpenChange(false);
-    } catch {
-      // the caller renders the error; the dialog stays open
-    }
+    } catch {}
   };
 
   return (
@@ -70,7 +74,7 @@ export function AppDialog({
           <DialogFooter className='max-sm:[&>button]:flex-1'>
             <DialogClose asChild>
               <Button variant='ghost' type='button'>
-                Cancel
+                {UI_LABELS.cancel}
               </Button>
             </DialogClose>
             <Button variant={actionVariant} type='submit' disabled={actionDisabled}>

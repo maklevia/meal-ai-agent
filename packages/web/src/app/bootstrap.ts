@@ -1,3 +1,4 @@
+import { ROUTES } from 'src/app/nav';
 import { router } from 'src/app/router';
 import { authKeys } from 'src/features/auth/constants';
 import { installAuthInterceptors } from 'src/features/auth/services/auth.interceptors';
@@ -9,8 +10,11 @@ export function bootstrap() {
     onSessionExpired: () => {
       queryClient.setQueryData(authKeys.session, null);
 
-      if (!router.state.isLoading && router.state.location.pathname !== '/login') {
-        void router.navigate({ to: '/login', replace: true });
+      if (
+        !router.state.isLoading &&
+        router.state.location.pathname !== ROUTES.login
+      ) {
+        void router.navigate({ to: ROUTES.login, replace: true });
       }
     },
   });

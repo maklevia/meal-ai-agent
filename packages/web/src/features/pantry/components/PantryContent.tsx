@@ -5,11 +5,13 @@ import { FinishedProductRow } from 'src/features/pantry/components/FinishedProdu
 import { PantryHeader } from 'src/features/pantry/components/PantryHeader';
 import { PantrySearch } from 'src/features/pantry/components/PantrySearch';
 import { ProductRow } from 'src/features/pantry/components/ProductRow';
+import { PANTRY_LABELS } from 'src/features/pantry/constants';
 import { filterProducts } from 'src/features/pantry/lib/filter-products';
 import type { PantryView } from 'src/features/pantry/types';
+import { ViewStatus } from 'src/types/view';
 
 type PantryContentProps = {
-  view: Extract<PantryView, { status: 'ready' }>;
+  view: Extract<PantryView, { status: typeof ViewStatus.Ready }>;
   addAction: ReactNode;
 };
 
@@ -39,7 +41,11 @@ export function PantryContent({ view, addAction }: PantryContentProps) {
       )}
 
       {lists.finished.length > 0 && (
-        <ItemList title='Finished' items={lists.finished} row={FinishedProductRow} />
+        <ItemList
+          title={PANTRY_LABELS.finishedList}
+          items={lists.finished}
+          row={FinishedProductRow}
+        />
       )}
     </Page>
   );

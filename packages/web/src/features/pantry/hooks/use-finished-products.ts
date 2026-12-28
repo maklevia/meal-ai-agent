@@ -16,7 +16,7 @@ type UseFinishedProductsOptions = {
 export function useFinishedProducts({
   enabled,
 }: UseFinishedProductsOptions): ServerState<ProductDto[]> {
-  const { data: user } = useSession();
+  const user = useSession();
   const query = useQuery({
     queryKey: pantryKeys.finished,
     queryFn: pantryApi.finished,
