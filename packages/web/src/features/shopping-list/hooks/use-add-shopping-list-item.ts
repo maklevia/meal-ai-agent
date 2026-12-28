@@ -10,6 +10,9 @@ export function useAddShoppingListItem() {
     mutationFn: (item: ShoppingListItemInput) =>
       shoppingListApi.add({ items: [item] }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: shoppingListKeys.all }),
+      queryClient.invalidateQueries({
+        queryKey: shoppingListKeys.all,
+        refetchType: 'all',
+      }),
   });
 }

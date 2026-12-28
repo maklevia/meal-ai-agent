@@ -18,6 +18,11 @@ type MarkIsBoughtOptions = ShoppingListItemRef &
     familyId: number;
   };
 
+type DeleteManyOptions = {
+  familyId: number;
+  ids: number[];
+};
+
 export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
   constructor(manager?: EntityManager) {
     super(manager);
@@ -76,7 +81,10 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
   }
 
   async getShoppingList(familyId: number): Promise<ShoppingListItem[]> {
-    const result = await this.repo.findBy({ family: { id: familyId } });
+    const result = await this.repo.find({
+      where: { family: { id: familyId } },
+      order: { createdAt: 'DESC' },
+    });
 
     return result;
   }
@@ -95,5 +103,27 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
       .execute();
 
     return !!result.affected;
+  }
+
+  async deleteMany(options: DeleteManyOptions): Promise<number> {
+    const { ids, familyId } = options;
+
+    return this.repo.manager.transaction(async (tm) => {
+      // same serialization as createMultiple: lock the family row so the
+      // bulk delete is atomic with concurrent adds
+      await tm.findOneOrFail(Family, {
+        where: { id: familyId },
+        lock: { mode: 'pessimistic_write' },
+      });
+
+      const result = await tm
+        .createQueryBuilder()
+        .delete()
+        .from(ShoppingListItem)
+        .where('family_id = :familyId AND id IN (:...ids)', { familyId, ids })
+        .execute();
+
+      return result.affected ?? 0;
+    });
   }
 }

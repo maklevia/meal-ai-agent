@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router';
-import { BookPlus, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { Refrigerator, ShoppingCart, type LucideIcon } from 'lucide-react';
 import { MAIN_NAV } from 'src/app/nav';
 
 const NAV_ICONS: Record<(typeof MAIN_NAV)[number]['to'], LucideIcon> = {
-  '/pantry': BookPlus,
+  '/pantry': Refrigerator,
   '/shopping-list': ShoppingCart,
 };
 

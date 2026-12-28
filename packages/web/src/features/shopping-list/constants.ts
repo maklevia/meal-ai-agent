@@ -7,5 +7,6 @@ export const SHOPPING_LIST_ENDPOINTS = {
   add: '/shopping-list',
   get: '/shopping-list',
   delete: '/shopping-list/:shoppingListItemId',
+  deleteMany: '/shopping-list',
   setBought: '/shopping-list/:shoppingListItemId',
 } as const;

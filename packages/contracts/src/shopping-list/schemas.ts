@@ -25,3 +25,9 @@ export const setBoughtBodySchema = z.object({
 })
 
 export type SetBoughtInput = z.infer<typeof setBoughtBodySchema>;
+
+export const deleteShoppingItemsBodySchema = z.object({
+  ids: z.array(z.coerce.number().int().positive()).min(1),
+});
+
+export type DeleteShoppingItemsInput = z.infer<typeof deleteShoppingItemsBodySchema>;

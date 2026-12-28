@@ -8,7 +8,7 @@ export function SidebarUser() {
   if (!user) return null;
 
   return (
-    <div className='flex items-center gap-2.5 border-t border-border pl-5 py-2.5 pr-2.5'>
+    <div className='flex h-[65px] items-center gap-2.5 border-t border-border pl-5 pr-2.5'>
       <Link
         to='/profile'
         className='flex flex-1 min-w-0 items-center gap-2.5 rounded-xl hover:bg-muted'

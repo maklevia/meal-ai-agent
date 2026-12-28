@@ -7,6 +7,7 @@ import { LoadingRows } from 'src/components/states/LoadingRows';
 import { Button } from 'src/components/ui/button';
 import { AddItemForm } from 'src/features/shopping-list/components/AddItemForm';
 import { ItemsList } from 'src/features/shopping-list/components/ItemsList';
+import { ShoppingListFooter } from 'src/features/shopping-list/components/ShoppingListFooter';
 import { ShoppingListHeader } from 'src/features/shopping-list/components/ShoppingListHeader';
 import { useShoppingListView } from 'src/features/shopping-list/hooks/use-shopping-list-view';
 
@@ -18,7 +19,7 @@ export function ShoppingListScreen() {
       <Link to='/chat' />
       Find a recipe
     </Button>
-  )
+  );
 
   switch (view.status) {
     case 'no-family':
@@ -49,20 +50,34 @@ export function ShoppingListScreen() {
         <Page>
           <ShoppingListHeader familyName={view.familyName} />
           <AddItemForm />
-          <EmptyState resource='shopping list' action={emptyAction}/>
+          <EmptyState resource='shopping list' action={emptyAction} />
         </Page>
       );
     case 'ready':
       return (
-        <Page>
-          <ShoppingListHeader
-            familyName={view.familyName}
-            itemsToBuyCount={view.toBuyItemsCount}
-          />
-          <AddItemForm />
+        <>
+          <Page>
+            <ShoppingListHeader
+              familyName={view.familyName}
+              itemsToBuyCount={view.toBuyItemsCount}
+            />
+            <AddItemForm />
 
-          <ItemsList shoppingListItems={view.shoppingListItems.toBuy} mode='to buy'/>
-        </Page>
+            <ItemsList
+              shoppingListItems={view.shoppingListItems.toBuy}
+              mode='to buy'
+            />
+            {view.boughtItemsCount > 0 && (
+              <ItemsList
+                shoppingListItems={view.shoppingListItems.bought}
+                mode='bought'
+              />
+            )}
+          </Page>
+          {view.boughtItemsCount > 0 && (
+            <ShoppingListFooter boughtItems={view.shoppingListItems.bought} />
+          )}
+        </>
       );
   }
 }

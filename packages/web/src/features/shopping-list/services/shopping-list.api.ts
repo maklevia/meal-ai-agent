@@ -1,5 +1,6 @@
 import type {
   AddShoppingItemsInput,
+  DeleteShoppingItemsInput,
   SetBoughtInput,
   ShoppingListItemDto,
   ShoppingListItemRef,
@@ -16,7 +17,7 @@ export const shoppingListApi = {
       url: SHOPPING_LIST_ENDPOINTS.add,
       data: input,
     }),
-  get: () =>
+  list: () =>
     apiRequest<ShoppingListItemDto[]>({
       method: HTTP_METHOD.Get,
       url: SHOPPING_LIST_ENDPOINTS.get,
@@ -27,6 +28,12 @@ export const shoppingListApi = {
       url: buildPath(SHOPPING_LIST_ENDPOINTS.delete, {
         shoppingListItemId: String(ref.shoppingListItemId),
       }),
+    }),
+  deleteMany: (input: DeleteShoppingItemsInput) =>
+    apiRequest<void>({
+      method: HTTP_METHOD.Delete,
+      url: SHOPPING_LIST_ENDPOINTS.deleteMany,
+      data: input,
     }),
   setBought: (ref: ShoppingListItemRef, input: SetBoughtInput) =>
     apiRequest<void>({
