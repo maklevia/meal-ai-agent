@@ -8,4 +8,9 @@ export const UI_LABELS = {
   tryAgain: 'Try again',
   connectionError: 'Check your connection, then try again.',
   createFamily: 'Create a family',
+  somethingWentWrong: 'Something went wrong',
+  unexpectedError: 'An unexpected error occurred. Please try again.',
+  notFoundTitle: 'Page not found',
+  notFoundDescription: 'The page you are looking for does not exist.',
+  goHome: 'Back to home',
 } as const;

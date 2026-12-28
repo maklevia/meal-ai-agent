@@ -21,4 +21,8 @@ export type HttpStatus = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS];
 
 export const DEFAULT_ERROR_MESSAGE = 'Request failed';
 
+export const GENERIC_ERROR_MESSAGE = 'Something went wrong. Please try again.';
+
+export const CONNECTION_ERROR_MESSAGE = 'Check your connection, then try again.';
+
 export const MAX_QUERY_RETRIES = 2;

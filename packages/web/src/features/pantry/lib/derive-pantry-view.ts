@@ -37,6 +37,12 @@ export function derivePantryView({
       retry: finishedProducts.retry,
     };
 
+  if (family.phase === ServerPhase.Error)
+    return {
+      status: ViewStatus.Error,
+      message: getErrorMessage(family.error, MESSAGES.loadError),
+      retry: family.retry,
+    };
   if (family.phase !== ServerPhase.Ready) return { status: ViewStatus.Loading };
   const current = products.data;
   const finished = finishedProducts.data;

@@ -19,8 +19,6 @@ export const SHOPPING_LIST_ENDPOINTS = {
 export const MESSAGES = {
   loadError: 'The shopping list didn`t load',
   addError: 'Could not add the item. Try again.',
-  clearError: 'Could not clear items. Try again later.',
-  moveError: 'Could not move items. Try again later.',
   itemsCleared: (count: number) => `${pluralize(count, 'item')} cleared`,
   itemsMovedToPantry: (count: number) =>
     `${pluralize(count, 'item')} moved to pantry`,
