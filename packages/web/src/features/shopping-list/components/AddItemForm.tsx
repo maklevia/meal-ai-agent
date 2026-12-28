@@ -27,7 +27,7 @@ import {
 import { getErrorMessage } from 'src/lib/api';
 
 export function AddItemForm() {
-  const addItem = useAddShoppingListItem();
+  const addItem = useAddShoppingListItem({ silentError: true });
   const form = useForm<ShoppingListFormValues>({
     resolver: shoppingListItemFormResolver,
     defaultValues: {

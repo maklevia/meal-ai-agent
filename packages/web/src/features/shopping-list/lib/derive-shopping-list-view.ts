@@ -26,6 +26,12 @@ export function deriveShoppingListView({
       message: getErrorMessage(shoppingList.error, MESSAGES.loadError),
       retry: shoppingList.retry,
     };
+  if (family.phase === ServerPhase.Error)
+    return {
+      status: ViewStatus.Error,
+      message: getErrorMessage(family.error, MESSAGES.loadError),
+      retry: family.retry,
+    };
   if (family.phase !== ServerPhase.Ready) return { status: ViewStatus.Loading };
   if (shoppingList.data.length === 0)
     return { status: ViewStatus.Empty, familyName: family.data.name };

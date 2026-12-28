@@ -21,16 +21,9 @@ export function ShoppingListFooter({ boughtItems }: ShoppingListFooterProps) {
 
   const handleCleared = () =>
     toast.success(MESSAGES.itemsCleared(boughtItems.length));
-  const handleClearFailed = () => toast.error(MESSAGES.clearError);
 
   const handleClear = () =>
-    deleteItems.mutate(
-      { ids },
-      {
-        onSuccess: handleCleared,
-        onError: handleClearFailed,
-      },
-    );
+    deleteItems.mutate({ ids }, { onSuccess: handleCleared });
   const handleMove = async () => {
     const products = boughtItems.map((i) => ({
       name: i.name,
@@ -39,10 +32,10 @@ export function ShoppingListFooter({ boughtItems }: ShoppingListFooterProps) {
     try {
       await addProducts.mutateAsync(products);
       await deleteItems.mutateAsync({ ids });
-      toast.success(MESSAGES.itemsMovedToPantry(boughtItems.length));
     } catch {
-      toast.error(MESSAGES.moveError);
+      return; // the global mutation handler already toasted the error
     }
+    toast.success(MESSAGES.itemsMovedToPantry(boughtItems.length));
   };
 
   return (
