@@ -11,8 +11,6 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        // design .ck input: 24px box, 8px radius, 2px --input border; checked = --have green
-        // (rounded-lg would be 12px here — --radius is 12px in this theme — so use 8px explicitly)
         "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border-2 border-input bg-card transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-checked:border-have data-checked:bg-have data-checked:text-white dark:data-checked:text-[#18100D]",
         className
       )}

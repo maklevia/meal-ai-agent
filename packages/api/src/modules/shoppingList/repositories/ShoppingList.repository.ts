@@ -109,8 +109,6 @@ export class ShoppingListRepository extends BaseRepository<ShoppingListItem> {
     const { ids, familyId } = options;
 
     return this.repo.manager.transaction(async (tm) => {
-      // same serialization as createMultiple: lock the family row so the
-      // bulk delete is atomic with concurrent adds
       await tm.findOneOrFail(Family, {
         where: { id: familyId },
         lock: { mode: 'pessimistic_write' },
