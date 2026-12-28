@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { PageHeader } from 'src/components/layout/PageHeader';
+import { pluralize } from 'src/lib/format';
 
 type PantryHeaderProps = {
   productCount: number;
@@ -15,7 +16,7 @@ export function PantryHeader({
   return (
     <PageHeader
       title='Pantry'
-      subtitle={`${productCount} products, shared with ${familyName} family.`}
+      subtitle={`${pluralize(productCount, 'product')}, shared with ${familyName} family.`}
       action={action}
     />
   );

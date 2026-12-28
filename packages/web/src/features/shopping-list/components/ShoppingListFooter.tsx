@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Button } from 'src/components/ui/button';
 import { useAddProducts } from 'src/features/pantry/hooks/use-add-products';
 import { useDeleteShoppingListItems } from 'src/features/shopping-list/hooks/use-delete-shopping-list-items';
+import { pluralize } from 'src/lib/format';
 
 type ShoppingListFooterProps = {
   boughtItems: ShoppingListItemDto[];
@@ -19,7 +20,8 @@ export function ShoppingListFooter({ boughtItems }: ShoppingListFooterProps) {
     deleteItems.mutate(
       { ids },
       {
-        onSuccess: () => toast.success(`${boughtItems.length} items was cleared`),
+        onSuccess: () =>
+          toast.success(`${pluralize(boughtItems.length, 'item')} cleared`),
         onError: () => toast.error('Could not clear items. Try again later.'),
       },
     );
@@ -31,16 +33,20 @@ export function ShoppingListFooter({ boughtItems }: ShoppingListFooterProps) {
     try {
       await addProducts.mutateAsync(products);
       await deleteItems.mutateAsync({ ids });
-      toast.success(`${boughtItems.length} items moved to pantry`);
+      toast.success(
+        `${pluralize(boughtItems.length, 'item')} moved to pantry`,
+      );
     } catch {
       toast.error('Could not move items. Try again later.');
     }
   };
 
   return (
-    <div className='sticky bottom-0 flex items-center border-t border-border min-h-[65px] px-[108px] bg-card gap-10'>
-      <p className='flex-1 font-semibold'>{boughtItems.length} items bought</p>
-      <div className='flex '>
+    <div className='sticky bottom-0 flex items-center border-t border-border min-h-[65px] px-[max(40px,calc((100%-780px)/2))] bg-card gap-2.5'>
+      <p className='flex-1 font-semibold'>
+        {pluralize(boughtItems.length, 'item')} bought
+      </p>
+      <div className='flex'>
         <Button variant='ghost' onClick={handleClear} disabled={isBusy}>
           Clear bought
         </Button>

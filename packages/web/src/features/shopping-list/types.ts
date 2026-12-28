@@ -12,6 +12,5 @@ export type ShoppingListView =
         toBuy: ShoppingListItemDto[];
       };
       toBuyItemsCount: number;
-      boughtItemsCount: number;
       familyName: string;
     };

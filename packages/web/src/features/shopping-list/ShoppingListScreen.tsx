@@ -5,8 +5,9 @@ import { ErrorState } from 'src/components/states/ErrorState';
 import { FamilyGate } from 'src/components/states/FamilyGate';
 import { LoadingRows } from 'src/components/states/LoadingRows';
 import { Button } from 'src/components/ui/button';
+import { ItemList } from 'src/components/list/ItemList';
 import { AddItemForm } from 'src/features/shopping-list/components/AddItemForm';
-import { ItemsList } from 'src/features/shopping-list/components/ItemsList';
+import { ItemRow } from 'src/features/shopping-list/components/ItemRow';
 import { ShoppingListFooter } from 'src/features/shopping-list/components/ShoppingListFooter';
 import { ShoppingListHeader } from 'src/features/shopping-list/components/ShoppingListHeader';
 import { useShoppingListView } from 'src/features/shopping-list/hooks/use-shopping-list-view';
@@ -63,18 +64,22 @@ export function ShoppingListScreen() {
             />
             <AddItemForm />
 
-            <ItemsList
-              shoppingListItems={view.shoppingListItems.toBuy}
-              mode='to buy'
-            />
-            {view.boughtItemsCount > 0 && (
-              <ItemsList
-                shoppingListItems={view.shoppingListItems.bought}
-                mode='bought'
+            {view.shoppingListItems.toBuy.length > 0 && (
+              <ItemList
+                title='To buy'
+                items={view.shoppingListItems.toBuy}
+                row={ItemRow}
+              />
+            )}
+            {view.shoppingListItems.bought.length > 0 && (
+              <ItemList
+                title='Bought'
+                items={view.shoppingListItems.bought}
+                row={ItemRow}
               />
             )}
           </Page>
-          {view.boughtItemsCount > 0 && (
+          {view.shoppingListItems.bought.length > 0 && (
             <ShoppingListFooter boughtItems={view.shoppingListItems.bought} />
           )}
         </>

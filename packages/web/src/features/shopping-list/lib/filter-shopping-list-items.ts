@@ -1,19 +1,20 @@
 import type { ShoppingListItemDto } from '@meal/contracts';
 
 type FilterShoppingListItemsResult = {
-  boughtItems: ShoppingListItemDto[];
-  toBuyItems: ShoppingListItemDto[];
+  bought: ShoppingListItemDto[];
+  toBuy: ShoppingListItemDto[];
 };
+
 export function filterShoppingListItems(
   shoppingListItems: ShoppingListItemDto[],
 ): FilterShoppingListItemsResult {
-  const boughtItems: ShoppingListItemDto[] = [];
-  const toBuyItems: ShoppingListItemDto[] = [];
+  const bought: ShoppingListItemDto[] = [];
+  const toBuy: ShoppingListItemDto[] = [];
 
   shoppingListItems.forEach((item) => {
-    if (item.isBought) boughtItems.push(item);
-    else toBuyItems.push(item);
+    if (item.isBought) bought.push(item);
+    else toBuy.push(item);
   });
 
-  return { boughtItems, toBuyItems };
+  return { bought, toBuy };
 }

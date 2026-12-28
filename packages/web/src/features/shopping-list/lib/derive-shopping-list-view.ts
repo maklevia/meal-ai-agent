@@ -29,18 +29,12 @@ export function deriveShoppingListView({
   if (family.phase !== 'ready') return { status: 'loading' };
   if (shoppingList.data.length === 0)
     return { status: 'empty', familyName: family.data.name };
-  const { boughtItems, toBuyItems } = filterShoppingListItems(
-    shoppingList.data,
-  );
+  const { bought, toBuy } = filterShoppingListItems(shoppingList.data);
 
   return {
     status: 'ready',
-    shoppingListItems: {
-      bought: boughtItems,
-      toBuy: toBuyItems,
-    },
+    shoppingListItems: { bought, toBuy },
     familyName: family.data.name,
-    boughtItemsCount: boughtItems.length,
-    toBuyItemsCount: toBuyItems.length,
+    toBuyItemsCount: toBuy.length,
   };
 }

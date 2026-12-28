@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Page } from 'src/components/layout/Page';
+import { ItemList } from 'src/components/list/ItemList';
 import { FinishedProductRow } from 'src/features/pantry/components/FinishedProductRow';
 import { PantryHeader } from 'src/features/pantry/components/PantryHeader';
 import { PantrySearch } from 'src/features/pantry/components/PantrySearch';
-import { ProductList } from 'src/features/pantry/components/ProductList';
 import { ProductRow } from 'src/features/pantry/components/ProductRow';
 import { filterProducts } from 'src/features/pantry/lib/filter-products';
 import type { PantryView } from 'src/features/pantry/types';
@@ -35,15 +35,11 @@ export function PantryContent({ view, addAction }: PantryContentProps) {
       />
 
       {lists.current.length > 0 && (
-        <ProductList products={lists.current} row={ProductRow} />
+        <ItemList items={lists.current} row={ProductRow} />
       )}
 
       {lists.finished.length > 0 && (
-        <ProductList
-          products={lists.finished}
-          title='Finished'
-          row={FinishedProductRow}
-        />
+        <ItemList title='Finished' items={lists.finished} row={FinishedProductRow} />
       )}
     </Page>
   );

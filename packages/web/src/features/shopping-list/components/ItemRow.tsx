@@ -1,5 +1,6 @@
 import type { ShoppingListItemDto } from '@meal/contracts';
 import { cn } from 'cn';
+import { rowClassName } from 'src/components/list/ItemList';
 import { Checkbox } from 'src/components/ui/checkbox';
 import { useBuyShoppingListItem } from 'src/features/shopping-list/hooks/use-buy-shopping-list-item';
 
@@ -10,12 +11,12 @@ type ItemRowProps = {
 export function ItemRow({ item }: ItemRowProps) {
   const { mutate: setBought } = useBuyShoppingListItem();
 
-  const onCheckedChange = (value: boolean) => {
+  const handleCheckedChange = (value: boolean) => {
     setBought({ shoppingListItemId: item.id, isBought: value === true });
   };
 
   return (
-    <li className='flex min-h-[60px] items-center gap-3.5 border-t border-border px-2.5 py-2 pl-[18px] first:border-t-0'>
+    <li className={rowClassName}>
       <label
         htmlFor={`shopping-item-${item.id}`}
         className='flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-3.5'
@@ -23,7 +24,7 @@ export function ItemRow({ item }: ItemRowProps) {
         <Checkbox
           id={`shopping-item-${item.id}`}
           checked={item.isBought}
-          onCheckedChange={onCheckedChange}
+          onCheckedChange={handleCheckedChange}
         />
         <span
           className={cn(

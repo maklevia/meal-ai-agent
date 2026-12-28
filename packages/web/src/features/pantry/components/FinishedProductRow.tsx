@@ -1,44 +1,46 @@
 import type { ProductDto, ShoppingListItemInput } from '@meal/contracts';
 import { ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
+import { rowClassName } from 'src/components/list/ItemList';
 import { Button } from 'src/components/ui/button';
 import { formatFinishedAt } from 'src/features/pantry/lib/format-finished-at';
 import { useAddShoppingListItem } from 'src/features/shopping-list/hooks/use-add-shopping-list-item';
 
 type FinishedProductRowProps = {
-  product: ProductDto;
+  item: ProductDto;
 };
 
-export function FinishedProductRow({ product }: FinishedProductRowProps) {
+export function FinishedProductRow({ item }: FinishedProductRowProps) {
   const { mutate: addShoppingListItem, isPending: isAdding } =
     useAddShoppingListItem();
 
   const handleBuyAgain = () => {
-    const item: ShoppingListItemInput = {
-      name: product.name,
+    const shoppingItem: ShoppingListItemInput = {
+      name: item.name,
       details: {
-        amount: product.details.amount,
-        units: product.details.units,
+        amount: item.details.amount,
+        units: item.details.units,
       },
     };
-    addShoppingListItem(item, {
-      onSuccess: () => toast.success(`${product.name} added to shopping list`),
+    addShoppingListItem(shoppingItem, {
+      onSuccess: () => toast.success(`${item.name} added to shopping list`),
     });
   };
+
   return (
-    <li className='flex min-h-[60px] items-center gap-3.5 border-t border-border px-2.5 py-2 pl-[18px] first:border-t-0'>
+    <li className={rowClassName}>
       <span className='min-w-0 flex-1 font-medium text-muted-foreground line-through [overflow-wrap:anywhere]'>
-        {product.name}
+        {item.name}
       </span>
-      {product.finishedAt && (
+      {item.finishedAt && (
         <span className='text-[13px] text-muted-foreground'>
-          Finished {formatFinishedAt(product.finishedAt)}
+          Finished {formatFinishedAt(item.finishedAt)}
         </span>
       )}
       <Button
         variant='ghost'
         className='px-3'
-        aria-label={`Add ${product.name} to shopping list`}
+        aria-label={`Add ${item.name} to shopping list`}
         disabled={isAdding}
         onClick={handleBuyAgain}
       >
