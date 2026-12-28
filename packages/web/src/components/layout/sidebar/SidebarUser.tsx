@@ -5,7 +5,7 @@ import { Avatar } from 'src/components/ui/avatar';
 import { useSession } from 'src/features/auth/hooks/use-session';
 
 export function SidebarUser() {
-  const { data: user } = useSession();
+  const user = useSession();
   if (!user) return null;
 
   return (

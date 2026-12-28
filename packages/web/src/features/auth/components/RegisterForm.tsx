@@ -5,11 +5,10 @@ import { FormField } from 'src/components/forms/FormField';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
-import { AUTH_LABELS, MESSAGES } from 'src/features/auth/constants';
-import { useRegister } from 'src/features/auth/hooks/use-register';
+import { AUTH_LABELS } from 'src/features/auth/constants';
+import { useRegisterView } from 'src/features/auth/hooks/use-register-view';
 import { registerFormSchema } from 'src/features/auth/schemas';
 import type { RegisterFormValues } from 'src/features/auth/types';
-import { getErrorMessage } from 'src/lib/api';
 
 type RegisterFormProps = {
   invitation: RegistrationInvitationDto;
@@ -22,7 +21,9 @@ export function RegisterForm({
   invitationCode,
   onSuccess,
 }: RegisterFormProps) {
-  const register = useRegister();
+  const { isPending, serverError, submit: handleRegister } = useRegisterView({
+    onSuccess,
+  });
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerFormSchema),
@@ -30,22 +31,7 @@ export function RegisterForm({
     mode: 'onSubmit',
   });
 
-  const handleRegister = (values: RegisterFormValues) => {
-    register.mutate(
-      {
-        invitationCode: values.invitationCode,
-        name: values.name,
-        password: values.password,
-      },
-      { onSuccess },
-    );
-  };
-
   const submit = form.handleSubmit(handleRegister);
-
-  const serverError = register.error
-    ? getErrorMessage(register.error, MESSAGES.createAccountError)
-    : null;
 
   return (
     <form onSubmit={submit} className='flex flex-col gap-4' noValidate>
@@ -90,7 +76,7 @@ export function RegisterForm({
         {...form.register('confirmPassword')}
       />
       <SubmitButton
-        pending={register.isPending}
+        pending={isPending}
         pendingLabel={AUTH_LABELS.creatingAccount}
       >
         {AUTH_LABELS.createAccount}

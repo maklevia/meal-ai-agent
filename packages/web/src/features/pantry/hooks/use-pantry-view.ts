@@ -5,14 +5,14 @@ import { useProducts } from 'src/features/pantry/hooks/use-products';
 import { derivePantryView } from 'src/features/pantry/lib/derive-pantry-view';
 
 export function usePantryView() {
-  const sessionQuery = useSession();
+  const user = useSession();
   const family = useFamily();
-  const enabled = !!sessionQuery.data?.familyId;
+  const enabled = !!user?.familyId;
   const products = useProducts({ enabled });
   const finishedProducts = useFinishedProducts({ enabled });
 
   return derivePantryView({
-    user: sessionQuery.data,
+    user,
     family,
     products,
     finishedProducts,

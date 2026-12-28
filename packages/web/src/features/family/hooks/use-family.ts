@@ -11,7 +11,7 @@ export function useFamily(): ServerState<FamilyDto> {
     queryKey: familyKeys.current,
     queryFn: familyApi.current,
     ...FAMILY_QUERY_OPTIONS,
-    enabled: !!useSession().data?.familyId,
+    enabled: !!useSession()?.familyId,
   });
 
   return toServerState(query);

@@ -4,18 +4,19 @@ import { FormField } from 'src/components/forms/FormField';
 import { FormServerError } from 'src/components/forms/FormServerError';
 import { PasswordField } from 'src/components/forms/PasswordField';
 import { SubmitButton } from 'src/components/forms/SubmitButton';
-import { AUTH_LABELS, MESSAGES } from 'src/features/auth/constants';
-import { useLogin } from 'src/features/auth/hooks/use-login';
+import { AUTH_LABELS } from 'src/features/auth/constants';
+import { useLoginView } from 'src/features/auth/hooks/use-login-view';
 import { loginFormSchema } from 'src/features/auth/schemas';
 import type { LoginFormValues } from 'src/features/auth/types';
-import { getErrorMessage } from 'src/lib/api';
 
 type LoginFormProps = {
   onSuccess: () => void;
 };
 
 export function LoginForm({ onSuccess }: LoginFormProps) {
-  const login = useLogin();
+  const { isPending, serverError, submit: handleLogin } = useLoginView({
+    onSuccess,
+  });
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginFormSchema),
@@ -23,14 +24,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     mode: 'onSubmit',
   });
 
-  const handleLogin = (values: LoginFormValues) =>
-    login.mutate(values, { onSuccess });
-
   const submit = form.handleSubmit(handleLogin);
-
-  const serverError = login.error
-    ? getErrorMessage(login.error, MESSAGES.signInError)
-    : null;
 
   return (
     <form onSubmit={submit} className='flex flex-col gap-[18px]' noValidate>
@@ -51,7 +45,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         {...form.register('password')}
       />
       <SubmitButton
-        pending={login.isPending}
+        pending={isPending}
         pendingLabel={AUTH_LABELS.loggingIn}
       >
         {AUTH_LABELS.loginButton}

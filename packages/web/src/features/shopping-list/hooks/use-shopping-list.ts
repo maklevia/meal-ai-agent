@@ -16,7 +16,7 @@ type UseShoppingListOptions = {
 export function useShoppingList({
   enabled,
 }: UseShoppingListOptions): ServerState<ShoppingListItemDto[]> {
-  const { data: user } = useSession();
+  const user = useSession();
 
   const query = useQuery({
     queryKey: shoppingListKeys.list,
