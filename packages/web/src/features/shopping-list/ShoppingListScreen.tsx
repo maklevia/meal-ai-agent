@@ -1,5 +1,10 @@
+import { Page } from 'src/components/layout/Page';
+import { ShoppingListHeader } from 'src/features/shopping-list/components/ShoppingListHeader';
+
 export function ShoppingListScreen() {
   return (
-    <h1>Shopping List</h1>
+    <Page>
+      <ShoppingListHeader familyName='Meow' itemsToBuyCount='3' />
+    </Page>
   );
 }
