@@ -2,9 +2,9 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 import z from 'zod';
 import { ROUTES } from 'src/app/nav';
 import { RegisterPendingScreen } from 'src/features/auth/components/RegisterPendingScreen';
+import { invitationQueryOptions } from 'src/features/auth/invitation';
 import { sessionQueryOptions } from 'src/features/auth/session';
 import { RegisterScreen } from 'src/features/auth/RegisterScreen';
-import { authApi } from 'src/features/auth/services/auth.api';
 import { ApiError } from 'src/lib/api';
 import { HTTP_STATUS } from 'src/lib/api/constants';
 
@@ -22,7 +22,9 @@ export const Route = createFileRoute('/register')({
     if (!search.token) return { invitation: null };
 
     try {
-      const invitation = await authApi.validateInvitation(search.token);
+      const invitation = await context.queryClient.query(
+        invitationQueryOptions(search.token),
+      );
       return { invitation };
     } catch (error) {
       if (error instanceof ApiError && error.status === HTTP_STATUS.BadRequest) {

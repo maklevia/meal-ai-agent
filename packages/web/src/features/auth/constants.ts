@@ -9,9 +9,13 @@ export const AUTH_ENDPOINTS = {
 
 export const authKeys = {
   session: ['auth', 'session'] as const,
+  invitation: (invitationCode: string) =>
+    ['auth', 'invitation', invitationCode] as const,
 };
 
 export const AUTH_SESSION_STALE_TIME = 5 * 60 * 1000;
+
+export const AUTH_INVITATION_STALE_TIME = 5 * 60 * 1000;
 
 export const PASSWORD_MIN_LENGTH = 8;
 
