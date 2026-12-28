@@ -27,7 +27,8 @@ export function deriveShoppingListView({
       retry: shoppingList.retry,
     };
   if (family.phase !== 'ready') return { status: 'loading' };
-  if (shoppingList.data.length === 0) return { status: 'empty' };
+  if (shoppingList.data.length === 0)
+    return { status: 'empty', familyName: family.data.name };
   const { boughtItems, toBuyItems } = filterShoppingListItems(
     shoppingList.data,
   );
