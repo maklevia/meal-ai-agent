@@ -1,5 +1,6 @@
 import type {
   AddShoppingItemsInput,
+  SetBoughtInput,
   ShoppingListItemDto,
   ShoppingListItemRef,
 } from '@meal/contracts';
@@ -27,11 +28,12 @@ export const shoppingListApi = {
         shoppingListItemId: String(ref.shoppingListItemId),
       }),
     }),
-  setBought: (ref: ShoppingListItemRef) =>
+  setBought: (ref: ShoppingListItemRef, input: SetBoughtInput) =>
     apiRequest<void>({
       method: HTTP_METHOD.Patch,
       url: buildPath(SHOPPING_LIST_ENDPOINTS.setBought, {
         shoppingListItemId: String(ref.shoppingListItemId),
       }),
+      data: input,
     }),
 };

@@ -5,6 +5,8 @@ import { ErrorState } from 'src/components/states/ErrorState';
 import { FamilyGate } from 'src/components/states/FamilyGate';
 import { LoadingRows } from 'src/components/states/LoadingRows';
 import { Button } from 'src/components/ui/button';
+import { AddItemForm } from 'src/features/shopping-list/components/AddItemForm';
+import { ItemsList } from 'src/features/shopping-list/components/ItemsList';
 import { ShoppingListHeader } from 'src/features/shopping-list/components/ShoppingListHeader';
 import { useShoppingListView } from 'src/features/shopping-list/hooks/use-shopping-list-view';
 
@@ -46,7 +48,7 @@ export function ShoppingListScreen() {
       return (
         <Page>
           <ShoppingListHeader familyName={view.familyName} />
-          <></>
+          <AddItemForm />
           <EmptyState resource='shopping list' action={emptyAction}/>
         </Page>
       );
@@ -57,6 +59,9 @@ export function ShoppingListScreen() {
             familyName={view.familyName}
             itemsToBuyCount={view.toBuyItemsCount}
           />
+          <AddItemForm />
+
+          <ItemsList shoppingListItems={view.shoppingListItems.toBuy} mode='to buy'/>
         </Page>
       );
   }

@@ -1,6 +1,6 @@
 import { PageHeader } from 'src/components/layout/PageHeader';
 
-type ShoppingListHeaderOptions = {
+type ShoppingListHeaderProps = {
   familyName: string;
   itemsToBuyCount?: number;
 };
@@ -8,7 +8,7 @@ type ShoppingListHeaderOptions = {
 export function ShoppingListHeader({
   familyName,
   itemsToBuyCount,
-}: ShoppingListHeaderOptions) {
+}: ShoppingListHeaderProps) {
   const subtitle = itemsToBuyCount === undefined
     ? `Shared with ${familyName} family`
     : `${itemsToBuyCount} items to buy, shared with ${familyName} family`
