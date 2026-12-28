@@ -68,10 +68,25 @@ export class ProductRepository extends BaseRepository<Product> {
     return this.repo.save(productsToSave);
   }
 
+  private async assertOwnedOrGone(
+    productId: number,
+    familyId: number,
+  ): Promise<void> {
+    const existing = await this.repo.findOne({
+      where: { id: productId },
+      relations: { family: true },
+    });
+    if (!existing) return;
+    if (existing.family.id !== familyId) {
+      throw new NotFoundError('Product not found');
+    }
+  }
+
   async markProductAsFinished(options: MarkProductAsFinishedOptions): Promise<void> {
     const { productId, familyId, finishedAt } = options;
+    await this.assertOwnedOrGone(productId, familyId);
 
-    const result = await this.repo
+    await this.repo
       .createQueryBuilder()
       .update(Product)
       .set({ finishedAt, updatedAt: new Date() })
@@ -80,14 +95,11 @@ export class ProductRepository extends BaseRepository<Product> {
         familyId,
       })
       .execute();
-
-    if (!result.affected) {
-      throw new NotFoundError('Product not found');
-    }
   }
 
   async deleteProduct(options: DeleteProductOptions): Promise<void> {
     const { familyId, productId } = options;
+    await this.assertOwnedOrGone(productId, familyId);
     await this.repo.delete({
       id: productId,
       family: { id: familyId },

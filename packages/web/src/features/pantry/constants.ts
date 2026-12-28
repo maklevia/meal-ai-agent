@@ -6,8 +6,8 @@ export const pantryKeys = {
 
 export const PANTRY_QUERY_DEFAULTS = {
   staleTime: Infinity,
-  refetchOnMount: false,
-  refetchOnWindowFocus: false,
+  refetchOnMount: 'always',
+  refetchOnWindowFocus: 'always',
 } as const;
 
 export const PANTRY_ENDPOINTS = {
