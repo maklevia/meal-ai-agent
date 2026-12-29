@@ -33,6 +33,10 @@ export const SHOPPING_LIST_LABELS = {
   clearBought: 'Clear bought',
   moveToPantry: 'Move to pantry',
   add: 'Add',
+  delete: 'Delete',
+  deleteAria: (name: string) => `Delete ${name}`,
+  deleteTitle: (name: string) => `Delete ${name}?`,
+  deleteDescription: `It disappears from the shopping list for everyone in your family. If you bought the item, move it to pantry instead.`,
   subtitleEmpty: (familyName: string) => `Shared with ${familyName} family`,
   subtitle: (count: number, familyName: string) =>
     `${count} items to buy, shared with ${familyName} family`,

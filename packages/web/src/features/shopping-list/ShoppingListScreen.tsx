@@ -21,8 +21,7 @@ export function ShoppingListScreen() {
 
   const emptyAction = (
     <Button asChild>
-      <Link to={ROUTES.chat} />
-      {SHOPPING_LIST_LABELS.findRecipe}
+      <Link to={ROUTES.chat}>{SHOPPING_LIST_LABELS.findRecipe}</Link>
     </Button>
   );
 

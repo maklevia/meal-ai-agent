@@ -62,7 +62,7 @@ export function AddItemForm() {
       noValidate
       className='flex flex-col gap-3'
     >
-      <div className='grid grid-cols-[minmax(0,1fr)_110px_110px_auto] items-end gap-3'>
+      <div className='grid grid-cols-[minmax(0,1fr)_120px_120px_auto] items-end gap-3'>
         <FormField
           id='shopping-item-name'
           label={ITEM_LABEL}
@@ -88,12 +88,12 @@ export function AddItemForm() {
           type='text'
           maxLength={UNITS_MAX_LENGTH}
           autoComplete='off'
-          list='shopping-item-units'
+          list='shopping-item-units-list'
           placeholder={UNITS_PLACEHOLDER}
           aria-invalid={Boolean(errors.details?.units)}
           {...form.register('details.units')}
         />
-        <datalist id='shopping-item-units'>
+        <datalist id='shopping-item-units-list'>
           {ITEM_UNITS.map((u) => (
             <option key={u} value={u} />
           ))}
